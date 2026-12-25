@@ -15,6 +15,8 @@ assets/js/
   store.js                  État, localStorage, import / export
   catalog.js                Cartes, recherche, filtres, favoris
   modal.js                  Fiche recette
+  groceries.js              Fusion des ingrédients en articles à acheter
+  shopping.js               Liste de courses : copie et partage
   cellar.js                 Cave : bocaux, bouteilles, historique
   calendar.js               Rappels agenda (.ics)
   utils.js                  Dates, échappement HTML, notifications

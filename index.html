@@ -51,6 +51,10 @@
           <i data-lucide="book-open" class="w-4 h-4"></i>
           <span>Explorer les <span data-recipe-count>54</span> recettes</span>
         </a>
+        <a href="#courses" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass-panel text-rhum-cream text-sm font-medium hover:border-rhum-gold/60 transition">
+          <i data-lucide="shopping-basket" class="w-4 h-4 text-rhum-gold"></i>
+          Liste de courses
+        </a>
         <a href="#tracker" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass-panel text-rhum-cream text-sm font-medium hover:border-rhum-gold/60 transition">
           <i data-lucide="timer" class="w-4 h-4 text-rhum-gold"></i>
           Ma cave
@@ -158,6 +162,41 @@
       </div>
     </section>
 
+
+    <!-- Section Liste de courses (rendue par assets/js/shopping.js) -->
+    <section id="courses" class="space-y-6">
+      <div>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rhum-cream">Liste de courses</h2>
+        <p class="text-sm text-rhum-muted mt-2 max-w-2xl">
+          Choisissez vos recettes, les ingrédients communs sont additionnés et arrondis au-dessus.
+          Cochez ce que vous avez déjà : ce ne sera pas copié.
+        </p>
+      </div>
+
+      <div id="shopping-empty" class="glass-panel rounded-2xl p-10 text-center">
+        <i data-lucide="shopping-basket" class="w-10 h-10 text-rhum-muted/50 mx-auto mb-3"></i>
+        <p class="font-serif text-lg text-rhum-cream">Votre liste est vide</p>
+        <p class="text-sm text-rhum-muted mt-1">Touchez le panier d'une recette pour l'ajouter.</p>
+      </div>
+
+      <div id="shopping-content" class="hidden grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="glass-panel rounded-2xl p-5 h-fit">
+          <h3 class="font-serif text-xl text-rhum-cream mb-2">Recettes choisies</h3>
+          <ul id="shopping-recipes" class="divide-y divide-rhum-border/50"></ul>
+          <button type="button" id="shopping-clear" class="btn-ghost w-full mt-4"><i data-lucide="trash-2" class="w-4 h-4"></i>Vider la liste</button>
+        </div>
+        <div class="lg:col-span-2 glass-panel rounded-2xl p-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <h3 id="shopping-count" class="font-serif text-xl text-rhum-cream" aria-live="polite"></h3>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" id="shopping-copy" class="btn-primary"><i data-lucide="copy" class="w-4 h-4"></i>Copier</button>
+              <button type="button" id="shopping-share" class="btn-ghost"><i data-lucide="share-2" class="w-4 h-4"></i>Samsung Notes et autres</button>
+            </div>
+          </div>
+          <div id="shopping-items" class="sm:columns-2 gap-8"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- Section Ma cave (rendue par assets/js/cellar.js, sauvegardée en localStorage) -->
     <section id="tracker" class="space-y-6">
@@ -386,6 +425,10 @@
             <i data-lucide="heart" class="w-4 h-4"></i>
             <span>Ajouter à mes favoris</span>
           </button>
+          <button id="modal-shop-btn" type="button" aria-pressed="false" class="btn-ghost shop-btn flex-1">
+            <i data-lucide="shopping-basket" class="w-4 h-4"></i>
+            <span>Ajouter aux courses</span>
+          </button>
           <button id="modal-track-btn" class="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-rhum-copper to-rhum-amber text-rhum-dark font-semibold text-sm hover:brightness-110 transition">
             <i data-lucide="timer" class="w-4 h-4"></i>
             <span>Suivre ce bocal</span>
@@ -394,6 +437,9 @@
       </div>
     </div>
   </div>
+
+  <!-- Raccourci flottant vers la liste de courses -->
+  <a href="#courses" id="shopping-bar" class="btn-primary"><i data-lucide="shopping-basket" class="w-4 h-4"></i><span id="shopping-bar-label"></span></a>
 
   <!-- Conteneur de notifications Toast -->
   <div id="toast-container"></div>

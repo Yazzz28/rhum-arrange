@@ -2,7 +2,7 @@
 import { RECIPES } from "./recipes.data.js";
 import { uid, todayISO, daysBetween } from "./utils.js";
 
-const KEYS = { favorites: "rhum_atelier_favorites", jars: "rhum_atelier_jars" };
+const KEYS = { favorites: "rhum_atelier_favorites", jars: "rhum_atelier_jars", shopping: "rhum_atelier_shopping", owned: "rhum_atelier_owned" };
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
 export const findRecipe = (id) => RECIPES.find((r) => r.id === id);
@@ -82,11 +82,15 @@ export const state = {
   showFavoritesOnly: false,
   favorites: read(KEYS.favorites),
   jars: read(KEYS.jars).map(normalizeJar).filter(Boolean),
+  // Liste de courses : [{ id, volume }] et articles déjà à la maison
+  shopping: read(KEYS.shopping).filter((s) => findRecipe(s?.id) && s.volume > 0),
+  owned: read(KEYS.owned),
   activeRecipeId: null,
   selectedVolume: 0.7
 };
 
 export const saveFavorites = () => write(KEYS.favorites, state.favorites);
+export const saveShopping = () => write(KEYS.shopping, state.shopping) && write(KEYS.owned, state.owned);
 export const saveJars = () => write(KEYS.jars, state.jars);
 
 // ---------- Sauvegarde / restauration ----------

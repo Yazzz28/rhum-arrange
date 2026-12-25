@@ -3,6 +3,7 @@ import { RECIPES } from "./recipes.data.js";
 import { state } from "./store.js";
 import { refreshIcons } from "./utils.js";
 import { toggleFavorite } from "./catalog.js";
+import { toggleShopping, updateModalShopButton } from "./shopping.js";
 import { prefillJarForm } from "./cellar.js";
 
 const VOLUME_LABELS = { 0.5: "50 cl", 0.7: "70 cl", 1: "1 L" };
@@ -55,6 +56,7 @@ export function openRecipeModal(id) {
 
   renderModalIngredients(recipe);
   updateModalFavButton(id);
+  updateModalShopButton();
 
   modal.classList.remove("hidden");
   modal.classList.add("flex");
@@ -105,6 +107,7 @@ export function initModal() {
   }));
 
   document.getElementById("modal-fav-btn").addEventListener("click", () => toggleFavorite(state.activeRecipeId));
+  document.getElementById("modal-shop-btn").addEventListener("click", () => toggleShopping(state.activeRecipeId));
   document.addEventListener("favorite-changed", (e) => {
     if (state.activeRecipeId === e.detail) updateModalFavButton(e.detail);
   });

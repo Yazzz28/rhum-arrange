@@ -3,6 +3,7 @@ import { RECIPES } from "./recipes.data.js";
 import { state, saveFavorites } from "./store.js";
 import { refreshIcons, showToast } from "./utils.js";
 import { openRecipeModal } from "./modal.js";
+import { inShopping, toggleShopping } from "./shopping.js";
 
 function renderSweetnessDots(level) {
   let html = '<div class="flex items-center gap-1">';
@@ -102,13 +103,18 @@ export function renderRecipes() {
             ${renderSweetnessDots(recipe.sweetness)}
           </div>
 
+          <div class="flex gap-2">
           <button 
             data-open="${recipe.id}"
-            class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rhum-dark/90 border border-rhum-copper/40 text-sm font-medium text-rhum-cream hover:bg-gradient-to-r hover:from-rhum-copper hover:to-rhum-amber hover:text-rhum-dark hover:border-transparent transition"
+            class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rhum-dark/90 border border-rhum-copper/40 text-sm font-medium text-rhum-cream hover:bg-gradient-to-r hover:from-rhum-copper hover:to-rhum-amber hover:text-rhum-dark hover:border-transparent transition"
           >
             <span>Voir la recette</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
+          <button type="button" data-shop="${recipe.id}" aria-pressed="${inShopping(recipe.id)}" aria-label="${recipe.title} dans la liste de courses" title="Liste de courses" class="btn-ghost shop-btn">
+            <i data-lucide="shopping-basket" class="w-4 h-4"></i>
+          </button>
+          </div>
         </div>
       </article>
     `;
@@ -182,6 +188,8 @@ export function initCatalog() {
   document.getElementById("recipes-grid").addEventListener("click", (e) => {
     const fav = e.target.closest("[data-fav]");
     if (fav) return toggleFavorite(fav.dataset.fav);
+    const shop = e.target.closest("[data-shop]");
+    if (shop) return toggleShopping(shop.dataset.shop);
     const open = e.target.closest("[data-open]");
     if (open) openRecipeModal(open.dataset.open);
   });
