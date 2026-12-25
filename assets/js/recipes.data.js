@@ -411,7 +411,7 @@ export const RECIPES = [
   {
     id: "pain-epices-orange-miel",
     title: "Pain d'épices – Orange – Miel",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "5-7 jours",
     defaultDays: 6,
@@ -444,7 +444,7 @@ export const RECIPES = [
   {
     id: "pomme-cannelle-caramel",
     title: "Pomme rôtie – Cannelle – Caramel",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "1-2 semaines",
     defaultDays: 10,
@@ -474,7 +474,7 @@ export const RECIPES = [
   {
     id: "passion-vanille",
     title: "Fruit de la passion – Vanille",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "1 semaine",
     defaultDays: 7,
@@ -500,7 +500,7 @@ export const RECIPES = [
   {
     id: "litchi-rose",
     title: "Litchi – Rose",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "4-6 jours",
     defaultDays: 5,
@@ -529,7 +529,7 @@ export const RECIPES = [
   {
     id: "figue-noix-miel",
     title: "Figue séchée – Noix – Miel",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "2 semaines",
     defaultDays: 14,
@@ -559,7 +559,7 @@ export const RECIPES = [
   {
     id: "myrtille-thym-citron",
     title: "Myrtille – Thym citron",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "1 semaine",
     defaultDays: 7,
@@ -589,7 +589,7 @@ export const RECIPES = [
   {
     id: "citronnelle-gingembre-combava",
     title: "Citronnelle – Gingembre – Combava",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "3-5 jours",
     defaultDays: 4,
@@ -619,7 +619,7 @@ export const RECIPES = [
   {
     id: "concombre-menthe-citron-vert",
     title: "Concombre – Menthe – Citron vert",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "2-3 jours",
     defaultDays: 2,
@@ -644,6 +644,298 @@ export const RECIPES = [
     tip: "Retirez la menthe après 24 h. Le concombre rend de l'eau et sa fraîcheur s'estompe vite : gardez ce rhum au réfrigérateur et buvez-le dans les deux semaines.",
     milestones: [
       { day: 1, label: "Retirer la menthe" }
+    ]
+  },
+  {
+    id: "clementine-vanille",
+    title: "Clémentine – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "5-7 jours",
+    defaultDays: 6,
+    profile: "Fruité",
+    sweetness: 3,
+    sweetnessLabel: "Rond & Solaire",
+    icon: "citrus",
+    shortDesc: "Le parfum des fêtes d'hiver : l'écorce de clémentine adoucie par une belle gousse de vanille.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Clémentines bio (zestes + quartiers)", qty: 5, unit: "clémentines" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Sirop de sucre de canne", qty: 6, unit: "cl" }
+    ],
+    steps: [
+      "Prélevez finement le zeste des clémentines, sans la partie blanche.",
+      "Pelez les fruits à vif et séparez les quartiers en retirant les pépins.",
+      "Mettez zestes, quartiers et vanille fendue dans le bocal.",
+      "Versez le sirop et le rhum, puis secouez une fois par jour."
+    ],
+    tip: "Retirez les zestes au 4e jour si une amertume apparaît, et laissez les quartiers et la vanille finir l'infusion.",
+    milestones: [
+      { day: 4, label: "Goûter : retirer les zestes si une amertume apparaît" }
+    ]
+  },
+  {
+    id: "goyave-citron-vert",
+    title: "Goyave – Citron vert",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1 semaine",
+    defaultDays: 7,
+    profile: "Fruité",
+    sweetness: 4,
+    sweetnessLabel: "Tropical & Tendre",
+    icon: "palmtree",
+    shortDesc: "Une chair rose très parfumée, relevée par le zeste vif du citron vert.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Goyaves bien mûres en dés", qty: 400, unit: "g" },
+      { name: "Citron vert bio (zeste)", qty: 1, unit: "citron" },
+      { name: "Sirop de sucre de canne", qty: 6, unit: "cl" }
+    ],
+    steps: [
+      "Lavez les goyaves et coupez-les en petits dés, avec la peau.",
+      "Ajoutez le zeste de citron vert finement prélevé.",
+      "Versez le sirop puis le rhum.",
+      "Secouez doucement une fois par jour pendant une semaine."
+    ],
+    tip: "La goyave se défait et trouble le rhum : filtrez d'abord au tamis, laissez reposer une nuit au frais, puis passez au filtre à café."
+  },
+  {
+    id: "cerise-vanille",
+    title: "Cerise – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "2 semaines",
+    defaultDays: 14,
+    profile: "Fruité",
+    sweetness: 4,
+    sweetnessLabel: "Gourmand & Rubis",
+    icon: "cherry",
+    shortDesc: "Une couleur rubis profonde et un goût de cerise à l'eau-de-vie, tout en rondeur.",
+    ingredients: [
+      { name: "Rhum blanc ou ambré", qty: 100, unit: "cl" },
+      { name: "Cerises dénoyautées (fraîches ou surgelées)", qty: 400, unit: "g" },
+      { name: "Gousse de vanille fendue", qty: 0.5, unit: "gousse" },
+      { name: "Sirop de sucre de canne", qty: 7, unit: "cl" }
+    ],
+    steps: [
+      "Dénoyautez toutes les cerises et coupez-les en deux.",
+      "Ajoutez la demi-gousse de vanille fendue.",
+      "Versez le sirop et le rhum.",
+      "Secouez tous les deux jours pendant deux semaines."
+    ],
+    tip: "Retirez bien tous les noyaux avant de commencer : ils contiennent une substance toxique qu'il vaut mieux ne pas laisser infuser. Gardez les cerises égouttées pour un dessert, elles sont fortement alcoolisées."
+  },
+  {
+    id: "coco-vanille-citron-vert",
+    title: "Coco toastée – Vanille – Citron vert",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1 semaine",
+    defaultDays: 7,
+    profile: "Gourmand",
+    sweetness: 4,
+    sweetnessLabel: "Biscuité & Doux",
+    icon: "tree-palm",
+    shortDesc: "La coco dorée à la poêle donne une note de biscuit, réveillée par un trait de citron vert.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Copeaux de noix de coco séchée non sucrée", qty: 120, unit: "g" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Citron vert bio (zeste)", qty: 0.5, unit: "citron" },
+      { name: "Sirop de sucre de canne", qty: 7, unit: "cl" }
+    ],
+    steps: [
+      "Faites dorer les copeaux de coco 2 à 3 minutes à la poêle, à sec, sans cesser de remuer.",
+      "Laissez refroidir, puis versez-les dans le bocal avec la vanille.",
+      "Ajoutez le zeste de citron vert, le sirop et le rhum.",
+      "Secouez chaque jour pendant une semaine."
+    ],
+    tip: "Le gras de la coco peut figer en surface. Placez le rhum filtré une nuit au congélateur, retirez la pellicule, puis filtrez à nouveau.",
+    milestones: [
+      { day: 3, label: "Retirer le zeste de citron vert" }
+    ]
+  },
+  {
+    id: "noisette-cafe",
+    title: "Noisette torréfiée – Café",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "5-7 jours",
+    defaultDays: 6,
+    profile: "Gourmand",
+    sweetness: 3,
+    sweetnessLabel: "Praliné & Corsé",
+    icon: "coffee",
+    shortDesc: "Un air de praliné : noisettes grillées, café en grains et sucre brun.",
+    ingredients: [
+      { name: "Rhum ambré", qty: 100, unit: "cl" },
+      { name: "Noisettes entières", qty: 150, unit: "g" },
+      { name: "Grains de café arabica entiers", qty: 20, unit: "g" },
+      { name: "Sucre brun (cassonade)", qty: 4, unit: "c. à soupe" },
+      { name: "Gousse de vanille fendue", qty: 0.5, unit: "gousse" }
+    ],
+    steps: [
+      "Torréfiez les noisettes 10 minutes au four à 170°C, puis frottez-les pour ôter la peau.",
+      "Concassez-les grossièrement une fois refroidies.",
+      "Ajoutez le café en grains entiers, la vanille et la cassonade.",
+      "Versez le rhum et secouez chaque jour pour dissoudre le sucre."
+    ],
+    tip: "Retirez les grains de café au bout de 3 jours pour que la noisette reste devant. Contient des fruits à coque, pensez à prévenir vos invités.",
+    milestones: [
+      { day: 3, label: "Retirer les grains de café" }
+    ]
+  },
+  {
+    id: "datte-cardamome-oranger",
+    title: "Datte – Cardamome – Fleur d'oranger",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1-2 semaines",
+    defaultDays: 9,
+    profile: "Gourmand",
+    sweetness: 5,
+    sweetnessLabel: "Oriental & Moelleux",
+    icon: "sparkles",
+    shortDesc: "La douceur caramélisée de la datte Medjool, parfumée comme une pâtisserie orientale.",
+    ingredients: [
+      { name: "Rhum ambré", qty: 100, unit: "cl" },
+      { name: "Dattes Medjool dénoyautées", qty: 200, unit: "g" },
+      { name: "Gousses de cardamome verte écrasées", qty: 5, unit: "gousses" },
+      { name: "Eau de fleur d'oranger", qty: 2, unit: "c. à café" }
+    ],
+    steps: [
+      "Dénoyautez les dattes et coupez-les en petits morceaux.",
+      "Ouvrez légèrement les gousses de cardamome.",
+      "Mettez le tout dans le bocal et versez le rhum.",
+      "Secouez chaque jour ; ajoutez l'eau de fleur d'oranger seulement après le filtrage."
+    ],
+    tip: "Les dattes sucrent déjà beaucoup : ne rajoutez du sirop qu'après avoir goûté. Dosez la fleur d'oranger goutte à goutte, elle couvre vite le reste.",
+    milestones: [
+      { day: 5, label: "Goûter : retirer la cardamome si elle domine" }
+    ]
+  },
+  {
+    id: "cacao-piment-orange",
+    title: "Cacao – Piment doux – Orange",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "5-7 jours",
+    defaultDays: 6,
+    profile: "Épicé / Corsé",
+    sweetness: 2,
+    sweetnessLabel: "Intense & Chaleureux",
+    icon: "flame",
+    shortDesc: "Un chocolat noir à l'orange en version corsée, avec une chaleur légère en fin de bouche.",
+    ingredients: [
+      { name: "Rhum ambré ou vieux", qty: 100, unit: "cl" },
+      { name: "Grué de cacao", qty: 45, unit: "g" },
+      { name: "Écorce d'orange bio (sans le blanc)", qty: 1, unit: "orange" },
+      { name: "Piment d'Espelette en poudre", qty: 0.5, unit: "c. à café" },
+      { name: "Sucre brun (cassonade)", qty: 3, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Toastez le grué de cacao 1 minute à la poêle, à sec.",
+      "Prélevez l'écorce de l'orange à l'économe.",
+      "Réunissez le cacao, l'écorce, le piment et la cassonade dans le bocal.",
+      "Versez le rhum et secouez chaque jour."
+    ],
+    tip: "Commencez avec peu de piment, on peut en rajouter mais pas en enlever. Passez au filtre à café pour retenir la poudre.",
+    milestones: [
+      { day: 3, label: "Goûter : ajuster le piment" }
+    ]
+  },
+  {
+    id: "chai-vanille",
+    title: "Chaï – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "2-4 jours",
+    defaultDays: 3,
+    profile: "Épicé / Corsé",
+    sweetness: 3,
+    sweetnessLabel: "Épicé & Enveloppant",
+    icon: "coffee",
+    shortDesc: "Thé noir, cannelle, cardamome et gingembre : un chaï à déguster au coin du feu.",
+    ingredients: [
+      { name: "Rhum ambré", qty: 100, unit: "cl" },
+      { name: "Thé noir Assam", qty: 1.5, unit: "c. à soupe" },
+      { name: "Bâton de cannelle", qty: 1, unit: "bâton" },
+      { name: "Gousses de cardamome verte écrasées", qty: 6, unit: "gousses" },
+      { name: "Gingembre frais en fines lamelles", qty: 20, unit: "g" },
+      { name: "Gousse de vanille fendue", qty: 0.5, unit: "gousse" },
+      { name: "Miel liquide", qty: 3, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Mettez le thé dans un sachet à infusion pour le retirer facilement.",
+      "Placez le sachet, les épices, le gingembre et la vanille dans le bocal.",
+      "Diluez le miel dans un peu de rhum et versez-le.",
+      "Complétez avec le reste du rhum et mélangez."
+    ],
+    tip: "Retirez le thé après 24 h maximum, ses tanins assèchent vite la bouche. Les épices peuvent rester 2 à 3 jours de plus.",
+    milestones: [
+      { day: 1, label: "Retirer le sachet de thé" }
+    ]
+  },
+  {
+    id: "abricot-romarin-miel",
+    title: "Abricot sec – Romarin – Miel",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1-2 semaines",
+    defaultDays: 9,
+    profile: "Herbacé / Frais",
+    sweetness: 3,
+    sweetnessLabel: "Provençal & Miellé",
+    icon: "sun",
+    shortDesc: "Un accord de garrigue : l'abricot confit, le miel et la touche résineuse du romarin.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Abricots secs en lamelles", qty: 220, unit: "g" },
+      { name: "Brin de romarin frais", qty: 1, unit: "brin" },
+      { name: "Miel de lavande ou de thym", qty: 3, unit: "c. à soupe" },
+      { name: "Zeste de citron jaune bio", qty: 0.5, unit: "citron" }
+    ],
+    steps: [
+      "Coupez les abricots secs en fines lamelles.",
+      "Ajoutez le romarin lavé et bien séché, puis le zeste de citron.",
+      "Diluez le miel dans un peu de rhum et versez-le.",
+      "Complétez avec le rhum et secouez une fois par jour."
+    ],
+    tip: "Retirez le romarin au 2e jour, il continue de s'imposer sinon. Choisissez des abricots secs sans sulfites, plus bruns mais bien plus parfumés.",
+    milestones: [
+      { day: 2, label: "Retirer le romarin" }
+    ]
+  },
+  {
+    id: "peche-verveine",
+    title: "Pêche – Verveine citronnée",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "4-6 jours",
+    defaultDays: 5,
+    profile: "Herbacé / Frais",
+    sweetness: 3,
+    sweetnessLabel: "Estival & Délicat",
+    icon: "leaf",
+    shortDesc: "La douceur d'une pêche blanche et le parfum net d'une infusion du soir.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Pêches blanches mûres en fines tranches", qty: 3, unit: "pêches" },
+      { name: "Feuilles de verveine citronnée fraîche", qty: 15, unit: "feuilles" },
+      { name: "Sirop de sucre de canne", qty: 6, unit: "cl" },
+      { name: "Trait de jus de citron", qty: 1, unit: "cl" }
+    ],
+    steps: [
+      "Lavez, dénoyautez et tranchez finement les pêches.",
+      "Arrosez-les de jus de citron pour garder leur couleur.",
+      "Ajoutez les feuilles de verveine entières, puis le sirop et le rhum.",
+      "Mélangez doucement une fois par jour."
+    ],
+    tip: "Retirez la verveine au bout de 48 h pour éviter un goût de foin. Avec de la verveine séchée, divisez la quantité par deux.",
+    milestones: [
+      { day: 2, label: "Retirer la verveine" }
     ]
   }
 ];
