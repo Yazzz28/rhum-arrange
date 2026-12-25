@@ -1,6 +1,6 @@
 # L'Atelier du Rhum Arrangé
 
-Des recettes de rhum arrangé à infusion rapide, et une cave personnelle pour suivre ses bocaux.
+Des recettes de rhum arrangé, de 2 jours à 3 mois de macération, et une cave personnelle pour suivre ses bocaux.
 
 En ligne : https://yazzz28.github.io/rhum-arrange/
 
@@ -9,6 +9,7 @@ En ligne : https://yazzz28.github.io/rhum-arrange/
 ```
 index.html                  Structure de la page
 assets/css/style.css        Styles et composants
+assets/css/tailwind.css     Généré par Tailwind, ne pas modifier
 assets/js/
   main.js                   Point d'entrée
   nav.js                    Onglets et pastilles
@@ -21,15 +22,23 @@ assets/js/
   cellar.js                 Cave : bocaux, bouteilles, historique
   calendar.js               Rappels agenda (.ics)
   utils.js                  Dates, échappement HTML, notifications
-  tailwind.config.js        Thème Tailwind
 ```
 
-Site statique, sans étape de build. Les modules JS demandent un serveur local :
+Les modules JS demandent un serveur local :
 
 ```
 npx serve .
 ```
 
-Avant une mise en ligne, `./bump.sh` incrémente la version des fichiers pour contourner le cache.
+Avant une mise en ligne :
+
+```
+npm install      # la première fois
+npm run build
+```
+
+Cela régénère `tailwind.css` avec les classes utilisées et incrémente la version des
+fichiers pour contourner le cache. Pour ajouter une recette sans nouvelle classe CSS,
+`./bump.sh` suffit. Le thème est dans `tailwind.config.js`.
 
 Les données de la cave restent dans le `localStorage` du navigateur.
