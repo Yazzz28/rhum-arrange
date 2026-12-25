@@ -649,7 +649,7 @@ export const RECIPES = [
   {
     id: "clementine-vanille",
     title: "Clémentine – Vanille",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "5-7 jours",
     defaultDays: 6,
@@ -678,7 +678,7 @@ export const RECIPES = [
   {
     id: "goyave-citron-vert",
     title: "Goyave – Citron vert",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "1 semaine",
     defaultDays: 7,
@@ -704,7 +704,7 @@ export const RECIPES = [
   {
     id: "cerise-vanille",
     title: "Cerise – Vanille",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "2 semaines",
     defaultDays: 14,
@@ -730,7 +730,7 @@ export const RECIPES = [
   {
     id: "coco-vanille-citron-vert",
     title: "Coco toastée – Vanille – Citron vert",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "1 semaine",
     defaultDays: 7,
@@ -760,7 +760,7 @@ export const RECIPES = [
   {
     id: "noisette-cafe",
     title: "Noisette torréfiée – Café",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "5-7 jours",
     defaultDays: 6,
@@ -790,7 +790,7 @@ export const RECIPES = [
   {
     id: "datte-cardamome-oranger",
     title: "Datte – Cardamome – Fleur d'oranger",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "1-2 semaines",
     defaultDays: 9,
@@ -819,7 +819,7 @@ export const RECIPES = [
   {
     id: "cacao-piment-orange",
     title: "Cacao – Piment doux – Orange",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "5-7 jours",
     defaultDays: 6,
@@ -849,7 +849,7 @@ export const RECIPES = [
   {
     id: "chai-vanille",
     title: "Chaï – Vanille",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "2-4 jours",
     defaultDays: 3,
@@ -881,7 +881,7 @@ export const RECIPES = [
   {
     id: "abricot-romarin-miel",
     title: "Abricot sec – Romarin – Miel",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "1-2 semaines",
     defaultDays: 9,
@@ -911,7 +911,7 @@ export const RECIPES = [
   {
     id: "peche-verveine",
     title: "Pêche – Verveine citronnée",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "4-6 jours",
     defaultDays: 5,
@@ -936,6 +936,297 @@ export const RECIPES = [
     tip: "Retirez la verveine au bout de 48 h pour éviter un goût de foin. Avec de la verveine séchée, divisez la quantité par deux.",
     milestones: [
       { day: 2, label: "Retirer la verveine" }
+    ]
+  },
+  {
+    id: "rhum-raisin",
+    title: "Rhum-raisin – Cannelle – Citron",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1-2 semaines",
+    defaultDays: 10,
+    profile: "Gourmand",
+    sweetness: 4,
+    sweetnessLabel: "Rond & Nostalgique",
+    icon: "grape",
+    shortDesc: "Le parfum de glace le plus célèbre, en version à siroter : raisins gorgés de rhum et cannelle.",
+    ingredients: [
+      { name: "Rhum ambré ou vieux", qty: 100, unit: "cl" },
+      { name: "Raisins secs blonds et bruns", qty: 250, unit: "g" },
+      { name: "Bâton de cannelle", qty: 1, unit: "bâton" },
+      { name: "Zeste de citron jaune bio", qty: 0.5, unit: "citron" },
+      { name: "Sucre brun (cassonade)", qty: 2, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Rincez les raisins à l'eau tiède et séchez-les bien.",
+      "Mettez-les dans le bocal avec la cannelle, le zeste et la cassonade.",
+      "Versez le rhum en laissant de la place : les raisins vont gonfler.",
+      "Secouez chaque jour pour dissoudre le sucre."
+    ],
+    tip: "Retirez le zeste et goûtez la cannelle au 5e jour. Gardez les raisins au frais pour une glace ou un cake, ils sont fortement alcoolisés.",
+    milestones: [
+      { day: 5, label: "Retirer le zeste, goûter la cannelle" }
+    ]
+  },
+  {
+    id: "marron-vanille",
+    title: "Marron – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "2 semaines",
+    defaultDays: 14,
+    profile: "Gourmand",
+    sweetness: 4,
+    sweetnessLabel: "Velouté & Hivernal",
+    icon: "nut",
+    shortDesc: "La douceur d'un marron glacé dans un rhum ambré, à servir en fin de repas.",
+    ingredients: [
+      { name: "Rhum ambré", qty: 100, unit: "cl" },
+      { name: "Marrons cuits (sous vide ou en bocal)", qty: 250, unit: "g" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Sucre brun (cassonade)", qty: 5, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Émiettez grossièrement les marrons cuits.",
+      "Faites-les dorer 3 minutes à la poêle avec la cassonade, puis laissez refroidir.",
+      "Mettez-les dans le bocal avec la vanille fendue et versez le rhum.",
+      "Secouez doucement tous les deux jours."
+    ],
+    tip: "Les marrons libèrent de l'amidon et troublent le rhum : laissez reposer une nuit au frais après filtrage, puis transvasez sans remuer le dépôt."
+  },
+  {
+    id: "quetsche-cannelle",
+    title: "Quetsche – Cannelle",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "2 semaines",
+    defaultDays: 14,
+    profile: "Fruité",
+    sweetness: 3,
+    sweetnessLabel: "Confituré & Épicé",
+    icon: "cherry",
+    shortDesc: "Une prune acidulée et charnue, relevée par la cannelle, comme une tarte alsacienne.",
+    ingredients: [
+      { name: "Rhum blanc ou ambré", qty: 100, unit: "cl" },
+      { name: "Quetsches dénoyautées (fraîches ou surgelées)", qty: 400, unit: "g" },
+      { name: "Bâton de cannelle", qty: 1, unit: "bâton" },
+      { name: "Sucre de canne liquide", qty: 6, unit: "cl" }
+    ],
+    steps: [
+      "Dénoyautez les quetsches et coupez-les en quatre.",
+      "Mettez-les dans le bocal avec la cannelle.",
+      "Versez le sucre de canne et le rhum.",
+      "Secouez tous les deux jours pendant deux semaines."
+    ],
+    tip: "Retirez tous les noyaux avant de commencer, il ne faut pas les laisser infuser. Ôtez la cannelle au bout d'une semaine si elle couvre le fruit.",
+    milestones: [
+      { day: 7, label: "Goûter : retirer la cannelle si elle domine" }
+    ]
+  },
+  {
+    id: "kumquat-gingembre-confit",
+    title: "Kumquat – Gingembre confit",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1-2 semaines",
+    defaultDays: 10,
+    profile: "Fruité",
+    sweetness: 3,
+    sweetnessLabel: "Amer & Pétillant",
+    icon: "sun",
+    shortDesc: "Un petit agrume qui se mange avec la peau, à la fois sucré, acide et légèrement amer.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Kumquats bio en rondelles", qty: 300, unit: "g" },
+      { name: "Gingembre confit en petits dés", qty: 60, unit: "g" },
+      { name: "Sirop de sucre de canne", qty: 7, unit: "cl" }
+    ],
+    steps: [
+      "Lavez soigneusement les kumquats, la peau reste dans le bocal.",
+      "Coupez-les en rondelles et retirez les pépins.",
+      "Ajoutez le gingembre confit, le sirop et le rhum.",
+      "Secouez une fois par jour."
+    ],
+    tip: "Les pépins sont la principale source d'amertume, prenez le temps de les enlever. Goûtez dès le 6e jour.",
+    milestones: [
+      { day: 6, label: "Goûter : filtrer si l'amertume monte" }
+    ]
+  },
+  {
+    id: "grenade-citron-vert",
+    title: "Grenade – Citron vert",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "5-7 jours",
+    defaultDays: 6,
+    profile: "Fruité",
+    sweetness: 3,
+    sweetnessLabel: "Vif & Rubis",
+    icon: "sparkles",
+    shortDesc: "Des grains croquants, une robe rouge vif et une acidité franche, très joli à l'apéritif.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Grains de grenade", qty: 300, unit: "g" },
+      { name: "Citron vert bio (zeste)", qty: 1, unit: "citron" },
+      { name: "Sirop de sucre de canne", qty: 7, unit: "cl" }
+    ],
+    steps: [
+      "Égrenez la grenade en retirant bien les membranes blanches, très amères.",
+      "Écrasez légèrement un tiers des grains.",
+      "Ajoutez le zeste de citron vert, le sirop et le rhum.",
+      "Secouez une fois par jour."
+    ],
+    tip: "Retirez le zeste de citron vert au bout de 3 jours. N'écrasez pas tous les grains : les pépins broyés donnent des tanins secs.",
+    milestones: [
+      { day: 3, label: "Retirer le zeste de citron vert" }
+    ]
+  },
+  {
+    id: "melon-menthe",
+    title: "Melon – Menthe",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "2-4 jours",
+    defaultDays: 3,
+    profile: "Herbacé / Frais",
+    sweetness: 3,
+    sweetnessLabel: "Juteux & Frais",
+    icon: "glass-water",
+    shortDesc: "L'été en bouteille : un melon bien mûr et un souffle de menthe, à servir glacé.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Melon bien mûr en petits dés", qty: 400, unit: "g" },
+      { name: "Branches de menthe fraîche", qty: 3, unit: "branches" },
+      { name: "Trait de jus de citron vert", qty: 1.5, unit: "cl" },
+      { name: "Sirop de sucre de canne", qty: 4, unit: "cl" }
+    ],
+    steps: [
+      "Retirez la peau et les graines du melon, puis coupez la chair en petits dés.",
+      "Ajoutez la menthe entière et le jus de citron vert.",
+      "Versez le sirop et le rhum, puis placez le bocal au réfrigérateur.",
+      "Goûtez chaque jour et filtrez au bout de 2 à 4 jours."
+    ],
+    tip: "Retirez la menthe après 24 h. Le melon rend beaucoup d'eau et adoucit le rhum : gardez-le au réfrigérateur et buvez-le dans les deux semaines.",
+    milestones: [
+      { day: 1, label: "Retirer la menthe" }
+    ]
+  },
+  {
+    id: "lavande-citron-miel",
+    title: "Lavande – Citron – Miel",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "2-4 jours",
+    defaultDays: 3,
+    profile: "Herbacé / Frais",
+    sweetness: 3,
+    sweetnessLabel: "Provençal & Floral",
+    icon: "flower-2",
+    shortDesc: "Un rhum floral et lumineux, à allonger de tonic ou de limonade.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Fleurs de lavande séchées (qualité alimentaire)", qty: 1.5, unit: "c. à café" },
+      { name: "Citrons jaunes bio (zestes)", qty: 2, unit: "citrons" },
+      { name: "Miel de lavande ou d'acacia", qty: 4, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Mettez la lavande dans un sachet à infusion.",
+      "Prélevez le zeste des citrons sans la partie blanche.",
+      "Diluez le miel dans un peu de rhum et versez-le dans le bocal.",
+      "Ajoutez le sachet, les zestes et le reste du rhum, puis mélangez."
+    ],
+    tip: "Retirez la lavande au bout de 24 h, elle devient vite savonneuse. Utilisez uniquement de la lavande vendue pour l'alimentation.",
+    milestones: [
+      { day: 1, label: "Retirer le sachet de lavande" }
+    ]
+  },
+  {
+    id: "earl-grey-citron-miel",
+    title: "Earl Grey – Citron – Miel",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "2-3 jours",
+    defaultDays: 2,
+    profile: "Herbacé / Frais",
+    sweetness: 2,
+    sweetnessLabel: "Sec & Bergamote",
+    icon: "leaf",
+    shortDesc: "Un thé glacé à la bergamote en version adulte, sec et très élégant.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Thé Earl Grey en vrac", qty: 1.5, unit: "c. à soupe" },
+      { name: "Citron jaune bio (zeste)", qty: 1, unit: "citron" },
+      { name: "Miel d'acacia", qty: 3, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Mettez le thé dans un sachet à infusion.",
+      "Prélevez le zeste du citron et diluez le miel dans un peu de rhum.",
+      "Réunissez le tout dans le bocal et complétez avec le rhum.",
+      "Goûtez après 12 heures, puis chaque jour."
+    ],
+    tip: "Retirez le thé après 24 h au plus tard, avant que les tanins ne prennent le dessus. Servez sur glace avec une tranche de citron.",
+    milestones: [
+      { day: 1, label: "Retirer le sachet de thé" }
+    ]
+  },
+  {
+    id: "ananas-curcuma-poivre",
+    title: "Ananas – Curcuma – Poivre noir",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1 semaine",
+    defaultDays: 7,
+    profile: "Épicé / Corsé",
+    sweetness: 3,
+    sweetnessLabel: "Doré & Terreux",
+    icon: "sun",
+    shortDesc: "Une couleur or éclatante, un ananas juteux et des épices chaudes en arrière-plan.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Ananas frais (chair en dés)", qty: 400, unit: "g" },
+      { name: "Curcuma frais en fines lamelles", qty: 20, unit: "g" },
+      { name: "Grains de poivre noir concassés", qty: 10, unit: "grains" },
+      { name: "Sirop de sucre de canne", qty: 5, unit: "cl" }
+    ],
+    steps: [
+      "Coupez l'ananas en petits dés en retirant le cœur.",
+      "Pelez et émincez le curcuma, avec des gants si possible.",
+      "Concassez grossièrement le poivre.",
+      "Réunissez le tout dans le bocal, versez le sirop et le rhum, puis secouez chaque jour."
+    ],
+    tip: "Le curcuma tache les doigts, les plans de travail et les filtres en tissu. Retirez-le au 4e jour pour éviter un goût trop terreux.",
+    milestones: [
+      { day: 4, label: "Retirer le curcuma" }
+    ]
+  },
+  {
+    id: "betterave-orange-gingembre",
+    title: "Betterave – Orange – Gingembre",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "3-5 jours",
+    defaultDays: 4,
+    profile: "Épicé / Corsé",
+    sweetness: 2,
+    sweetnessLabel: "Terreux & Surprenant",
+    icon: "sprout",
+    shortDesc: "La plus audacieuse de la carte : une robe pourpre, une note de terre et un gingembre bien vif.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Betterave crue en fines lamelles", qty: 150, unit: "g" },
+      { name: "Écorce d'orange bio (sans le blanc)", qty: 1, unit: "orange" },
+      { name: "Gingembre frais en fines lamelles", qty: 30, unit: "g" },
+      { name: "Sirop de sucre de canne", qty: 6, unit: "cl" }
+    ],
+    steps: [
+      "Lavez, pelez et tranchez très finement la betterave crue.",
+      "Prélevez l'écorce de l'orange à l'économe.",
+      "Réunissez betterave, écorce et gingembre dans le bocal.",
+      "Versez le sirop et le rhum, puis secouez une fois par jour."
+    ],
+    tip: "Retirez la betterave au bout de 48 h : la couleur est déjà là et le goût terreux reste discret. Attention, elle tache.",
+    milestones: [
+      { day: 2, label: "Retirer la betterave" }
     ]
   }
 ];
