@@ -941,7 +941,7 @@ export const RECIPES = [
   {
     id: "rhum-raisin",
     title: "Rhum-raisin – Cannelle – Citron",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "1-2 semaines",
     defaultDays: 10,
@@ -971,7 +971,7 @@ export const RECIPES = [
   {
     id: "marron-vanille",
     title: "Marron – Vanille",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "2 semaines",
     defaultDays: 14,
@@ -997,7 +997,7 @@ export const RECIPES = [
   {
     id: "quetsche-cannelle",
     title: "Quetsche – Cannelle",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "2 semaines",
     defaultDays: 14,
@@ -1026,7 +1026,7 @@ export const RECIPES = [
   {
     id: "kumquat-gingembre-confit",
     title: "Kumquat – Gingembre confit",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "1-2 semaines",
     defaultDays: 10,
@@ -1055,7 +1055,7 @@ export const RECIPES = [
   {
     id: "grenade-citron-vert",
     title: "Grenade – Citron vert",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "5-7 jours",
     defaultDays: 6,
@@ -1084,7 +1084,7 @@ export const RECIPES = [
   {
     id: "melon-menthe",
     title: "Melon – Menthe",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "2-4 jours",
     defaultDays: 3,
@@ -1114,7 +1114,7 @@ export const RECIPES = [
   {
     id: "lavande-citron-miel",
     title: "Lavande – Citron – Miel",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "2-4 jours",
     defaultDays: 3,
@@ -1143,7 +1143,7 @@ export const RECIPES = [
   {
     id: "earl-grey-citron-miel",
     title: "Earl Grey – Citron – Miel",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "2-3 jours",
     defaultDays: 2,
@@ -1172,7 +1172,7 @@ export const RECIPES = [
   {
     id: "ananas-curcuma-poivre",
     title: "Ananas – Curcuma – Poivre noir",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "1 semaine",
     defaultDays: 7,
@@ -1202,7 +1202,7 @@ export const RECIPES = [
   {
     id: "betterave-orange-gingembre",
     title: "Betterave – Orange – Gingembre",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "3-5 jours",
     defaultDays: 4,
@@ -1227,6 +1227,345 @@ export const RECIPES = [
     tip: "Retirez la betterave au bout de 48 h : la couleur est déjà là et le goût terreux reste discret. Attention, elle tache.",
     milestones: [
       { day: 2, label: "Retirer la betterave" }
+    ]
+  },
+  {
+    id: "banane-vanille",
+    title: "Banane – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1 semaine",
+    defaultDays: 7,
+    profile: "Gourmand",
+    sweetness: 4,
+    sweetnessLabel: "Doux & Rond",
+    icon: "banana",
+    shortDesc: "Le plus simple des grands classiques : des bananes bien mûres, de la vanille et rien d'autre.",
+    ingredients: [
+      { name: "Rhum blanc ou ambré", qty: 100, unit: "cl" },
+      { name: "Bananes bien mûres en rondelles", qty: 3, unit: "bananes" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Sucre de canne liquide", qty: 5, unit: "cl" }
+    ],
+    steps: [
+      "Pelez les bananes et coupez-les en rondelles.",
+      "Mettez-les dans le bocal avec la vanille fendue et grattée.",
+      "Versez aussitôt le sucre et le rhum : les fruits doivent être entièrement recouverts.",
+      "Secouez doucement une fois par jour."
+    ],
+    tip: "La banane qui dépasse du rhum noircit, vérifiez le niveau les premiers jours. Filtrez sans presser la pulpe pour garder un rhum clair."
+  },
+  {
+    id: "cafe-vanille",
+    title: "Café – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "3-5 jours",
+    defaultDays: 4,
+    profile: "Gourmand",
+    sweetness: 3,
+    sweetnessLabel: "Torréfié & Doux",
+    icon: "coffee",
+    shortDesc: "Deux ingrédients du placard pour un digestif façon café gourmand.",
+    ingredients: [
+      { name: "Rhum ambré", qty: 100, unit: "cl" },
+      { name: "Grains de café entiers", qty: 40, unit: "g" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Sucre roux", qty: 5, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Mettez les grains de café entiers dans le bocal, sans les moudre.",
+      "Ajoutez la vanille fendue et le sucre roux.",
+      "Versez le rhum.",
+      "Secouez chaque jour jusqu'à ce que le sucre soit dissous."
+    ],
+    tip: "Goûtez dès le 3e jour et ne dépassez pas 5 jours, le café devient amer ensuite. La vanille peut rester dans la bouteille.",
+    milestones: [
+      { day: 3, label: "Goûter : filtrer si le café est assez présent" }
+    ]
+  },
+  {
+    id: "caramel-vanille-sel",
+    title: "Caramel – Vanille – Fleur de sel",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "3-5 jours",
+    defaultDays: 4,
+    profile: "Gourmand",
+    sweetness: 5,
+    sweetnessLabel: "Très gourmand",
+    icon: "candy",
+    shortDesc: "Du sucre, une casserole et une pincée de sel : un rhum dessert prêt en quelques jours.",
+    ingredients: [
+      { name: "Rhum ambré", qty: 100, unit: "cl" },
+      { name: "Sucre en poudre", qty: 150, unit: "g" },
+      { name: "Eau chaude", qty: 10, unit: "cl" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Fleur de sel", qty: 0.5, unit: "c. à café" }
+    ],
+    steps: [
+      "Faites fondre le sucre à sec dans une casserole jusqu'à obtenir un caramel ambré.",
+      "Hors du feu, versez l'eau chaude petit à petit en vous écartant : le caramel projette des éclaboussures brûlantes.",
+      "Remuez pour obtenir un sirop lisse, puis laissez refroidir complètement.",
+      "Versez le sirop froid, la vanille, le sel et le rhum dans le bocal, puis secouez."
+    ],
+    tip: "N'ajoutez jamais le rhum dans la casserole chaude, ses vapeurs peuvent s'enflammer. Arrêtez le caramel dès qu'il est ambré, trop foncé il devient amer."
+  },
+  {
+    id: "fruits-rouges-vanille",
+    title: "Fruits rouges surgelés – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1 semaine",
+    defaultDays: 7,
+    profile: "Fruité",
+    sweetness: 3,
+    sweetnessLabel: "Acidulé & Rond",
+    icon: "cherry",
+    shortDesc: "Un simple sachet de fruits rouges surgelés, et une couleur magnifique dès le premier jour.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Mélange de fruits rouges surgelés", qty: 350, unit: "g" },
+      { name: "Gousse de vanille fendue", qty: 0.5, unit: "gousse" },
+      { name: "Sucre de canne liquide", qty: 7, unit: "cl" }
+    ],
+    steps: [
+      "Versez les fruits encore surgelés dans le bocal.",
+      "Ajoutez la vanille fendue et le sucre de canne.",
+      "Recouvrez de rhum.",
+      "Secouez doucement une fois par jour."
+    ],
+    tip: "Si votre mélange contient des cerises, vérifiez qu'elles sont dénoyautées. Filtrez au tamis puis au filtre à café pour retenir les petits grains."
+  },
+  {
+    id: "ananas-vanille",
+    title: "Ananas – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1-2 semaines",
+    defaultDays: 10,
+    profile: "Fruité",
+    sweetness: 4,
+    sweetnessLabel: "Classique & Solaire",
+    icon: "palmtree",
+    shortDesc: "Le rhum arrangé que tout le monde aime, réalisable toute l'année avec de l'ananas frais ou en boîte.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Ananas frais ou en conserve, égoutté", qty: 400, unit: "g" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Sucre de canne liquide", qty: 5, unit: "cl" }
+    ],
+    steps: [
+      "Coupez l'ananas en petits morceaux ; s'il est en boîte, égouttez-le bien.",
+      "Mettez-le dans le bocal avec la vanille fendue.",
+      "Versez le sucre de canne et le rhum.",
+      "Secouez une fois par jour pendant 10 jours environ."
+    ],
+    tip: "Avec de l'ananas au sirop, divisez le sucre par deux puis ajustez après filtrage."
+  },
+  {
+    id: "mangue-citron-vert",
+    title: "Mangue surgelée – Citron vert",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1 semaine",
+    defaultDays: 7,
+    profile: "Fruité",
+    sweetness: 4,
+    sweetnessLabel: "Exotique & Frais",
+    icon: "citrus",
+    shortDesc: "Des dés de mangue surgelés, déjà mûrs et déjà coupés : la version sans effort.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Dés de mangue surgelés", qty: 400, unit: "g" },
+      { name: "Citron vert bio (zeste)", qty: 1, unit: "citron" },
+      { name: "Sucre de canne liquide", qty: 5, unit: "cl" }
+    ],
+    steps: [
+      "Versez les dés de mangue encore surgelés dans le bocal.",
+      "Ajoutez le zeste de citron vert finement prélevé.",
+      "Versez le sucre de canne et le rhum.",
+      "Secouez doucement une fois par jour."
+    ],
+    tip: "Retirez le zeste au bout de 3 jours pour éviter l'amertume. La mangue épaissit un peu le rhum : laissez décanter une nuit au frais avant le second filtrage.",
+    milestones: [
+      { day: 3, label: "Retirer le zeste de citron vert" }
+    ]
+  },
+  {
+    id: "citron-gingembre-miel",
+    title: "Citron – Gingembre – Miel",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "4-6 jours",
+    defaultDays: 5,
+    profile: "Épicé / Corsé",
+    sweetness: 3,
+    sweetnessLabel: "Piquant & Réconfortant",
+    icon: "sun",
+    shortDesc: "Les saveurs d'une boisson chaude d'hiver, à servir pur ou allongé d'eau chaude en grog.",
+    ingredients: [
+      { name: "Rhum blanc ou ambré", qty: 100, unit: "cl" },
+      { name: "Citrons jaunes bio (zestes)", qty: 2, unit: "citrons" },
+      { name: "Gingembre frais en fines lamelles", qty: 50, unit: "g" },
+      { name: "Miel liquide", qty: 5, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Prélevez le zeste des citrons sans la partie blanche.",
+      "Pelez et émincez finement le gingembre.",
+      "Diluez le miel dans un peu de rhum.",
+      "Réunissez le tout dans le bocal, complétez avec le rhum et secouez chaque jour."
+    ],
+    tip: "Retirez les zestes au 3e jour et laissez le gingembre jusqu'au piquant voulu.",
+    milestones: [
+      { day: 3, label: "Retirer les zestes de citron" }
+    ]
+  },
+  {
+    id: "poire-gingembre",
+    title: "Poire – Gingembre",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1 semaine",
+    defaultDays: 7,
+    profile: "Épicé / Corsé",
+    sweetness: 3,
+    sweetnessLabel: "Fondant & Piquant",
+    icon: "sparkles",
+    shortDesc: "Une poire fondante réveillée par le gingembre, avec des fruits frais ou au sirop.",
+    ingredients: [
+      { name: "Rhum blanc ou ambré", qty: 100, unit: "cl" },
+      { name: "Poires mûres ou au sirop, égouttées, en dés", qty: 400, unit: "g" },
+      { name: "Gingembre frais en fines lamelles", qty: 30, unit: "g" },
+      { name: "Sucre roux", qty: 3, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Coupez les poires en petits dés.",
+      "Pelez et émincez le gingembre.",
+      "Mettez le tout dans le bocal avec le sucre roux et versez le rhum.",
+      "Secouez chaque jour pour dissoudre le sucre."
+    ],
+    tip: "Goûtez au 4e jour et retirez le gingembre s'il prend le dessus. Avec des poires au sirop, supprimez le sucre roux et ajustez à la fin.",
+    milestones: [
+      { day: 4, label: "Goûter : retirer le gingembre s'il domine" }
+    ]
+  },
+  {
+    id: "carotte-orange-cannelle",
+    title: "Carotte – Orange – Cannelle",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "4-6 jours",
+    defaultDays: 5,
+    profile: "Épicé / Corsé",
+    sweetness: 3,
+    sweetnessLabel: "Carrot cake",
+    icon: "carrot",
+    shortDesc: "Un clin d'œil au carrot cake, étonnamment doux, avec trois ingrédients à petit prix.",
+    ingredients: [
+      { name: "Rhum ambré", qty: 100, unit: "cl" },
+      { name: "Carottes râpées", qty: 200, unit: "g" },
+      { name: "Écorce d'orange (non traitée)", qty: 1, unit: "orange" },
+      { name: "Bâton de cannelle", qty: 1, unit: "bâton" },
+      { name: "Sucre roux", qty: 4, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Pelez et râpez les carottes fraîches, sans utiliser de carottes déjà assaisonnées.",
+      "Prélevez l'écorce de l'orange sans la partie blanche.",
+      "Réunissez carottes, écorce, cannelle et sucre dans le bocal.",
+      "Versez le rhum et secouez une fois par jour."
+    ],
+    tip: "Retirez les carottes au bout de 3 jours et pressez-les légèrement dans un linge. L'orange et la cannelle terminent l'infusion.",
+    milestones: [
+      { day: 3, label: "Retirer les carottes" }
+    ]
+  },
+  {
+    id: "pomme-verte-menthe",
+    title: "Pomme verte – Menthe",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "3-4 jours",
+    defaultDays: 3,
+    profile: "Herbacé / Frais",
+    sweetness: 2,
+    sweetnessLabel: "Sec & Croquant",
+    icon: "apple",
+    shortDesc: "Vif et désaltérant, avec une pomme acidulée type Granny Smith et quelques brins de menthe.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Pommes Granny Smith en fines lamelles", qty: 3, unit: "pommes" },
+      { name: "Branches de menthe fraîche", qty: 3, unit: "branches" },
+      { name: "Jus de citron", qty: 2, unit: "cl" },
+      { name: "Sucre de canne liquide", qty: 5, unit: "cl" }
+    ],
+    steps: [
+      "Lavez les pommes, gardez la peau et tranchez-les finement.",
+      "Arrosez-les aussitôt de jus de citron pour qu'elles ne brunissent pas.",
+      "Ajoutez la menthe entière, le sucre de canne et le rhum.",
+      "Mélangez doucement une fois par jour."
+    ],
+    tip: "Retirez la menthe après 24 h. Servez allongé d'eau gazeuse, avec beaucoup de glace.",
+    milestones: [
+      { day: 1, label: "Retirer la menthe" }
+    ]
+  },
+  {
+    id: "orange-thym",
+    title: "Orange – Thym",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "3-5 jours",
+    defaultDays: 4,
+    profile: "Herbacé / Frais",
+    sweetness: 2,
+    sweetnessLabel: "Sec & Méditerranéen",
+    icon: "leaf",
+    shortDesc: "Une orange de tous les jours et un brin de thym, pour un apéritif sec et parfumé.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Oranges non traitées (zestes)", qty: 2, unit: "oranges" },
+      { name: "Brins de thym", qty: 3, unit: "brins" },
+      { name: "Miel liquide", qty: 3, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Prélevez le zeste des oranges sans la partie blanche.",
+      "Diluez le miel dans un peu de rhum.",
+      "Ajoutez les zestes et le thym dans le bocal.",
+      "Complétez avec le rhum et secouez une fois par jour."
+    ],
+    tip: "Retirez le thym au 2e jour. Avec du thym séché, une demi-cuillère à café dans un sachet à infusion suffit.",
+    milestones: [
+      { day: 2, label: "Retirer le thym" }
+    ]
+  },
+  {
+    id: "tisane-verveine-menthe-citron",
+    title: "Infusion verveine-menthe – Citron",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "2-3 jours",
+    defaultDays: 2,
+    profile: "Herbacé / Frais",
+    sweetness: 2,
+    sweetnessLabel: "Léger & Apaisé",
+    icon: "cup-soda",
+    shortDesc: "La recette la plus rapide : quelques sachets de tisane, un citron, et c'est prêt en 48 heures.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Sachets d'infusion verveine-menthe", qty: 5, unit: "sachets" },
+      { name: "Citron jaune non traité (zeste)", qty: 1, unit: "citron" },
+      { name: "Miel liquide", qty: 3, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Diluez le miel dans un peu de rhum et versez-le dans le bocal.",
+      "Ajoutez les sachets entiers, sans l'étiquette ni l'agrafe.",
+      "Ajoutez le zeste de citron et le reste du rhum.",
+      "Mélangez et goûtez après 12 heures."
+    ],
+    tip: "Retirez les sachets au bout de 24 h sans les presser, pour éviter l'amertume.",
+    milestones: [
+      { day: 1, label: "Retirer les sachets d'infusion" }
     ]
   }
 ];
