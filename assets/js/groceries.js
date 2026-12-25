@@ -18,7 +18,7 @@ const RULES = [
   [/^rhum ambré/, "Rhum ambré", null, RUM, "cl"],
   // Sucres
   [/^miel/, "Miel liquide", null, SUGAR, "g", { "c. à soupe": 20 }],
-  [/sucre roux|sucre brun/, "Sucre roux (cassonade)", null, SUGAR, "g", { "c. à soupe": 15 }],
+  [/sucre roux|sucre brun/, "Sucre roux (cassonade)", null, SUGAR, "g", { "c. à soupe": 15, morceaux: 5 }],
   [/^sirop|^sucre de canne/, "Sirop de sucre de canne", null, SUGAR, "cl"],
   [/^sucre en poudre/, "Sucre en poudre", null, SUGAR, "g"],
   // Agrumes : le jus est converti en fruits
@@ -34,7 +34,13 @@ const RULES = [
   [/pamplemousse/, "Pamplemousse rose (non traité)", "Pamplemousses roses (non traités)", FRESH, ""],
   [/combava/, "Combava (non traité)", "Combavas (non traités)", FRESH, ""],
   [/kumquat/, "Kumquats (non traités)", null, FRESH, "g"],
-  // Frais
+  // Frais et séchés (les séchés d'abord, sinon ils seraient pris pour des frais)
+  [/^bananes? séchée/, "Bananes séchées (non frites)", null, STORED, "g"],
+  [/^pommes? séchée/, "Pommes séchées", null, STORED, "g"],
+  [/^mangues? séchée/, "Mangue séchée", null, STORED, "g"],
+  [/^pruneau/, "Pruneaux dénoyautés", null, STORED, "g"],
+  [/^amande/, "Amandes entières", null, STORED, "g"],
+  [/laurier/, "Laurier-sauce séché", null, SPICES, ["feuille", "feuilles"]],
   [/^banane/, "Banane bien mûre", "Bananes bien mûres", FRESH, ""],
   [/^kiwi/, "Kiwi", "Kiwis", FRESH, ""],
   [/passion/, "Fruit de la passion", "Fruits de la passion", FRESH, ""],
@@ -89,7 +95,7 @@ const RULES = [
   [/girofle/, "Clous de girofle", null, SPICES, ""],
   [/tonka/, "Fève tonka", "Fèves tonka", SPICES, ""],
   [/piment oiseau/, "Piment oiseau", "Piments oiseau", FRESH, ""],
-  [/café/, "Café en grains", null, SPICES, "g"],
+  [/café/, "Café en grains", null, SPICES, "g", { grains: 0.13 }],
   [/cacao/, "Grué de cacao", null, SPICES, "g"],
   [/poivre blanc/, "Poivre blanc en grains", null, SPICES, ["grain", "grains"]],
   [/poivre noir/, "Poivre noir en grains", null, SPICES, ["grain", "grains"]],

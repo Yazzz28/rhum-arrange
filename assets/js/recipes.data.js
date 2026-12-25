@@ -1232,7 +1232,7 @@ export const RECIPES = [
   {
     id: "banane-vanille",
     title: "Banane – Vanille",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "1 semaine",
     defaultDays: 7,
@@ -1258,7 +1258,7 @@ export const RECIPES = [
   {
     id: "cafe-vanille",
     title: "Café – Vanille",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "3-5 jours",
     defaultDays: 4,
@@ -1287,7 +1287,7 @@ export const RECIPES = [
   {
     id: "caramel-vanille-sel",
     title: "Caramel – Vanille – Fleur de sel",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "3-5 jours",
     defaultDays: 4,
@@ -1314,7 +1314,7 @@ export const RECIPES = [
   {
     id: "fruits-rouges-vanille",
     title: "Fruits rouges surgelés – Vanille",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "1 semaine",
     defaultDays: 7,
@@ -1340,7 +1340,7 @@ export const RECIPES = [
   {
     id: "ananas-vanille",
     title: "Ananas – Vanille",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "1-2 semaines",
     defaultDays: 10,
@@ -1366,7 +1366,7 @@ export const RECIPES = [
   {
     id: "mangue-citron-vert",
     title: "Mangue surgelée – Citron vert",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "1 semaine",
     defaultDays: 7,
@@ -1395,7 +1395,7 @@ export const RECIPES = [
   {
     id: "citron-gingembre-miel",
     title: "Citron – Gingembre – Miel",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "4-6 jours",
     defaultDays: 5,
@@ -1424,7 +1424,7 @@ export const RECIPES = [
   {
     id: "poire-gingembre",
     title: "Poire – Gingembre",
-    badge: "Nouveauté",
+    badge: "Rapide",
     durationCategory: "Rapide",
     durationLabel: "1 semaine",
     defaultDays: 7,
@@ -1453,7 +1453,7 @@ export const RECIPES = [
   {
     id: "carotte-orange-cannelle",
     title: "Carotte – Orange – Cannelle",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "4-6 jours",
     defaultDays: 5,
@@ -1483,7 +1483,7 @@ export const RECIPES = [
   {
     id: "pomme-verte-menthe",
     title: "Pomme verte – Menthe",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "3-4 jours",
     defaultDays: 3,
@@ -1513,7 +1513,7 @@ export const RECIPES = [
   {
     id: "orange-thym",
     title: "Orange – Thym",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "3-5 jours",
     defaultDays: 4,
@@ -1542,7 +1542,7 @@ export const RECIPES = [
   {
     id: "tisane-verveine-menthe-citron",
     title: "Infusion verveine-menthe – Citron",
-    badge: "Nouveauté",
+    badge: "Express",
     durationCategory: "Express",
     durationLabel: "2-3 jours",
     defaultDays: 2,
@@ -1566,6 +1566,368 @@ export const RECIPES = [
     tip: "Retirez les sachets au bout de 24 h sans les presser, pour éviter l'amertume.",
     milestones: [
       { day: 1, label: "Retirer les sachets d'infusion" }
+    ]
+  },
+  {
+    id: "orange-cafe-44",
+    title: "Le 44 : Orange – Café",
+    badge: "Nouveauté",
+    durationCategory: "Longue",
+    durationLabel: "44 jours",
+    defaultDays: 44,
+    profile: "Épicé / Corsé",
+    sweetness: 4,
+    sweetnessLabel: "Traditionnel & Rond",
+    icon: "coffee",
+    shortDesc: "La recette de grand-mère à retenir par cœur : 1 orange, 44 grains de café, 44 sucres, 44 jours.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Orange entière non traitée", qty: 1, unit: "orange" },
+      { name: "Grains de café entiers", qty: 44, unit: "grains" },
+      { name: "Morceaux de sucre roux", qty: 44, unit: "morceaux" }
+    ],
+    steps: [
+      "Lavez et séchez soigneusement l'orange, puis piquez-la de petites entailles au couteau.",
+      "Enfoncez un grain de café dans chaque entaille, et mettez le surplus dans le bocal.",
+      "Déposez l'orange et le sucre dans un bocal à large ouverture.",
+      "Versez le rhum jusqu'à recouvrir entièrement l'orange, puis fermez hermétiquement."
+    ],
+    tip: "L'orange doit rester immergée du début à la fin : calez-la avec un petit poids en verre si elle flotte. Au bout de 44 jours, filtrez et laissez reposer une semaine de plus.",
+    milestones: [
+      { day: 22, label: "Goûter à mi-parcours" }
+    ]
+  },
+  {
+    id: "ananas-vanille-cannelle-tradition",
+    title: "Ananas – Vanille – Cannelle, tradition",
+    badge: "Nouveauté",
+    durationCategory: "Longue",
+    durationLabel: "2-3 mois",
+    defaultDays: 75,
+    profile: "Fruité",
+    sweetness: 4,
+    sweetnessLabel: "Rond & Fondu",
+    icon: "palmtree",
+    shortDesc: "Le rhum arrangé tel qu'on le laisse mûrir à La Réunion : le temps fond le fruit et les épices.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Ananas frais (chair en dés)", qty: 450, unit: "g" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Bâton de cannelle", qty: 1, unit: "bâton" },
+      { name: "Sucre de canne liquide", qty: 6, unit: "cl" }
+    ],
+    steps: [
+      "Choisissez un ananas bien mûr, pelez-le et retirez le cœur.",
+      "Coupez la chair en dés et mettez-les dans le bocal avec la vanille et la cannelle.",
+      "Versez le sucre de canne et le rhum en recouvrant bien les fruits.",
+      "Rangez à l'abri de la lumière et retournez le bocal une fois par semaine."
+    ],
+    tip: "Retirez la cannelle au bout de 2 semaines, elle prendrait le dessus sur la durée. Après filtrage, un mois de repos en bouteille l'améliore encore.",
+    milestones: [
+      { day: 14, label: "Retirer la cannelle" },
+      { day: 45, label: "Goûter et ajuster le sucre" }
+    ]
+  },
+  {
+    id: "vanille-pure",
+    title: "Vanille, tout simplement",
+    badge: "Nouveauté",
+    durationCategory: "Longue",
+    durationLabel: "3 mois",
+    defaultDays: 90,
+    profile: "Gourmand",
+    sweetness: 3,
+    sweetnessLabel: "Pur & Profond",
+    icon: "flower-2",
+    shortDesc: "Trois ingrédients et de la patience : la vanille livre toute sa profondeur après plusieurs semaines.",
+    ingredients: [
+      { name: "Rhum ambré", qty: 100, unit: "cl" },
+      { name: "Gousse de vanille fendue", qty: 3, unit: "gousses" },
+      { name: "Sucre de canne liquide", qty: 4, unit: "cl" }
+    ],
+    steps: [
+      "Fendez les gousses en deux et grattez les graines.",
+      "Mettez graines et gousses dans la bouteille.",
+      "Ajoutez le sucre de canne puis le rhum.",
+      "Rangez à l'abri de la lumière et retournez la bouteille une fois par semaine."
+    ],
+    tip: "Aucun risque de surinfusion : les gousses peuvent rester dans la bouteille. Complétez avec du rhum au fur et à mesure, elles servent plusieurs fois.",
+    milestones: [
+      { day: 45, label: "Goûter à mi-parcours" }
+    ]
+  },
+  {
+    id: "pruneau-vanille",
+    title: "Pruneau – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Longue",
+    durationLabel: "2 mois",
+    defaultDays: 60,
+    profile: "Gourmand",
+    sweetness: 4,
+    sweetnessLabel: "Confit & Velouté",
+    icon: "grape",
+    shortDesc: "Des pruneaux qui gonflent lentement et donnent un rhum sombre, presque sirupeux.",
+    ingredients: [
+      { name: "Rhum ambré ou vieux", qty: 100, unit: "cl" },
+      { name: "Pruneaux dénoyautés", qty: 300, unit: "g" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Zeste d'orange non traitée", qty: 0.5, unit: "orange" }
+    ],
+    steps: [
+      "Coupez les pruneaux en deux.",
+      "Mettez-les dans le bocal avec la vanille fendue et le zeste d'orange.",
+      "Versez le rhum en laissant de la place, les pruneaux vont gonfler.",
+      "Vérifiez le niveau après une semaine et complétez si les fruits dépassent."
+    ],
+    tip: "Retirez le zeste d'orange au bout de 10 jours. Les pruneaux sucrent beaucoup, n'ajoutez du sirop qu'après avoir goûté. Servez-les ensuite avec une glace.",
+    milestones: [
+      { day: 10, label: "Retirer le zeste d'orange" },
+      { day: 30, label: "Goûter à mi-parcours" }
+    ]
+  },
+  {
+    id: "mendiant-fruits-secs",
+    title: "Mendiant : Figue – Raisin – Noisette – Amande",
+    badge: "Nouveauté",
+    durationCategory: "Longue",
+    durationLabel: "3 mois",
+    defaultDays: 90,
+    profile: "Gourmand",
+    sweetness: 4,
+    sweetnessLabel: "Riche & Boisé",
+    icon: "nut",
+    shortDesc: "Tout le plateau de fruits secs dans un bocal, à lancer maintenant pour le printemps.",
+    ingredients: [
+      { name: "Rhum ambré ou vieux", qty: 100, unit: "cl" },
+      { name: "Figues séchées coupées en quatre", qty: 120, unit: "g" },
+      { name: "Raisins secs blonds et bruns", qty: 100, unit: "g" },
+      { name: "Noisettes entières", qty: 60, unit: "g" },
+      { name: "Amandes entières", qty: 60, unit: "g" },
+      { name: "Bâton de cannelle", qty: 0.5, unit: "bâton" }
+    ],
+    steps: [
+      "Torréfiez noisettes et amandes 10 minutes au four à 170°C, puis laissez refroidir.",
+      "Coupez les figues en quatre.",
+      "Réunissez tous les ingrédients dans le bocal.",
+      "Versez le rhum, et complétez après une semaine quand les fruits ont gonflé."
+    ],
+    tip: "Retirez la cannelle au bout de 3 semaines. Contient des fruits à coque, pensez à prévenir vos invités.",
+    milestones: [
+      { day: 7, label: "Vérifier le niveau et compléter en rhum" },
+      { day: 21, label: "Retirer la cannelle" }
+    ]
+  },
+  {
+    id: "epices-hiver-longue",
+    title: "Épices d'hiver – Orange – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Longue",
+    durationLabel: "1-2 mois",
+    defaultDays: 45,
+    profile: "Épicé / Corsé",
+    sweetness: 3,
+    sweetnessLabel: "Chaud & Fondu",
+    icon: "sparkles",
+    shortDesc: "Des épices entières dosées léger, que le temps arrondit au lieu de les durcir.",
+    ingredients: [
+      { name: "Rhum ambré", qty: 100, unit: "cl" },
+      { name: "Bâton de cannelle", qty: 1, unit: "bâton" },
+      { name: "Étoiles de badiane (anis étoilé)", qty: 1, unit: "étoile" },
+      { name: "Clous de girofle", qty: 2, unit: "clous" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Zeste d'orange non traitée", qty: 1, unit: "orange" },
+      { name: "Sucre roux", qty: 4, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Prélevez le zeste de l'orange sans la partie blanche.",
+      "Mettez les épices entières, la vanille et le zeste dans le bocal.",
+      "Ajoutez le sucre roux et versez le rhum.",
+      "Secouez les premiers jours pour dissoudre le sucre, puis une fois par semaine."
+    ],
+    tip: "Le girofle et la badiane sortent au bout d'une semaine, le zeste et la cannelle au bout de deux. La vanille reste seule jusqu'à la fin pour lier l'ensemble.",
+    milestones: [
+      { day: 7, label: "Retirer le girofle et la badiane" },
+      { day: 14, label: "Retirer le zeste et la cannelle" }
+    ]
+  },
+  {
+    id: "gingembre-miel-longue",
+    title: "Gingembre – Miel",
+    badge: "Nouveauté",
+    durationCategory: "Longue",
+    durationLabel: "1 mois",
+    defaultDays: 30,
+    profile: "Épicé / Corsé",
+    sweetness: 3,
+    sweetnessLabel: "Piquant & Miellé",
+    icon: "flame",
+    shortDesc: "Un mois suffit pour passer d'un gingembre agressif à une chaleur ronde et persistante.",
+    ingredients: [
+      { name: "Rhum blanc ou ambré", qty: 100, unit: "cl" },
+      { name: "Gingembre frais en fines lamelles", qty: 80, unit: "g" },
+      { name: "Miel liquide", qty: 6, unit: "c. à soupe" },
+      { name: "Zeste de citron jaune non traité", qty: 0.5, unit: "citron" }
+    ],
+    steps: [
+      "Pelez le gingembre et coupez-le en fines lamelles.",
+      "Diluez le miel dans un peu de rhum.",
+      "Réunissez gingembre, zeste et miel dans le bocal, puis complétez avec le rhum.",
+      "Retournez le bocal une fois par semaine."
+    ],
+    tip: "Retirez le zeste au bout d'une semaine. Un léger voile dû au miel est normal, il se dépose après quelques jours de repos.",
+    milestones: [
+      { day: 7, label: "Retirer le zeste de citron" },
+      { day: 20, label: "Goûter : filtrer si c'est assez piquant" }
+    ]
+  },
+  {
+    id: "banane-sechee-cacao",
+    title: "Banane séchée – Cacao – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Longue",
+    durationLabel: "1-2 mois",
+    defaultDays: 45,
+    profile: "Gourmand",
+    sweetness: 5,
+    sweetnessLabel: "Pâtissier & Dense",
+    icon: "banana",
+    shortDesc: "La banane séchée concentre le fruit sans troubler le rhum, avec un fond de cacao.",
+    ingredients: [
+      { name: "Rhum ambré", qty: 100, unit: "cl" },
+      { name: "Bananes séchées en lamelles (non frites)", qty: 200, unit: "g" },
+      { name: "Grué de cacao", qty: 25, unit: "g" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" }
+    ],
+    steps: [
+      "Coupez les bananes séchées en morceaux.",
+      "Glissez le grué de cacao dans un sachet à infusion.",
+      "Mettez le tout dans le bocal avec la vanille fendue.",
+      "Versez le rhum et retournez le bocal une fois par semaine."
+    ],
+    tip: "Retirez le sachet de cacao au bout de 8 jours pour éviter l'amertume. Évitez les chips de banane frites, leur huile rancit.",
+    milestones: [
+      { day: 8, label: "Retirer le sachet de cacao" }
+    ]
+  },
+  {
+    id: "abricot-amande-vanille",
+    title: "Abricot sec – Amande – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Longue",
+    durationLabel: "2 mois",
+    defaultDays: 60,
+    profile: "Gourmand",
+    sweetness: 4,
+    sweetnessLabel: "Frangipane",
+    icon: "sun",
+    shortDesc: "Un souvenir de tarte à l'abricot, avec l'amande grillée en arrière-plan.",
+    ingredients: [
+      { name: "Rhum blanc ou ambré", qty: 100, unit: "cl" },
+      { name: "Abricots secs moelleux", qty: 220, unit: "g" },
+      { name: "Amandes entières", qty: 80, unit: "g" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Miel liquide", qty: 2, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Faites griller les amandes 8 minutes à la poêle, à sec, puis concassez-les.",
+      "Coupez les abricots en lamelles.",
+      "Mettez le tout dans le bocal avec la vanille et le miel.",
+      "Versez le rhum et retournez le bocal une fois par semaine."
+    ],
+    tip: "Utilisez les amandes douces du commerce, jamais des amandes amères ni les noyaux d'abricot, qui sont toxiques. Contient des fruits à coque.",
+    milestones: [
+      { day: 30, label: "Goûter à mi-parcours" }
+    ]
+  },
+  {
+    id: "pomme-sechee-raisin-cannelle",
+    title: "Pomme séchée – Raisin – Cannelle",
+    badge: "Nouveauté",
+    durationCategory: "Longue",
+    durationLabel: "1-2 mois",
+    defaultDays: 45,
+    profile: "Fruité",
+    sweetness: 3,
+    sweetnessLabel: "Verger d'automne",
+    icon: "apple",
+    shortDesc: "Des rondelles de pomme séchée qui rendent un goût de compote au four, tout en douceur.",
+    ingredients: [
+      { name: "Rhum ambré", qty: 100, unit: "cl" },
+      { name: "Pommes séchées en rondelles", qty: 120, unit: "g" },
+      { name: "Raisins secs blonds et bruns", qty: 100, unit: "g" },
+      { name: "Bâton de cannelle", qty: 1, unit: "bâton" },
+      { name: "Sucre roux", qty: 2, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Coupez les rondelles de pomme en morceaux.",
+      "Mettez-les dans le bocal avec les raisins, la cannelle et le sucre.",
+      "Versez le rhum en laissant de la place, les fruits vont gonfler.",
+      "Retournez le bocal une fois par semaine."
+    ],
+    tip: "Retirez la cannelle au bout de 2 semaines et vérifiez que les fruits sont toujours recouverts.",
+    milestones: [
+      { day: 7, label: "Vérifier le niveau et compléter en rhum" },
+      { day: 14, label: "Retirer la cannelle" }
+    ]
+  },
+  {
+    id: "mangue-sechee-passion",
+    title: "Mangue séchée – Fruit de la passion",
+    badge: "Nouveauté",
+    durationCategory: "Longue",
+    durationLabel: "1-2 mois",
+    defaultDays: 45,
+    profile: "Fruité",
+    sweetness: 4,
+    sweetnessLabel: "Tropical & Concentré",
+    icon: "palmtree",
+    shortDesc: "La mangue séchée apporte un fruit intense et confit, la passion garde l'ensemble bien vif.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Mangue séchée en lamelles", qty: 180, unit: "g" },
+      { name: "Fruits de la passion (pulpe)", qty: 4, unit: "fruits" },
+      { name: "Gousse de vanille fendue", qty: 0.5, unit: "gousse" },
+      { name: "Sucre de canne liquide", qty: 4, unit: "cl" }
+    ],
+    steps: [
+      "Coupez la mangue séchée en petits morceaux.",
+      "Ajoutez la pulpe des fruits de la passion et la vanille fendue.",
+      "Versez le sucre de canne et le rhum.",
+      "Retournez le bocal une fois par semaine."
+    ],
+    tip: "Choisissez une mangue séchée sans sucre ajouté si possible. Goûtez au bout de 3 semaines avant de rajouter du sirop.",
+    milestones: [
+      { day: 21, label: "Goûter et ajuster le sucre" }
+    ]
+  },
+  {
+    id: "laurier-orange-miel",
+    title: "Laurier – Orange – Miel",
+    badge: "Nouveauté",
+    durationCategory: "Longue",
+    durationLabel: "1 mois",
+    defaultDays: 30,
+    profile: "Herbacé / Frais",
+    sweetness: 3,
+    sweetnessLabel: "Sec & Aromatique",
+    icon: "leaf",
+    shortDesc: "Une feuille de cuisine inattendue dans un rhum : boisé, légèrement camphré et original.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Feuilles de laurier-sauce séchées", qty: 4, unit: "feuilles" },
+      { name: "Zeste d'orange non traitée", qty: 1, unit: "orange" },
+      { name: "Miel liquide", qty: 4, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Prélevez le zeste de l'orange sans la partie blanche.",
+      "Diluez le miel dans un peu de rhum.",
+      "Mettez le laurier, le zeste et le miel dans le bocal.",
+      "Complétez avec le rhum et retournez le bocal une fois par semaine."
+    ],
+    tip: "Achetez le laurier au rayon épices : le laurier-rose et le laurier-cerise des jardins sont toxiques. Retirez feuilles et zeste au bout de 10 jours, puis laissez le miel et le rhum se fondre.",
+    milestones: [
+      { day: 10, label: "Retirer le laurier et le zeste" }
     ]
   }
 ];

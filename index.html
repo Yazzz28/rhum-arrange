@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>L'Atelier du Rhum Arrangé — Édition Infusion Rapide</title>
+  <title>L'Atelier du Rhum Arrangé</title>
   
   <!-- Polices Google Fonts : Playfair Display (Serif) & Plus Jakarta Sans (Sans-serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,26 +12,26 @@
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="assets/js/tailwind.config.js?v=9"></script>
+  <script src="assets/js/tailwind.config.js?v=10"></script>
 
   <!-- Icônes Lucide (version figée) -->
   <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
 
   <!-- Version des fichiers : à incrémenter à chaque mise en ligne (./bump.sh) -->
-  <link rel="stylesheet" href="assets/css/style.css?v=9" />
+  <link rel="stylesheet" href="assets/css/style.css?v=10" />
   <script type="importmap">
   {
     "imports": {
-      "./assets/js/calendar.js": "./assets/js/calendar.js?v=9",
-      "./assets/js/catalog.js": "./assets/js/catalog.js?v=9",
-      "./assets/js/cellar.js": "./assets/js/cellar.js?v=9",
-      "./assets/js/groceries.js": "./assets/js/groceries.js?v=9",
-      "./assets/js/modal.js": "./assets/js/modal.js?v=9",
-      "./assets/js/nav.js": "./assets/js/nav.js?v=9",
-      "./assets/js/recipes.data.js": "./assets/js/recipes.data.js?v=9",
-      "./assets/js/shopping.js": "./assets/js/shopping.js?v=9",
-      "./assets/js/store.js": "./assets/js/store.js?v=9",
-      "./assets/js/utils.js": "./assets/js/utils.js?v=9"
+      "./assets/js/calendar.js": "./assets/js/calendar.js?v=10",
+      "./assets/js/catalog.js": "./assets/js/catalog.js?v=10",
+      "./assets/js/cellar.js": "./assets/js/cellar.js?v=10",
+      "./assets/js/groceries.js": "./assets/js/groceries.js?v=10",
+      "./assets/js/modal.js": "./assets/js/modal.js?v=10",
+      "./assets/js/nav.js": "./assets/js/nav.js?v=10",
+      "./assets/js/recipes.data.js": "./assets/js/recipes.data.js?v=10",
+      "./assets/js/shopping.js": "./assets/js/shopping.js?v=10",
+      "./assets/js/store.js": "./assets/js/store.js?v=10",
+      "./assets/js/utils.js": "./assets/js/utils.js?v=10"
     }
   }
   </script>
@@ -70,7 +70,7 @@
     <!-- Section Catalogue & Filtres -->
     <section id="catalogue" class="flex flex-col gap-4 sm:gap-5" aria-label="Recettes">
       <p class="hidden sm:block max-w-2xl text-rhum-muted leading-relaxed">
-        <span data-recipe-count>54</span> recettes prêtes en 2 jours à 2 semaines. Ajustez les quantités à votre bouteille,
+        <span data-recipe-count>66</span> recettes, de 2 jours à 3 mois de macération. Ajustez les quantités à votre bouteille,
         filtrez au bon moment et suivez vos bocaux dans la cave.
       </p>
       <!-- Barre de contrôle (Recherche + Filtres) -->
@@ -114,6 +114,9 @@
             </button>
             <button data-duration="Rapide" class="filter-pill duration-pill px-3.5 py-1.5 rounded-full text-xs border border-rhum-border text-rhum-cream/90 hover:border-rhum-gold/50 transition">
               Rapide (1-2 semaines)
+            </button>
+            <button data-duration="Longue" class="filter-pill duration-pill px-3.5 py-1.5 rounded-full text-xs border border-rhum-border text-rhum-cream/90 hover:border-rhum-gold/50 transition">
+              Longue (1 mois et plus)
             </button>
           </div>
 
@@ -342,7 +345,7 @@
 
   <!-- Pied de page -->
   <footer class="border-t border-rhum-border/50 bg-rhum-dark/80 py-8 px-4 text-center">
-    <p class="font-serif text-rhum-cream/90 text-sm">L'Atelier du Rhum Arrangé — Édition Infusion Rapide</p>
+    <p class="font-serif text-rhum-cream/90 text-sm">L'Atelier du Rhum Arrangé</p>
     <p class="text-xs text-rhum-muted mt-2">
       L'abus d'alcool est dangereux pour la santé, à consommer avec modération.
     </p>
@@ -448,6 +451,6 @@
   <!-- Conteneur de notifications Toast -->
   <div id="toast-container"></div>
 
-  <script type="module" src="assets/js/main.js?v=9"></script>
+  <script type="module" src="assets/js/main.js?v=10"></script>
 </body>
 </html>

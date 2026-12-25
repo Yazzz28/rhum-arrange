@@ -8,8 +8,10 @@ import { prefillJarForm } from "./cellar.js";
 
 const VOLUME_LABELS = { 0.5: "50 cl", 0.7: "70 cl", 1: "1 L" };
 
-function formatQuantity(baseQty, volumeFactor) {
-  const value = baseQty * volumeFactor;
+function formatQuantity(baseQty, volumeFactor, unit) {
+  let value = baseQty * volumeFactor;
+  // Au-delà de 10 pièces, une décimale n'a pas de sens (31 grains, pas 30,8)
+  if (value >= 10 && !["g", "cl"].includes(unit)) value = Math.round(value);
   if (Number.isInteger(value)) return value;
   // Arrondi propre à 1 décimale
   const rounded = Math.round(value * 10) / 10;
@@ -70,7 +72,7 @@ function renderModalIngredients(recipe) {
     <li class="flex items-start justify-between gap-2 pb-2 border-b border-rhum-border/40 last:border-0">
       <span class="text-rhum-cream/90">${item.name}</span>
       <span class="font-semibold text-rhum-gold whitespace-nowrap">
-        ${formatQuantity(item.qty, state.selectedVolume)} ${item.unit}
+        ${formatQuantity(item.qty, state.selectedVolume, item.unit)} ${item.unit}
       </span>
     </li>
   `).join("");

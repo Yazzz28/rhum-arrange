@@ -26,6 +26,11 @@ const phaseOf = (jar) => (jar.finishedAt ? "finished" : jar.filteredAt ? "bottle
 const inPhase = (phase) => state.jars.filter((j) => phaseOf(j) === phase);
 const targetDate = (jar) => addDays(jar.startDate, jar.days);
 const elapsedDays = (jar) => daysBetween(jar.startDate, todayISO());
+/** Les longues macérations se retournent une fois par semaine, les autres chaque jour. */
+function needsShaking(jar) {
+  const last = [jar.startDate, ...jar.shakes].sort().at(-1);
+  return daysBetween(last, todayISO()) >= (jar.days >= 30 ? 7 : 1);
+}
 const shakenToday = (jar) => jar.shakes.includes(todayISO());
 
 /** "50 cl" => 50, "1,5 L" => 150 */
@@ -50,7 +55,7 @@ function todayTasks() {
       }
     }
     if (elapsed >= jar.days) tasks.push({ rank: 1, jar, action: "filter", label: "Filtrer et mettre en bouteille", late: "" });
-    else if (elapsed > 0 && !shakenToday(jar)) tasks.push({ rank: 2, jar, action: "shake", label: "Secouer le bocal", late: "" });
+    else if (needsShaking(jar)) tasks.push({ rank: 2, jar, action: "shake", label: "Secouer le bocal", late: "" });
   }
   return tasks.sort((a, b) => a.rank - b.rank);
 }
