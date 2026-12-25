@@ -5,6 +5,15 @@ import { refreshIcons, showToast } from "./utils.js";
 import { openRecipeModal } from "./modal.js";
 import { inShopping, toggleShopping } from "./shopping.js";
 
+const PAGE_SIZE = 18;
+let visibleCount = PAGE_SIZE;
+
+/** Nouveau filtre ou nouvelle recherche : on repart du début de la liste. */
+function refilter() {
+  visibleCount = PAGE_SIZE;
+  renderRecipes();
+}
+
 function renderSweetnessDots(level) {
   let html = '<div class="flex items-center gap-1">';
   for (let i = 1; i <= 5; i++) {
@@ -19,6 +28,7 @@ export function renderRecipes() {
   const grid = document.getElementById("recipes-grid");
   const emptyState = document.getElementById("empty-state");
   const countEl = document.getElementById("results-count");
+  const moreBtn = document.getElementById("more-btn");
   const resetBtn = document.getElementById("reset-filters-btn");
 
   const query = state.searchQuery.trim().toLowerCase();
@@ -48,72 +58,47 @@ export function renderRecipes() {
   if (filtered.length === 0) {
     grid.innerHTML = "";
     emptyState.classList.remove("hidden");
+    moreBtn.classList.add("hidden");
     return;
   }
 
   emptyState.classList.add("hidden");
 
-  grid.innerHTML = filtered.map(recipe => {
+  const more = filtered.length - visibleCount;
+  moreBtn.classList.toggle("hidden", more <= 0);
+  moreBtn.textContent = `Afficher ${Math.min(more, PAGE_SIZE)} recettes de plus`;
+
+  grid.innerHTML = filtered.slice(0, visibleCount).map(recipe => {
     const isFav = state.favorites.includes(recipe.id);
     const isExpress = recipe.durationCategory === "Express";
     return `
-      <article class="glass-card rounded-2xl p-6 flex flex-col h-full justify-between group animate-fade-in">
-        <div>
-          <!-- Ligne badges -->
-          <div class="flex items-start justify-between gap-2 mb-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold ${isExpress ? 'bg-rhum-amber/20 text-rhum-gold border border-rhum-amber/35' : 'bg-rhum-copper/15 text-rhum-cream/90 border border-rhum-copper/35'}">
-                <i data-lucide="clock" class="w-3 h-3"></i>
-                ${recipe.durationLabel}
-              </span>
-              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] bg-rhum-dark/80 text-rhum-muted border border-rhum-border">
-                ${recipe.profile}
-              </span>
-              ${recipe.badge === "Nouveauté" ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rhum-gold text-rhum-dark">Nouveau</span>` : ""}
-            </div>
-            <button 
-              data-fav="${recipe.id}"
-              aria-label="Ajouter aux favoris"
-              class="p-2 rounded-full border transition ${isFav ? 'bg-rhum-copper/20 border-rhum-gold text-rhum-gold' : 'bg-rhum-dark/60 border-rhum-border text-rhum-muted hover:text-rhum-cream hover:border-rhum-gold/60'}"
-            >
-              <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-current' : ''}"></i>
-            </button>
-          </div>
-
-          <!-- Titre & icône -->
-          <div class="flex items-center gap-3 mb-2.5">
-            <div class="w-9 h-9 rounded-xl bg-rhum-copper/15 border border-rhum-copper/25 flex items-center justify-center text-rhum-gold shrink-0">
-              <i data-lucide="${recipe.icon}" class="w-4 h-4"></i>
-            </div>
-            <h3 class="font-serif text-xl font-bold text-rhum-cream leading-snug group-hover:text-rhum-gold transition">
-              ${recipe.title}
-            </h3>
-          </div>
-
-          <!-- Description -->
-          <p class="text-sm text-rhum-muted leading-relaxed mb-5">
-            ${recipe.shortDesc}
+      <article class="glass-card recipe-card rounded-2xl">
+        <div class="w-10 h-10 rounded-xl bg-rhum-copper/15 border border-rhum-copper/25 flex items-center justify-center text-rhum-gold">
+          <i data-lucide="${recipe.icon}" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h3 class="font-serif text-base sm:text-xl font-bold text-rhum-cream leading-snug">
+            <button type="button" data-open="${recipe.id}" class="card-link text-left">${recipe.title}</button>
+          </h3>
+          <p class="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-xs text-rhum-muted">
+            <span class="${isExpress ? "text-rhum-gold font-semibold" : "text-rhum-cream/90"}">${recipe.durationLabel}</span>
+            <span>${recipe.profile}</span>
+            ${recipe.badge === "Nouveauté" ? `<span class="px-2 py-0.5 rounded-full font-semibold bg-rhum-gold text-rhum-dark">Nouveau</span>` : ""}
           </p>
         </div>
-
-        <!-- Pied de carte -->
-        <div class="space-y-4 pt-4 border-t border-rhum-border/50">
-          <div class="flex items-center justify-between text-xs">
+        <div class="card-actions">
+          <button type="button" data-shop="${recipe.id}" aria-pressed="${inShopping(recipe.id)}" aria-label="${recipe.title} : liste de courses" class="icon-btn toggle-btn">
+            <i data-lucide="shopping-basket" class="w-5 h-5"></i>
+          </button>
+          <button type="button" data-fav="${recipe.id}" aria-pressed="${isFav}" aria-label="${recipe.title} : favori" class="icon-btn toggle-btn">
+            <i data-lucide="heart" class="w-5 h-5 ${isFav ? "fill-current" : ""}"></i>
+          </button>
+        </div>
+        <div class="card-details">
+          <p class="text-sm text-rhum-muted leading-relaxed">${recipe.shortDesc}</p>
+          <div class="flex items-center justify-between text-xs mt-4 pt-3 border-t border-rhum-border/50">
             <span class="text-rhum-muted">Douceur : <strong class="text-rhum-cream/90 font-medium">${recipe.sweetnessLabel}</strong></span>
             ${renderSweetnessDots(recipe.sweetness)}
-          </div>
-
-          <div class="flex gap-2">
-          <button 
-            data-open="${recipe.id}"
-            class="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rhum-dark/90 border border-rhum-copper/40 text-sm font-medium text-rhum-cream hover:bg-gradient-to-r hover:from-rhum-copper hover:to-rhum-amber hover:text-rhum-dark hover:border-transparent transition"
-          >
-            <span>Voir la recette</span>
-            <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </button>
-          <button type="button" data-shop="${recipe.id}" aria-pressed="${inShopping(recipe.id)}" aria-label="${recipe.title} dans la liste de courses" title="Liste de courses" class="btn-ghost shop-btn">
-            <i data-lucide="shopping-basket" class="w-4 h-4"></i>
-          </button>
           </div>
         </div>
       </article>
@@ -153,7 +138,7 @@ function resetAllFilters() {
   document.querySelectorAll(".profile-pill").forEach(b => b.classList.toggle("active", b.dataset.profile === "Tous"));
   document.getElementById("fav-toggle-btn").classList.remove("border-rhum-gold", "bg-rhum-copper/20");
 
-  renderRecipes();
+  refilter();
 }
 
 function initPills(selector, key, attr) {
@@ -161,7 +146,7 @@ function initPills(selector, key, attr) {
   pills.forEach((btn) => btn.addEventListener("click", () => {
     pills.forEach((b) => b.classList.toggle("active", b === btn));
     state[key] = btn.dataset[attr];
-    renderRecipes();
+    refilter();
   }));
 }
 
@@ -170,7 +155,7 @@ export function initCatalog() {
 
   document.getElementById("search-input").addEventListener("input", (e) => {
     state.searchQuery = e.target.value;
-    renderRecipes();
+    refilter();
   });
 
   initPills(".duration-pill", "durationFilter", "duration");
@@ -180,7 +165,7 @@ export function initCatalog() {
     state.showFavoritesOnly = !state.showFavoritesOnly;
     e.currentTarget.classList.toggle("border-rhum-gold", state.showFavoritesOnly);
     e.currentTarget.classList.toggle("bg-rhum-copper/20", state.showFavoritesOnly);
-    renderRecipes();
+    refilter();
   });
 
   document.querySelectorAll("[data-reset-filters]").forEach((b) => b.addEventListener("click", resetAllFilters));
@@ -195,5 +180,12 @@ export function initCatalog() {
   });
 
   updateFavCountBadge();
+  document.getElementById("more-btn").addEventListener("click", () => {
+    const next = visibleCount;
+    visibleCount += PAGE_SIZE;
+    renderRecipes();
+    document.querySelectorAll("#recipes-grid .card-link")[next]?.focus({ preventScroll: true });
+  });
+
   renderRecipes();
 }

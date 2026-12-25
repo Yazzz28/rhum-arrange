@@ -1,6 +1,7 @@
 // Liste de courses : recettes choisies, articles fusionnés, copie et partage.
 import { state, saveShopping, findRecipe } from "./store.js";
 import { $, esc, showToast, refreshIcons, plural } from "./utils.js";
+import { setBadge } from "./nav.js";
 import { buildGroceries } from "./groceries.js";
 
 const VOLUMES = [[0.5, "50 cl"], [0.7, "70 cl"], [1, "1 L"], [1.5, "1,5 L"], [2, "2 L"], [3, "3 L"]];
@@ -65,10 +66,7 @@ async function shareList() {
 function syncButtons() {
   document.querySelectorAll("[data-shop]").forEach((b) => b.setAttribute("aria-pressed", inShopping(b.dataset.shop)));
   if (state.activeRecipeId) updateModalShopButton();
-  const count = state.shopping.length;
-  $("shopping-bar").classList.toggle("is-visible", count > 0);
-  document.body.classList.toggle("has-shopping-bar", count > 0);
-  $("shopping-bar-label").textContent = `${plural(count, "recette")}, voir la liste`;
+  setBadge("courses", state.shopping.length);
 }
 
 export function updateModalShopButton() {
@@ -149,10 +147,6 @@ export function initShopping() {
     commit();
     [...document.querySelectorAll("[data-key]")].find((el) => el.dataset.key === key)?.focus({ preventScroll: true });
   });
-
-  // Le raccourci flottant s'efface quand la liste est à l'écran
-  new IntersectionObserver(([entry]) => $("shopping-bar").classList.toggle("is-away", entry.isIntersecting))
-    .observe($("courses"));
 
   renderShopping();
 }

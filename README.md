@@ -11,6 +11,7 @@ index.html                  Structure de la page
 assets/css/style.css        Styles et composants
 assets/js/
   main.js                   Point d'entrée
+  nav.js                    Onglets et pastilles
   recipes.data.js           Données des recettes et étapes de macération
   store.js                  État, localStorage, import / export
   catalog.js                Cartes, recherche, filtres, favoris
@@ -28,5 +29,7 @@ Site statique, sans étape de build. Les modules JS demandent un serveur local :
 ```
 npx serve .
 ```
+
+Avant une mise en ligne, `./bump.sh` incrémente la version des fichiers pour contourner le cache.
 
 Les données de la cave restent dans le `localStorage` du navigateur.

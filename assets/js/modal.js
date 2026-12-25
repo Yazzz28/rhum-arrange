@@ -118,6 +118,7 @@ export function initModal() {
     prefillJarForm({ name: recipe.title, days: recipe.defaultDays, volume: VOLUME_LABELS[state.selectedVolume] });
   });
 
+  document.addEventListener("view-changed", () => { if (state.activeRecipeId) closeRecipeModal(); });
   document.getElementById("modal-close-btn").addEventListener("click", closeRecipeModal);
   document.getElementById("modal-backdrop").addEventListener("click", closeRecipeModal);
   document.addEventListener("keydown", (e) => {

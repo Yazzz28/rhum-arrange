@@ -2,7 +2,7 @@
 <html lang="fr" class="dark scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>L'Atelier du Rhum Arrangé — Édition Infusion Rapide</title>
   
   <!-- Polices Google Fonts : Playfair Display (Serif) & Plus Jakarta Sans (Sans-serif) -->
@@ -12,75 +12,77 @@
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="assets/js/tailwind.config.js"></script>
+  <script src="assets/js/tailwind.config.js?v=9"></script>
 
   <!-- Icônes Lucide (version figée) -->
   <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
 
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <!-- Version des fichiers : à incrémenter à chaque mise en ligne (./bump.sh) -->
+  <link rel="stylesheet" href="assets/css/style.css?v=9" />
+  <script type="importmap">
+  {
+    "imports": {
+      "./assets/js/calendar.js": "./assets/js/calendar.js?v=9",
+      "./assets/js/catalog.js": "./assets/js/catalog.js?v=9",
+      "./assets/js/cellar.js": "./assets/js/cellar.js?v=9",
+      "./assets/js/groceries.js": "./assets/js/groceries.js?v=9",
+      "./assets/js/modal.js": "./assets/js/modal.js?v=9",
+      "./assets/js/nav.js": "./assets/js/nav.js?v=9",
+      "./assets/js/recipes.data.js": "./assets/js/recipes.data.js?v=9",
+      "./assets/js/shopping.js": "./assets/js/shopping.js?v=9",
+      "./assets/js/store.js": "./assets/js/store.js?v=9",
+      "./assets/js/utils.js": "./assets/js/utils.js?v=9"
+    }
+  }
+  </script>
 </head>
 <body class="min-h-screen antialiased selection:bg-rhum-copper/40 selection:text-rhum-cream">
 
-  <!-- En-tête / Hero -->
-  <header class="relative pt-12 pb-10 px-4 sm:px-6 lg:px-8 overflow-hidden border-b border-rhum-border/50">
-    <div class="hero-glow"></div>
-    <div class="relative z-10 max-w-7xl mx-auto text-center">
-      <!-- Badge d'ouverture -->
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-xs uppercase tracking-[0.2em] text-rhum-gold mb-6">
-        <i data-lucide="flame" class="w-3.5 h-3.5"></i>
-        <span>Rhumerie Artisanale • Macération Accélérée</span>
-      </div>
-
-      <!-- Titre principal -->
-      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-rhum-cream leading-tight">
+  <!-- En-tête et navigation (en bas de l'écran sur mobile) -->
+  <header class="site-header">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-center md:justify-between gap-6">
+      <h1 class="font-serif text-2xl sm:text-3xl font-bold tracking-tight text-rhum-cream">
         L'Atelier du <span class="text-transparent bg-clip-text bg-gradient-to-r from-rhum-gold via-rhum-amber to-rhum-copper">Rhum Arrangé</span>
       </h1>
-      <p class="mt-2 font-serif italic text-xl sm:text-2xl text-rhum-copper/90">
-        Édition Infusion Rapide
-      </p>
-
-      <!-- Introduction -->
-      <p class="mt-5 max-w-2xl mx-auto text-sm sm:text-base text-rhum-muted leading-relaxed">
-        Découvrez <span data-recipe-count>54</span> recettes pensées pour révéler des arômes intenses en <strong class="text-rhum-cream font-medium">2 jours à 2 semaines</strong> seulement. 
-        Ajustez les quantités à votre bouteille, filtrez au moment exact et suivez vos bocaux en cours.
-      </p>
-
-      <!-- Liens rapides d'ancrage -->
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-        <a href="#catalogue" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-rhum-copper to-rhum-amber text-rhum-dark font-semibold text-sm hover:brightness-110 transition shadow-lg shadow-rhum-amber/20">
-          <i data-lucide="book-open" class="w-4 h-4"></i>
-          <span>Explorer les <span data-recipe-count>54</span> recettes</span>
+      <nav id="main-nav" aria-label="Navigation principale">
+        <a href="#catalogue">
+          <span class="nav-icon"><i data-lucide="book-open" class="w-5 h-5"></i><span class="nav-badge" hidden></span></span>
+          Recettes
         </a>
-        <a href="#courses" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass-panel text-rhum-cream text-sm font-medium hover:border-rhum-gold/60 transition">
-          <i data-lucide="shopping-basket" class="w-4 h-4 text-rhum-gold"></i>
-          Liste de courses
+        <a href="#courses">
+          <span class="nav-icon"><i data-lucide="shopping-basket" class="w-5 h-5"></i><span class="nav-badge" hidden></span></span>
+          Courses
         </a>
-        <a href="#tracker" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass-panel text-rhum-cream text-sm font-medium hover:border-rhum-gold/60 transition">
-          <i data-lucide="timer" class="w-4 h-4 text-rhum-gold"></i>
-          Ma cave
+        <a href="#tracker">
+          <span class="nav-icon"><i data-lucide="flask-conical" class="w-5 h-5"></i><span class="nav-badge" hidden></span></span>
+          Cave
         </a>
-        <a href="#secrets" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass-panel text-rhum-cream text-sm font-medium hover:border-rhum-gold/60 transition">
-          <i data-lucide="sparkles" class="w-4 h-4 text-rhum-copper"></i>
-          Secrets d'infusion
+        <a href="#secrets">
+          <span class="nav-icon"><i data-lucide="sparkles" class="w-5 h-5"></i><span class="nav-badge" hidden></span></span>
+          Conseils
         </a>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-20">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-8">
 
     <!-- Section Catalogue & Filtres -->
-    <section id="catalogue" class="space-y-8">
+    <section id="catalogue" class="flex flex-col gap-4 sm:gap-5" aria-label="Recettes">
+      <p class="hidden sm:block max-w-2xl text-rhum-muted leading-relaxed">
+        <span data-recipe-count>54</span> recettes prêtes en 2 jours à 2 semaines. Ajustez les quantités à votre bouteille,
+        filtrez au bon moment et suivez vos bocaux dans la cave.
+      </p>
       <!-- Barre de contrôle (Recherche + Filtres) -->
-      <div class="glass-panel rounded-2xl p-5 sm:p-6 space-y-5 shadow-xl">
-        <div class="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+      <div class="glass-panel rounded-2xl p-4 sm:p-6 space-y-4 sm:space-y-5">
+        <div class="flex gap-3 items-stretch justify-between">
           <!-- Recherche -->
           <div class="relative flex-1 max-w-xl">
             <i data-lucide="search" class="w-4 h-4 text-rhum-muted absolute left-4 top-1/2 -translate-y-1/2"></i>
             <input 
               id="search-input"
               type="text" 
-              placeholder="Rechercher un ingrédient, une recette (ex: cacao, gingembre, poire...)" 
+              placeholder="Recette ou ingrédient" aria-label="Rechercher une recette ou un ingrédient" 
               class="w-full pl-11 pr-4 py-3 rounded-xl bg-rhum-dark/80 border border-rhum-border text-sm text-rhum-cream placeholder:text-rhum-muted/70 focus:outline-none focus:border-rhum-gold transition"
             />
           </div>
@@ -88,10 +90,11 @@
           <!-- Bouton Favoris -->
           <button 
             id="fav-toggle-btn"
-            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-rhum-border bg-rhum-dark/60 text-sm font-medium text-rhum-cream hover:border-rhum-gold/60 transition"
+            aria-label="Mes favoris"
+            class="inline-flex items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-xl border border-rhum-border bg-rhum-dark/60 text-sm font-medium text-rhum-cream hover:border-rhum-gold/60 transition"
           >
             <i data-lucide="heart" class="w-4 h-4 text-rhum-copper"></i>
-            <span>Mes Favoris</span>
+            <span class="hidden sm:inline">Mes Favoris</span>
             <span id="fav-count-badge" class="ml-1 px-2 py-0.5 text-xs rounded-full bg-rhum-border text-rhum-gold font-semibold">0</span>
           </button>
         </div>
@@ -99,7 +102,7 @@
         <!-- Filtres Durée & Profils -->
         <div class="flex flex-col lg:flex-row gap-4 lg:items-center justify-between pt-4 border-t border-rhum-border/50">
           <!-- Durée -->
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="pill-row">
             <span class="text-xs uppercase tracking-wider text-rhum-muted mr-1 flex items-center gap-1.5">
               <i data-lucide="clock" class="w-3.5 h-3.5"></i> Durée :
             </span>
@@ -115,7 +118,7 @@
           </div>
 
           <!-- Profil aromatique -->
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="pill-row">
             <span class="text-xs uppercase tracking-wider text-rhum-muted mr-1 flex items-center gap-1.5">
               <i data-lucide="wine" class="w-3.5 h-3.5"></i> Profil :
             </span>
@@ -147,9 +150,11 @@
       </div>
 
       <!-- Grille des cartes de recettes -->
-      <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
         <!-- Injecté dynamiquement par JavaScript -->
       </div>
+
+      <button type="button" id="more-btn" class="btn-ghost w-full sm:w-auto sm:mx-auto sm:px-8 hidden"></button>
 
       <!-- État vide -->
       <div id="empty-state" class="hidden glass-panel rounded-2xl p-12 text-center">
@@ -164,7 +169,7 @@
 
 
     <!-- Section Liste de courses (rendue par assets/js/shopping.js) -->
-    <section id="courses" class="space-y-6">
+    <section id="courses" hidden class="space-y-6">
       <div>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rhum-cream">Liste de courses</h2>
         <p class="text-sm text-rhum-muted mt-2 max-w-2xl">
@@ -199,12 +204,12 @@
     </section>
 
     <!-- Section Ma cave (rendue par assets/js/cellar.js, sauvegardée en localStorage) -->
-    <section id="tracker" class="space-y-6">
+    <section id="tracker" hidden class="space-y-6">
       <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
           <span class="text-xs uppercase tracking-[0.2em] text-rhum-gold">Cave Personnelle</span>
           <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rhum-cream mt-1">Suivi de Macération</h2>
-          <p class="text-sm text-rhum-muted mt-2 max-w-2xl">
+          <p class="hidden sm:block text-sm text-rhum-muted mt-2 max-w-2xl">
             De la mise en bocal à la dernière goutte : étapes à ne pas rater, brassage, filtrage et notes de dégustation.
             Vos données restent dans ce navigateur, pensez à les exporter.
           </p>
@@ -218,6 +223,8 @@
 
       <div id="cellar-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
       <div id="cellar-today"></div>
+
+      <button type="button" id="jar-open" class="btn-primary only-mobile w-full"><i data-lucide="plus" class="w-4 h-4"></i>Nouveau bocal</button>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Formulaire d'ajout / modification -->
@@ -262,7 +269,7 @@
               <input id="jar-note" type="text" maxlength="200" placeholder="Ex: rhum utilisé, variante..." class="field" />
             </div>
             <button type="submit" id="jar-submit" class="btn-primary w-full">Lancer la macération</button>
-            <button type="button" id="jar-cancel" class="btn-ghost w-full hidden">Annuler la modification</button>
+            <button type="button" id="jar-cancel" class="btn-ghost only-mobile w-full">Annuler</button>
           </form>
         </div>
 
@@ -274,7 +281,7 @@
       </div>
     </section>
     <!-- Section Les Secrets d'une Infusion Rapide -->
-    <section id="secrets" class="space-y-6 pb-8">
+    <section id="secrets" hidden class="space-y-6 pb-8">
       <div class="text-center max-w-2xl mx-auto">
         <span class="text-xs uppercase tracking-[0.2em] text-rhum-gold">Savoir-Faire</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rhum-cream mt-1">
@@ -438,12 +445,9 @@
     </div>
   </div>
 
-  <!-- Raccourci flottant vers la liste de courses -->
-  <a href="#courses" id="shopping-bar" class="btn-primary"><i data-lucide="shopping-basket" class="w-4 h-4"></i><span id="shopping-bar-label"></span></a>
-
   <!-- Conteneur de notifications Toast -->
   <div id="toast-container"></div>
 
-  <script type="module" src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/main.js?v=9"></script>
 </body>
 </html>

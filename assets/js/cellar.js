@@ -2,6 +2,7 @@
 import { RECIPES } from "./recipes.data.js";
 import { state, saveJars, buildSteps, normalizeJar, findRecipe, findRecipeByTitle, exportData, importData } from "./store.js";
 import { $, esc, uid, todayISO, addDays, daysBetween, formatDate, plural, downloadFile, showToast, refreshIcons } from "./utils.js";
+import { setBadge, showView } from "./nav.js";
 import { downloadCalendar } from "./calendar.js";
 import { renderRecipes, updateFavCountBadge } from "./catalog.js";
 
@@ -223,6 +224,7 @@ function renderJar(jar) {
 
 export function renderCellar() {
   const tasks = todayTasks();
+  setBadge("tracker", tasks.length);
   renderStats(tasks);
   renderToday(tasks);
   renderTabs();
@@ -289,8 +291,8 @@ const actions = {
     fillForm(jar);
     $("jar-form-title").textContent = "Modifier le bocal";
     $("jar-submit").textContent = "Enregistrer";
-    $("jar-cancel").classList.remove("hidden");
-    $("jar-form-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+    $("jar-cancel").classList.remove("only-mobile");
+    openForm();
   },
   again(jar) { prefillJarForm(jar); },
   delete(jar) {
@@ -321,13 +323,22 @@ function fillForm({ name, startDate = todayISO(), days, volume, note = "" }) {
   updateHint();
 }
 
+/** Sur mobile le formulaire est replié : on l'ouvre et on l'amène à l'écran. */
+function openForm() {
+  $("jar-form-panel").classList.add("is-open");
+  $("jar-open").classList.add("hidden");
+  $("jar-form-panel").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
 function resetForm() {
   editingId = null;
   $("tracker-form").reset();
   $("jar-date").value = todayISO();
   $("jar-form-title").textContent = "Nouveau bocal";
   $("jar-submit").textContent = "Lancer la macération";
-  $("jar-cancel").classList.add("hidden");
+  $("jar-cancel").classList.add("only-mobile");
+  $("jar-form-panel").classList.remove("is-open");
+  $("jar-open").classList.remove("hidden");
   toggleCustomName();
   updateHint();
 }
@@ -366,7 +377,8 @@ function onRecipeChange() {
 export function prefillJarForm({ name, days, volume, note }) {
   resetForm();
   fillForm({ name, days, volume, note });
-  $("jar-form-panel").scrollIntoView({ behavior: "smooth", block: "center" });
+  showView("tracker");
+  openForm();
   showToast("Formulaire prérempli, il ne reste qu'à lancer", "timer");
 }
 
@@ -424,6 +436,7 @@ export function initCellar() {
     <option value="${CUSTOM}">Ma propre recette</option>`;
   $("tracker-form").addEventListener("submit", submitForm);
   $("jar-cancel").addEventListener("click", resetForm);
+  $("jar-open").addEventListener("click", openForm);
   $("jar-recipe").addEventListener("change", onRecipeChange);
   $("jar-date").addEventListener("input", updateHint);
   $("jar-days").addEventListener("input", updateHint);
