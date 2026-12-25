@@ -12,129 +12,12 @@
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Playfair Display"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
-          },
-          colors: {
-            rhum: {
-              dark: '#0f0a07',
-              wood: '#18100c',
-              card: '#221712',
-              border: '#3a271d',
-              amber: '#d97706',
-              copper: '#c87533',
-              gold: '#e5a93c',
-              cream: '#f5ece1',
-              muted: '#a89685'
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <script src="assets/js/tailwind.config.js"></script>
 
-  <!-- Icônes Lucide -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Icônes Lucide (version figée) -->
+  <script src="https://unpkg.com/lucide@1.96.0/dist/umd/lucide.min.js"></script>
 
-  <style>
-    /* Styles personnalisés & ambiance rhumerie */
-    body {
-      background-color: #0f0a07;
-      background-image: 
-        radial-gradient(circle at 15% 15%, rgba(200, 117, 51, 0.12) 0%, transparent 40%),
-        radial-gradient(circle at 85% 30%, rgba(217, 119, 6, 0.08) 0%, transparent 45%),
-        radial-gradient(circle at 50% 85%, rgba(161, 75, 29, 0.1) 0%, transparent 50%);
-      color: #f5ece1;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      overflow-x: hidden;
-    }
-
-    /* Effet de verre sombre / Glassmorphism */
-    .glass-panel {
-      background: rgba(34, 23, 18, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(200, 117, 51, 0.22);
-    }
-
-    .glass-card {
-      background: linear-gradient(145deg, rgba(38, 25, 19, 0.85) 0%, rgba(24, 16, 12, 0.92) 100%);
-      border: 1px solid rgba(200, 117, 51, 0.18);
-      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .glass-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(229, 169, 60, 0.55);
-      box-shadow: 0 18px 36px -12px rgba(0, 0, 0, 0.65), 0 0 20px rgba(200, 117, 51, 0.12);
-    }
-
-    /* Scrollbar élégante */
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #140d09;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #4d3325;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #c87533;
-    }
-
-    /* Animation d'apparition fluide */
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .animate-fade-in {
-      animation: fadeIn 0.35s ease-out forwards;
-    }
-
-    /* Texture subtile de l'en-tête */
-    .hero-glow {
-      position: absolute;
-      top: -120px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 80vw;
-      max-width: 900px;
-      height: 360px;
-      background: radial-gradient(ellipse at center, rgba(217, 119, 6, 0.22) 0%, rgba(200, 117, 51, 0.06) 45%, transparent 70%);
-      filter: blur(40px);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Style des badges actifs */
-    .filter-pill.active {
-      background: linear-gradient(135deg, #c87533 0%, #d97706 100%);
-      color: #0f0a07;
-      border-color: transparent;
-      font-weight: 600;
-      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
-    }
-
-    /* Toast de notification */
-    #toast-container {
-      position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body class="min-h-screen antialiased selection:bg-rhum-copper/40 selection:text-rhum-cream">
 
@@ -170,7 +53,7 @@
         </a>
         <a href="#tracker" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass-panel text-rhum-cream text-sm font-medium hover:border-rhum-gold/60 transition">
           <i data-lucide="timer" class="w-4 h-4 text-rhum-gold"></i>
-          Suivi de macération
+          Ma cave
         </a>
         <a href="#secrets" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl glass-panel text-rhum-cream text-sm font-medium hover:border-rhum-gold/60 transition">
           <i data-lucide="sparkles" class="w-4 h-4 text-rhum-copper"></i>
@@ -254,7 +137,7 @@
       <!-- Compteur de résultats -->
       <div class="flex items-center justify-between text-xs sm:text-sm text-rhum-muted px-1">
         <p><span id="results-count" class="text-rhum-gold font-semibold">14</span> recette(s) affichée(s)</p>
-        <button id="reset-filters-btn" class="hidden text-rhum-copper hover:text-rhum-gold underline underline-offset-4 transition">
+        <button id="reset-filters-btn" data-reset-filters class="hidden text-rhum-copper hover:text-rhum-gold underline underline-offset-4 transition">
           Réinitialiser les filtres
         </button>
       </div>
@@ -269,113 +152,88 @@
         <i data-lucide="glass-water" class="w-12 h-12 text-rhum-muted/50 mx-auto mb-4"></i>
         <h3 class="font-serif text-xl text-rhum-cream mb-2">Aucune recette trouvée</h3>
         <p class="text-sm text-rhum-muted mb-6">Essayez de modifier vos filtres ou votre terme de recherche.</p>
-        <button onclick="resetAllFilters()" class="px-5 py-2.5 rounded-xl bg-rhum-copper text-rhum-dark font-semibold text-sm hover:brightness-110 transition">
+        <button data-reset-filters class="px-5 py-2.5 rounded-xl bg-rhum-copper text-rhum-dark font-semibold text-sm hover:brightness-110 transition">
           Afficher toutes les recettes
         </button>
       </div>
     </section>
 
-    <!-- Section Suivi de Macération (localStorage) -->
+
+    <!-- Section Ma cave (rendue par assets/js/cellar.js, sauvegardée en localStorage) -->
     <section id="tracker" class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
         <div>
           <span class="text-xs uppercase tracking-[0.2em] text-rhum-gold">Cave Personnelle</span>
-          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rhum-cream mt-1">
-            Suivi de Macération
-          </h2>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-rhum-cream mt-1">Suivi de Macération</h2>
           <p class="text-sm text-rhum-muted mt-2 max-w-2xl">
-            Enregistrez vos bocaux en cours d'infusion. L'application calcule automatiquement votre date idéale de filtrage et de dégustation (sauvegardé dans votre navigateur).
+            De la mise en bocal à la dernière goutte : étapes à ne pas rater, brassage, filtrage et notes de dégustation.
+            Vos données restent dans ce navigateur, pensez à les exporter.
           </p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="export-btn" class="btn-ghost"><i data-lucide="download" class="w-4 h-4"></i>Exporter</button>
+          <button type="button" id="import-btn" class="btn-ghost"><i data-lucide="upload" class="w-4 h-4"></i>Importer</button>
+          <input type="file" id="import-file" accept="application/json,.json" class="hidden" aria-label="Fichier de sauvegarde" />
         </div>
       </div>
 
+      <div id="cellar-stats" class="grid grid-cols-2 lg:grid-cols-4 gap-3"></div>
+      <div id="cellar-today"></div>
+
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <!-- Formulaire d'ajout de bocal -->
-        <div class="glass-panel rounded-2xl p-6 h-fit">
+        <!-- Formulaire d'ajout / modification -->
+        <div id="jar-form-panel" class="glass-panel rounded-2xl p-6 h-fit">
           <h3 class="font-serif text-xl text-rhum-cream mb-4 flex items-center gap-2">
-            <i data-lucide="plus-circle" class="w-5 h-5 text-rhum-gold"></i>
-            Nouveau bocal
+            <i data-lucide="flask-conical" class="w-5 h-5 text-rhum-gold"></i>
+            <span id="jar-form-title">Nouveau bocal</span>
           </h3>
           <form id="tracker-form" class="space-y-4">
             <div>
-              <label for="jar-recipe" class="block text-xs uppercase tracking-wider text-rhum-muted mb-1.5">Nom de la recette</label>
-              <input 
-                id="jar-recipe" 
-                type="text" 
-                list="recipe-suggestions"
-                required
-                placeholder="Ex: Framboises & Cacao"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-rhum-dark/80 border border-rhum-border text-sm text-rhum-cream focus:outline-none focus:border-rhum-gold transition"
-              />
-              <datalist id="recipe-suggestions"></datalist>
+              <label for="jar-recipe" class="field-label">Recette</label>
+              <select id="jar-recipe" required class="field"></select>
             </div>
-
+            <div id="jar-name-row" class="hidden">
+              <label for="jar-name" class="field-label">Nom de votre recette</label>
+              <input id="jar-name" type="text" maxlength="80" placeholder="Ex: Litchi & Rose" class="field" />
+            </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="jar-date" class="block text-xs uppercase tracking-wider text-rhum-muted mb-1.5">Date de début</label>
-                <input 
-                  id="jar-date" 
-                  type="date" 
-                  required
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-rhum-dark/80 border border-rhum-border text-sm text-rhum-cream focus:outline-none focus:border-rhum-gold transition"
-                />
+                <label for="jar-date" class="field-label">Début</label>
+                <input id="jar-date" type="date" required class="field" />
               </div>
               <div>
-                <label for="jar-days" class="block text-xs uppercase tracking-wider text-rhum-muted mb-1.5">Durée cible (jours)</label>
-                <input 
-                  id="jar-days" 
-                  type="number" 
-                  min="1" 
-                  max="90" 
-                  value="5"
-                  required
-                  class="w-full px-3.5 py-2.5 rounded-xl bg-rhum-dark/80 border border-rhum-border text-sm text-rhum-cream focus:outline-none focus:border-rhum-gold transition"
-                />
+                <label for="jar-days" class="field-label">Durée (jours)</label>
+                <input id="jar-days" type="number" min="1" max="365" required class="field" />
               </div>
             </div>
-
+            <p id="jar-hint" class="text-xs text-rhum-gold leading-relaxed" aria-live="polite"></p>
             <div>
-              <label for="jar-volume" class="block text-xs uppercase tracking-wider text-rhum-muted mb-1.5">Volume</label>
-              <select id="jar-volume" class="w-full px-3.5 py-2.5 rounded-xl bg-rhum-dark/80 border border-rhum-border text-sm text-rhum-cream focus:outline-none focus:border-rhum-gold transition">
+              <label for="jar-volume" class="field-label">Volume</label>
+              <select id="jar-volume" class="field">
                 <option value="50 cl">50 cl</option>
                 <option value="70 cl" selected>70 cl</option>
                 <option value="1 L">1 L</option>
+                <option value="1,5 L">1,5 L</option>
+                <option value="2 L">2 L</option>
+                <option value="3 L">3 L</option>
               </select>
             </div>
-
             <div>
-              <label for="jar-note" class="block text-xs uppercase tracking-wider text-rhum-muted mb-1.5">Note (optionnel)</label>
-              <input 
-                id="jar-note" 
-                type="text" 
-                placeholder="Ex: Retirer la menthe à J+2"
-                class="w-full px-3.5 py-2.5 rounded-xl bg-rhum-dark/80 border border-rhum-border text-sm text-rhum-cream focus:outline-none focus:border-rhum-gold transition"
-              />
+              <label for="jar-note" class="field-label">Note (optionnel)</label>
+              <input id="jar-note" type="text" maxlength="200" placeholder="Ex: rhum utilisé, variante..." class="field" />
             </div>
-
-            <button 
-              type="submit"
-              class="w-full py-3 rounded-xl bg-gradient-to-r from-rhum-copper to-rhum-amber text-rhum-dark font-semibold text-sm hover:brightness-110 transition shadow-lg shadow-rhum-amber/15"
-            >
-              Lancer la macération
-            </button>
+            <button type="submit" id="jar-submit" class="btn-primary w-full">Lancer la macération</button>
+            <button type="button" id="jar-cancel" class="btn-ghost w-full hidden">Annuler la modification</button>
           </form>
         </div>
 
-        <!-- Liste des bocaux en cours -->
+        <!-- Bocaux et bouteilles -->
         <div class="lg:col-span-2 space-y-4">
-          <div id="tracker-list" class="space-y-4">
-            <!-- Injecté dynamiquement -->
-          </div>
-          <div id="tracker-empty" class="hidden glass-panel rounded-2xl p-10 text-center">
-            <i data-lucide="flask-conical" class="w-10 h-10 text-rhum-muted/50 mx-auto mb-3"></i>
-            <p class="font-serif text-lg text-rhum-cream">Aucun bocal en cours</p>
-            <p class="text-xs sm:text-sm text-rhum-muted mt-1">Ajoutez une macération à gauche ou cliquez sur « Suivre ce bocal » dans une recette.</p>
-          </div>
+          <div id="cellar-tabs" class="flex flex-wrap gap-2" role="group" aria-label="Filtrer la cave"></div>
+          <div id="tracker-list" class="space-y-4"></div>
         </div>
       </div>
     </section>
-
     <!-- Section Les Secrets d'une Infusion Rapide -->
     <section id="secrets" class="space-y-6 pb-8">
       <div class="text-center max-w-2xl mx-auto">
@@ -540,869 +398,6 @@
   <!-- Conteneur de notifications Toast -->
   <div id="toast-container"></div>
 
-  <script>
-    // ==========================================
-    // DONNÉES DES 14 RECETTES (Quantités de base pour 1 L de rhum)
-    // ==========================================
-    const RECIPES = [
-      {
-        id: "framboises-cacao",
-        title: "Framboises & Cacao",
-        badge: "Recette Perso",
-        durationCategory: "Rapide",
-        durationLabel: "1 semaine",
-        defaultDays: 7,
-        profile: "Gourmand",
-        sweetness: 3, // sur 5
-        sweetnessLabel: "Équilibré",
-        icon: "cherry",
-        shortDesc: "L'acidité vibrante des framboises subtilement arrondie par la profondeur torréfiée du grué de cacao.",
-        ingredients: [
-          { name: "Rhum blanc agricole (40° à 50°)", qty: 100, unit: "cl" },
-          { name: "Framboises fraîches ou surgelées", qty: 280, unit: "g" },
-          { name: "Grué de cacao (ou fèves concassées)", qty: 35, unit: "g" },
-          { name: "Sirop de sucre de canne (selon goût)", qty: 6, unit: "cl" },
-          { name: "Gousse de vanille fendue (optionnel)", qty: 0.5, unit: "gousse" }
-        ],
-        steps: [
-          "Versez les framboises légèrement écrasées dans votre bocal propre (si elles sont surgelées, mettez-les directement sans décongeler).",
-          "Ajoutez le grué de cacao et la demi-gousse de vanille fendue.",
-          "Recouvrez avec le rhum agricole et le sirop de sucre de canne.",
-          "Fermez hermétiquement, secouez délicatement et placez à l'abri de la lumière."
-        ],
-        tip: "Le grué de cacao infuse vite et peut apporter une amertume chocolatée trop intense au-delà de 8 à 10 jours. Goûtez dès le 5e jour et filtrez au filtre à café pour un rendu limpide."
-      },
-      {
-        id: "fraise-basilic",
-        title: "Fraise & Basilic",
-        badge: "Recette Perso",
-        durationCategory: "Express",
-        durationLabel: "3-5 jours",
-        defaultDays: 4,
-        profile: "Herbacé / Frais",
-        sweetness: 4,
-        sweetnessLabel: "Doux",
-        icon: "leaf",
-        shortDesc: "Un grand classique estival revisité : la rondeur du sirop de fraise réveillée par le basilic frais.",
-        ingredients: [
-          { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
-          { name: "Fraises bien mûres coupées en quartiers", qty: 320, unit: "g" },
-          { name: "Feuilles de basilic frais", qty: 12, unit: "feuilles" },
-          { name: "Sirop de fraise maison (ou sucre de canne)", qty: 10, unit: "cl" },
-          { name: "Trait de jus de citron vert", qty: 1.5, unit: "cl" }
-        ],
-        steps: [
-          "Lavez, équeutez et coupez les fraises en petits quartiers pour accélérer l'extraction.",
-          "Placez les fraises dans le bocal avec le sirop et le trait de citron vert (qui fixe la couleur).",
-          "Déposez les feuilles de basilic entières (sans les froisser pour éviter de libérer l'amertume de la chlorophylle).",
-          "Complétez avec le rhum et mélangez doucement."
-        ],
-        tip: "Retirez impérativement les feuilles de basilic au bout de 48h ! Au-delà, elles noircissent et donnent un goût herbacé rance. Laissez les fraises 2 à 3 jours de plus si souhaité."
-      },
-      {
-        id: "ananas-coco-framboise",
-        title: "Ananas Déshydraté, Coco & Framboise",
-        badge: "Recette Perso",
-        durationCategory: "Rapide",
-        durationLabel: "1-2 semaines",
-        defaultDays: 10,
-        profile: "Fruité",
-        sweetness: 3,
-        sweetnessLabel: "Sec & Fruité",
-        icon: "palmtree",
-        shortDesc: "Un voyage tropical sec et précis grâce aux fruits déshydratés qui concentrent les arômes sans diluer l'alcool.",
-        ingredients: [
-          { name: "Rhum blanc ou ambré léger", qty: 100, unit: "cl" },
-          { name: "Ananas déshydraté en dés", qty: 180, unit: "g" },
-          { name: "Copeaux de noix de coco séchée", qty: 60, unit: "g" },
-          { name: "Framboises lyophilisées ou surgelées", qty: 100, unit: "g" },
-          { name: "Sucre de canne liquide", qty: 4, unit: "cl" }
-        ],
-        steps: [
-          "Déposez l'ananas déshydraté et les copeaux de coco (légèrement toastés à sec 2 min à la poêle pour plus de parfum).",
-          "Ajoutez les framboises qui vont apporter une belle robe rubis et une touche acidulée.",
-          "Versez le rhum et le sucre de canne. Les fruits secs vont absorber une partie du liquide les premiers jours.",
-          "Secouez quotidiennement pendant 10 à 14 jours."
-        ],
-        tip: "Comme les fruits déshydratés ne contiennent pas d'eau, ce rhum reste très franc en degré d'alcool. Filtrez soigneusement à l'aide d'un linge fin ou d'une étamine pour retenir les petits copeaux de coco."
-      },
-      {
-        id: "citron-vert-gingembre-menthe",
-        title: "Citron vert – Gingembre – Menthe",
-        badge: "Express",
-        durationCategory: "Express",
-        durationLabel: "2-4 jours",
-        defaultDays: 3,
-        profile: "Herbacé / Frais",
-        sweetness: 2,
-        sweetnessLabel: "Plutôt sec",
-        icon: "citrus",
-        shortDesc: "Façon Mojito corsé : ultra tonique, mordant et désaltérant, prêt en seulement 48 à 96 heures.",
-        ingredients: [
-          { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
-          { name: "Citrons verts bio (zestes sans le blanc + jus d'un)", qty: 3, unit: "citrons" },
-          { name: "Gingembre frais râpé ou tranché fin", qty: 45, unit: "g" },
-          { name: "Branches de menthe fraîche", qty: 3, unit: "branches" },
-          { name: "Sirop de sucre de canne", qty: 6, unit: "cl" }
-        ],
-        steps: [
-          "Prélevez finement les zestes des citrons verts avec un économe en évitant la partie blanche (ziste) très amère.",
-          "Épluchez et émincez le gingembre en lamelles très fines.",
-          "Ajoutez les branches de menthe entières, le rhum et le sirop de sucre de canne.",
-          "Mélangez et laissez infuser au frais ou à température ambiante."
-        ],
-        tip: "Retirez la menthe dès 24 à 48h pour préserver sa fraîcheur verte. Le gingembre peut rester 3 à 4 jours selon la puissance piquante recherchée."
-      },
-      {
-        id: "orange-sanguine-romarin",
-        title: "Orange sanguine – Romarin",
-        badge: "Express",
-        durationCategory: "Express",
-        durationLabel: "3-5 jours",
-        defaultDays: 4,
-        profile: "Herbacé / Frais",
-        sweetness: 2,
-        sweetnessLabel: "Sec & Vif",
-        icon: "sun",
-        shortDesc: "Un profil résolument sec, méditerranéen et résineux qui casse les codes du rhum arrangé sucré.",
-        ingredients: [
-          { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
-          { name: "Oranges sanguines bio (zestes + moitié du jus)", qty: 3, unit: "oranges" },
-          { name: "Brins de romarin frais", qty: 2, unit: "brins" },
-          { name: "Miel liquide doux (optionnel)", qty: 3, unit: "c. à soupe" }
-        ],
-        steps: [
-          "Prélevez les zestes des oranges sanguines sans le blanc.",
-          "Pressez le jus d'une orange et demie pour apporter une belle couleur ambrée-rosée.",
-          "Ajoutez les brins de romarin frais, le miel (facultatif) et recouvrez avec le rhum.",
-          "Secouez une fois par jour."
-        ],
-        tip: "Le romarin est très puissant : goûtez dès le 2e jour et retirez les brins dès que la note résineuse vous convient. Zéro amertume garantie."
-      },
-      {
-        id: "cafe-orange",
-        title: "Café – Écorce d'orange",
-        badge: "Express",
-        durationCategory: "Express",
-        durationLabel: "4-7 jours",
-        defaultDays: 5,
-        profile: "Épicé / Corsé",
-        sweetness: 1,
-        sweetnessLabel: "Très sec",
-        icon: "coffee",
-        shortDesc: "Puissant, sec et complexe : un digestif d'exception aux notes torréfiées et d'agrumes confits.",
-        ingredients: [
-          { name: "Rhum ambré ou vieux", qty: 100, unit: "cl" },
-          { name: "Grains de café arabica légèrement concassés", qty: 45, unit: "g" },
-          { name: "Écorce d'orange bio (sans le blanc)", qty: 1, unit: "orange" },
-          { name: "Sucre brun (cassonade)", qty: 4, unit: "c. à soupe" }
-        ],
-        steps: [
-          "Concassez grossièrement les grains de café dans un mortier (sans les réduire en poudre).",
-          "Prélevez l'écorce d'une belle orange bio.",
-          "Placez le café, l'écorce et la cassonade dans le bocal puis versez le rhum ambré.",
-          "Laissez infuser en secouant chaque jour pour dissoudre le sucre."
-        ],
-        tip: "Ne dépassez pas 7 jours avec le café ! Au-delà, les tanins torréfiés apportent une amertume sèche qui masque les arômes d'orange. Filtrez au filtre à papier."
-      },
-      {
-        id: "pamplemousse-timut",
-        title: "Pamplemousse – Poivre de Timut",
-        badge: "Express",
-        durationCategory: "Express",
-        durationLabel: "3-5 jours",
-        defaultDays: 4,
-        profile: "Épicé / Corsé",
-        sweetness: 2,
-        sweetnessLabel: "Sec & Électrique",
-        icon: "zap",
-        shortDesc: "Le poivre népalais de Timut libère des notes naturelles d'agrumes et un léger picotement électrique en bouche.",
-        ingredients: [
-          { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
-          { name: "Pamplemousse rose bio (zestes + jus)", qty: 1, unit: "pamplemousse" },
-          { name: "Baies de poivre de Timut concassées", qty: 1.5, unit: "c. à café" },
-          { name: "Sirop d'agave ou sucre de canne", qty: 5, unit: "cl" }
-        ],
-        steps: [
-          "Zestez le pamplemousse très finement et pressez la moitié de sa pulpe.",
-          "Écrasez grossièrement les baies de Timut pour libérer leurs huiles essentielles.",
-          "Réunissez tous les ingrédients dans le bocal avec le rhum.",
-          "Agitez et laissez reposer 3 à 5 jours."
-        ],
-        tip: "Goûtez dès le 3e jour : le poivre de Timut est très aromatique. Filtrez dès que la sensation légèrement vibrante en fin de bouche est parfaitement équilibrée."
-      },
-      {
-        id: "poire-cardamome-vanille",
-        title: "Poire – Cardamome – Vanille",
-        badge: "Rapide",
-        durationCategory: "Rapide",
-        durationLabel: "1-2 semaines",
-        defaultDays: 10,
-        profile: "Épicé / Corsé",
-        sweetness: 3,
-        sweetnessLabel: "Rond & Épicé",
-        icon: "sparkles",
-        shortDesc: "Une douceur veloutée d'automne réhaussée par les notes citronnées et camphrées de la cardamome verte.",
-        ingredients: [
-          { name: "Rhum blanc ou ambré", qty: 100, unit: "cl" },
-          { name: "Poires bien mûres (type Conférence) en petits dés", qty: 400, unit: "g" },
-          { name: "Gousses de cardamome verte légèrement écrasées", qty: 8, unit: "gousses" },
-          { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
-          { name: "Sucre de canne liquide", qty: 5, unit: "cl" }
-        ],
-        steps: [
-          "Coupez les poires mûres en tout petits dés (conservez la peau si elles sont bio).",
-          "Ouvrez légèrement les gousses de cardamome avec le plat d'un couteau.",
-          "Fendez la gousse de vanille en deux et grattez les graines dans le bocal.",
-          "Ajoutez le rhum et le sucre, puis laissez infuser 1 à 2 semaines."
-        ],
-        tip: "La cardamome est une épice puissante : si vous préférez un résultat plus subtil, retirez les gousses au bout de 5 à 6 jours et laissez les poires terminer leur infusion."
-      },
-      {
-        id: "banane-flambee-tonka",
-        title: "Banane flambée – Fève Tonka",
-        badge: "Rapide",
-        durationCategory: "Rapide",
-        durationLabel: "1 semaine",
-        defaultDays: 7,
-        profile: "Gourmand",
-        sweetness: 5,
-        sweetnessLabel: "Très gourmand",
-        icon: "flame",
-        shortDesc: "La caramélisation éclair à la poêle libère les sucres de la banane, sublimée par la fève tonka râpée.",
-        ingredients: [
-          { name: "Rhum ambré", qty: 100, unit: "cl" },
-          { name: "Bananes bien mûres en rondelles", qty: 3, unit: "bananes" },
-          { name: "Fève tonka finement râpée", qty: 0.5, unit: "fève" },
-          { name: "Sucre roux (pour caraméliser)", qty: 4, unit: "c. à soupe" },
-          { name: "Beurre demi-sel (une noisette optionnelle)", qty: 10, unit: "g" }
-        ],
-        steps: [
-          "Faites revenir les rondelles de banane à la poêle avec le sucre roux pendant 3 à 4 minutes jusqu'à ce qu'elles dorent et caramélisent.",
-          "Déglacez avec un tout petit peu de rhum (flambez avec précaution si vous le souhaitez) puis laissez tiédir.",
-          "Versez dans le bocal, ajoutez la demi-fève tonka râpée et complétez avec le reste du rhum.",
-          "Laissez infuser 7 jours en secouant tous les jours."
-        ],
-        tip: "La cuisson casse les fibres de la banane et accélère l'infusion. Ne mettez jamais plus d'une demi-fève tonka par litre, son parfum d'amande et de vanille est très concentré."
-      },
-      {
-        id: "kiwi-citron-vert-coriandre",
-        title: "Kiwi – Citron vert – Coriandre fraîche",
-        badge: "Express",
-        durationCategory: "Express",
-        durationLabel: "5-7 jours",
-        defaultDays: 6,
-        profile: "Herbacé / Frais",
-        sweetness: 3,
-        sweetnessLabel: "Acidulé & Vert",
-        icon: "sprout",
-        shortDesc: "Un arrangement audacieux, acidulé et très végétal, parfait pour surprendre à l'apéritif.",
-        ingredients: [
-          { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
-          { name: "Kiwis bien mûrs coupés en dés", qty: 4, unit: "kiwis" },
-          { name: "Citron vert bio (zeste)", qty: 1, unit: "citron" },
-          { name: "Brins de coriandre fraîche", qty: 6, unit: "brins" },
-          { name: "Sirop de sucre de canne", qty: 7, unit: "cl" }
-        ],
-        steps: [
-          "Épluchez les kiwis et coupez-les en dés réguliers.",
-          "Ajoutez le zeste finement prélevé du citron vert et le sirop de sucre de canne.",
-          "Déposez la coriandre fraîche lavée et séchée, puis versez le rhum.",
-          "Laissez macérer 5 à 7 jours."
-        ],
-        tip: "La coriandre fraîche diffuse très rapidement : retirez-la obligatoirement au bout de 48 heures pour conserver une note fraîche et citronnée sans amertume."
-      },
-      {
-        id: "ananas-roti-piment",
-        title: "Ananas rôti – Piment oiseau",
-        badge: "Rapide",
-        durationCategory: "Rapide",
-        durationLabel: "10-15 jours",
-        defaultDays: 12,
-        profile: "Épicé / Corsé",
-        sweetness: 3,
-        sweetnessLabel: "Fruité & Piquant",
-        icon: "flame",
-        shortDesc: "L'ananas caramélisé au four rencontre la chaleur franche du piment oiseau (ou d'Espelette).",
-        ingredients: [
-          { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
-          { name: "Ananas frais (chair en dés)", qty: 450, unit: "g" },
-          { name: "Piment oiseau (fendu légèrement)", qty: 1, unit: "piment" },
-          { name: "Sucre roux (pour rôtir)", qty: 3, unit: "c. à soupe" },
-          { name: "Gousse de vanille (optionnel)", qty: 0.5, unit: "gousse" }
-        ],
-        steps: [
-          "Enrobez les dés d'ananas de sucre roux et passez-les 15 minutes au four à 190°C (ou à la poêle) jusqu'à légère caramélisation.",
-          "Laissez tiédir complètement puis mettez l'ananas rôti et son jus dans le bocal.",
-          "Ajoutez le piment oiseau et versez le rhum.",
-          "Laissez macérer 10 à 15 jours."
-        ],
-        tip: "Surveillez le piquant chaque jour ! Retirez le piment oiseau dès 24 à 48h si vous voulez une chaleur douce en fin de bouche, avant qu'il ne devienne trop brûlant."
-      },
-      {
-        id: "mangue-passion-poivre-blanc",
-        title: "Mangue rôtie – Fruit de la passion – Poivre blanc",
-        badge: "Bonus Original",
-        durationCategory: "Rapide",
-        durationLabel: "1 semaine",
-        defaultDays: 7,
-        profile: "Fruité",
-        sweetness: 4,
-        sweetnessLabel: "Exotique & Doux",
-        icon: "sun",
-        shortDesc: "Une création solaire et veloutée où la mangue rôtie s'équilibre avec l'acidité de la passion et la finesse du poivre blanc.",
-        ingredients: [
-          { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
-          { name: "Mangue mûre coupée en dés", qty: 350, unit: "g" },
-          { name: "Fruits de la passion (pulpe)", qty: 4, unit: "fruits" },
-          { name: "Grains de poivre blanc concassés", qty: 10, unit: "grains" },
-          { name: "Sucre de canne liquide", qty: 5, unit: "cl" }
-        ],
-        steps: [
-          "Poêlez les dés de mangue 3 minutes à feu vif pour attendrir les fibres et révéler les sucres.",
-          "Laissez tiédir, puis placez la mangue dans le bocal avec la pulpe et les graines des fruits de la passion.",
-          "Ajoutez le poivre blanc légèrement concassé, le sucre et versez le rhum.",
-          "Secouez quotidiennement pendant 7 jours."
-        ],
-        tip: "Filtrez avec un tamis fin pour retirer les pépins de passion et la pulpe de mangue. Servez très frais en apéritif ou sur un glaçon."
-      },
-      {
-        id: "the-noir-fume-peche-citron",
-        title: "Thé noir fumé – Pêche – Zeste de citron",
-        badge: "Bonus Original",
-        durationCategory: "Express",
-        durationLabel: "2-3 jours",
-        defaultDays: 3,
-        profile: "Épicé / Corsé",
-        sweetness: 2,
-        sweetnessLabel: "Subtil & Fumé",
-        icon: "coffee",
-        shortDesc: "Inspiré d'un thé glacé gastronomique : le côté boisé du Lapsang Souchong adouci par la pêche juteuse.",
-        ingredients: [
-          { name: "Rhum blanc ou ambré léger", qty: 100, unit: "cl" },
-          { name: "Thé noir fumé (Lapsang Souchong)", qty: 1.5, unit: "c. à soupe" },
-          { name: "Pêches jaunes mûres en fines tranches", qty: 2, unit: "pêches" },
-          { name: "Zeste de citron jaune bio", qty: 1, unit: "citron" },
-          { name: "Sirop de sucre de canne", qty: 4, unit: "cl" }
-        ],
-        steps: [
-          "Déposez les pêches tranchées finement et le zeste de citron dans le bocal.",
-          "Ajoutez le thé noir fumé en vrac (ou dans un grand sachet mousseline pour faciliter le retrait).",
-          "Versez le rhum et le sirop de sucre de canne.",
-          "Laissez infuser 2 à 3 jours maximum."
-        ],
-        tip: "Le thé diffuse extrêmement vite dans l'alcool ! Retirez les feuilles de thé dès 24 à 36 heures pour éviter l'astringence des tanins, puis laissez la pêche infuser un jour supplémentaire."
-      },
-      {
-        id: "hibiscus-citron-vert-gingembre",
-        title: "Hibiscus (Bissap) – Citron vert – Gingembre",
-        badge: "Bonus Original",
-        durationCategory: "Express",
-        durationLabel: "3-4 jours",
-        defaultDays: 3,
-        profile: "Fruité",
-        sweetness: 3,
-        sweetnessLabel: "Floral & Acidulé",
-        icon: "flower-2",
-        shortDesc: "Une robe rubis spectaculaire et un goût floral évoquant la groseille, dynamisé par le gingembre.",
-        ingredients: [
-          { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
-          { name: "Fleurs d'hibiscus séchées (Bissap)", qty: 25, unit: "g" },
-          { name: "Citron vert bio (zeste)", qty: 1, unit: "citron" },
-          { name: "Gingembre frais râpé", qty: 25, unit: "g" },
-          { name: "Sirop de sucre de canne", qty: 7, unit: "cl" }
-        ],
-        steps: [
-          "Rincez très rapidement les fleurs d'hibiscus séchées à l'eau froide puis égouttez-les.",
-          "Mettez-les dans le bocal avec le zeste de citron vert et le gingembre frais râpé.",
-          "Versez le rhum blanc et le sirop de sucre de canne.",
-          "Secouez et observez la magnifique coloration rubis apparaître dès la première heure."
-        ],
-        tip: "L'hibiscus colore et acidifie le rhum très vite. Filtrez entre le 3e et le 4e jour maximum pour garder des notes florales rondes et éviter une acidité trop marquée."
-      }
-    ];
-
-    // ==========================================
-    // ÉTAT DE L'APPLICATION
-    // ==========================================
-    let state = {
-      searchQuery: "",
-      durationFilter: "Toutes",
-      profileFilter: "Tous",
-      showFavoritesOnly: false,
-      favorites: JSON.parse(localStorage.getItem("rhum_atelier_favorites") || "[]"),
-      jars: JSON.parse(localStorage.getItem("rhum_atelier_jars") || "[]"),
-      activeRecipeId: null,
-      selectedVolume: 0.7 // 0.5, 0.7 ou 1
-    };
-
-    // ==========================================
-    // UTILITAIRES
-    // ==========================================
-    function saveFavorites() {
-      localStorage.setItem("rhum_atelier_favorites", JSON.stringify(state.favorites));
-      updateFavCountBadge();
-    }
-
-    function saveJars() {
-      localStorage.setItem("rhum_atelier_jars", JSON.stringify(state.jars));
-    }
-
-    function showToast(message, icon = "check-circle") {
-      const container = document.getElementById("toast-container");
-      const toast = document.createElement("div");
-      toast.className = "glass-panel px-4 py-3 rounded-xl border border-rhum-gold/40 shadow-xl flex items-center gap-3 text-sm text-rhum-cream animate-fade-in";
-      toast.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 text-rhum-gold shrink-0"></i><span>${message}</span>`;
-      container.appendChild(toast);
-      lucide.createIcons();
-      setTimeout(() => {
-        toast.style.opacity = "0";
-        toast.style.transform = "translateY(8px)";
-        toast.style.transition = "all 0.3s ease";
-        setTimeout(() => toast.remove(), 300);
-      }, 3000);
-    }
-
-    function formatQuantity(baseQty, volumeFactor) {
-      const value = baseQty * volumeFactor;
-      if (Number.isInteger(value)) return value;
-      // Arrondi propre à 1 décimale
-      const rounded = Math.round(value * 10) / 10;
-      return rounded.toString().replace(".", ",");
-    }
-
-    function renderSweetnessDots(level) {
-      let html = '<div class="flex items-center gap-1">';
-      for (let i = 1; i <= 5; i++) {
-        const filled = i <= level;
-        html += `<span class="w-2.5 h-2.5 rounded-full ${filled ? 'bg-gradient-to-tr from-rhum-copper to-rhum-gold' : 'bg-rhum-border'}"></span>`;
-      }
-      html += '</div>';
-      return html;
-    }
-
-    // ==========================================
-    // RENDU DES CARTES DE RECETTES
-    // ==========================================
-    function renderRecipes() {
-      const grid = document.getElementById("recipes-grid");
-      const emptyState = document.getElementById("empty-state");
-      const countEl = document.getElementById("results-count");
-      const resetBtn = document.getElementById("reset-filters-btn");
-
-      const query = state.searchQuery.trim().toLowerCase();
-
-      const filtered = RECIPES.filter(recipe => {
-        // Favoris
-        if (state.showFavoritesOnly && !state.favorites.includes(recipe.id)) return false;
-        // Durée
-        if (state.durationFilter !== "Toutes" && recipe.durationCategory !== state.durationFilter) return false;
-        // Profil
-        if (state.profileFilter !== "Tous" && recipe.profile !== state.profileFilter) return false;
-        // Recherche texte
-        if (query) {
-          const inTitle = recipe.title.toLowerCase().includes(query);
-          const inDesc = recipe.shortDesc.toLowerCase().includes(query);
-          const inIng = recipe.ingredients.some(i => i.name.toLowerCase().includes(query));
-          if (!inTitle && !inDesc && !inIng) return false;
-        }
-        return true;
-      });
-
-      countEl.textContent = filtered.length;
-
-      const hasFilters = query || state.durationFilter !== "Toutes" || state.profileFilter !== "Tous" || state.showFavoritesOnly;
-      resetBtn.classList.toggle("hidden", !hasFilters);
-
-      if (filtered.length === 0) {
-        grid.innerHTML = "";
-        emptyState.classList.remove("hidden");
-        return;
-      }
-
-      emptyState.classList.add("hidden");
-
-      grid.innerHTML = filtered.map(recipe => {
-        const isFav = state.favorites.includes(recipe.id);
-        const isExpress = recipe.durationCategory === "Express";
-        return `
-          <article class="glass-card rounded-2xl p-6 flex flex-col h-full justify-between group animate-fade-in">
-            <div>
-              <!-- Ligne badges -->
-              <div class="flex items-start justify-between gap-2 mb-4">
-                <div class="flex flex-wrap gap-2">
-                  <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold ${isExpress ? 'bg-rhum-amber/20 text-rhum-gold border border-rhum-amber/35' : 'bg-rhum-copper/15 text-rhum-cream/90 border border-rhum-copper/35'}">
-                    <i data-lucide="clock" class="w-3 h-3"></i>
-                    ${recipe.durationLabel}
-                  </span>
-                  <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] bg-rhum-dark/80 text-rhum-muted border border-rhum-border">
-                    ${recipe.profile}
-                  </span>
-                </div>
-                <button 
-                  onclick="toggleFavorite(event, '${recipe.id}')"
-                  aria-label="Ajouter aux favoris"
-                  class="p-2 rounded-full border transition ${isFav ? 'bg-rhum-copper/20 border-rhum-gold text-rhum-gold' : 'bg-rhum-dark/60 border-rhum-border text-rhum-muted hover:text-rhum-cream hover:border-rhum-gold/60'}"
-                >
-                  <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-current' : ''}"></i>
-                </button>
-              </div>
-
-              <!-- Titre & icône -->
-              <div class="flex items-center gap-3 mb-2.5">
-                <div class="w-9 h-9 rounded-xl bg-rhum-copper/15 border border-rhum-copper/25 flex items-center justify-center text-rhum-gold shrink-0">
-                  <i data-lucide="${recipe.icon}" class="w-4 h-4"></i>
-                </div>
-                <h3 class="font-serif text-xl font-bold text-rhum-cream leading-snug group-hover:text-rhum-gold transition">
-                  ${recipe.title}
-                </h3>
-              </div>
-
-              <!-- Description -->
-              <p class="text-sm text-rhum-muted leading-relaxed mb-5">
-                ${recipe.shortDesc}
-              </p>
-            </div>
-
-            <!-- Pied de carte -->
-            <div class="space-y-4 pt-4 border-t border-rhum-border/50">
-              <div class="flex items-center justify-between text-xs">
-                <span class="text-rhum-muted">Douceur : <strong class="text-rhum-cream/90 font-medium">${recipe.sweetnessLabel}</strong></span>
-                ${renderSweetnessDots(recipe.sweetness)}
-              </div>
-
-              <button 
-                onclick="openRecipeModal('${recipe.id}')"
-                class="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rhum-dark/90 border border-rhum-copper/40 text-sm font-medium text-rhum-cream hover:bg-gradient-to-r hover:from-rhum-copper hover:to-rhum-amber hover:text-rhum-dark hover:border-transparent transition"
-              >
-                <span>Voir la recette</span>
-                <i data-lucide="arrow-right" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      lucide.createIcons();
-    }
-
-    // ==========================================
-    // GESTION DES FAVORIS
-    // ==========================================
-    function updateFavCountBadge() {
-      document.getElementById("fav-count-badge").textContent = state.favorites.length;
-    }
-
-    function toggleFavorite(event, id) {
-      if (event) event.stopPropagation();
-      const idx = state.favorites.indexOf(id);
-      if (idx > -1) {
-        state.favorites.splice(idx, 1);
-        showToast("Recette retirée des favoris", "heart-off");
-      } else {
-        state.favorites.push(id);
-        showToast("Ajoutée à vos favoris !", "heart");
-      }
-      saveFavorites();
-      renderRecipes();
-      if (state.activeRecipeId === id) {
-        updateModalFavButton(id);
-      }
-    }
-
-    // ==========================================
-    // MODALE DÉTAILLÉE DE RECETTE
-    // ==========================================
-    function openRecipeModal(id) {
-      const recipe = RECIPES.find(r => r.id === id);
-      if (!recipe) return;
-
-      state.activeRecipeId = id;
-      const modal = document.getElementById("recipe-modal");
-
-      // Badges
-      const isExpress = recipe.durationCategory === "Express";
-      document.getElementById("modal-badges").innerHTML = `
-        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold ${isExpress ? 'bg-rhum-amber/20 text-rhum-gold border border-rhum-amber/35' : 'bg-rhum-copper/15 text-rhum-cream border border-rhum-copper/35'}">
-          <i data-lucide="clock" class="w-3 h-3"></i>
-          ${recipe.durationLabel}
-        </span>
-        <span class="px-2.5 py-1 rounded-full text-[11px] bg-rhum-dark text-rhum-muted border border-rhum-border">${recipe.profile}</span>
-        <span class="px-2.5 py-1 rounded-full text-[11px] bg-rhum-copper/10 text-rhum-gold border border-rhum-copper/25">${recipe.badge}</span>
-      `;
-
-      document.getElementById("modal-title").textContent = recipe.title;
-      document.getElementById("modal-description").textContent = recipe.shortDesc;
-      document.getElementById("modal-sweetness-label").textContent = recipe.sweetnessLabel;
-      document.getElementById("modal-tip").textContent = recipe.tip;
-
-      // Barre de douceur
-      const bar = document.getElementById("modal-sweetness-bar");
-      bar.innerHTML = Array.from({ length: 5 }, (_, i) => {
-        const active = i < recipe.sweetness;
-        return `<div class="flex-1 rounded-full ${active ? 'bg-gradient-to-r from-rhum-copper to-rhum-gold' : 'bg-rhum-border/70'}"></div>`;
-      }).join("");
-
-      // Étapes
-      document.getElementById("modal-steps").innerHTML = recipe.steps.map((step, i) => `
-        <li class="flex gap-3">
-          <span class="w-6 h-6 rounded-full bg-rhum-copper/20 border border-rhum-copper/40 text-rhum-gold text-xs font-semibold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
-          <span class="leading-relaxed">${step}</span>
-        </li>
-      `).join("");
-
-      renderModalIngredients(recipe);
-      updateModalFavButton(id);
-
-      // Bouton Suivre ce bocal
-      document.getElementById("modal-track-btn").onclick = () => {
-        document.getElementById("jar-recipe").value = recipe.title;
-        document.getElementById("jar-days").value = recipe.defaultDays;
-        const volText = state.selectedVolume === 0.5 ? "50 cl" : state.selectedVolume === 0.7 ? "70 cl" : "1 L";
-        document.getElementById("jar-volume").value = volText;
-        closeRecipeModal();
-        document.getElementById("tracker").scrollIntoView({ behavior: "smooth" });
-        showToast("Recette pré-remplie dans le suivi !", "timer");
-      };
-
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.body.style.overflow = "hidden";
-      lucide.createIcons();
-    }
-
-    function renderModalIngredients(recipe) {
-      const list = document.getElementById("modal-ingredients");
-      list.innerHTML = recipe.ingredients.map(item => `
-        <li class="flex items-start justify-between gap-2 pb-2 border-b border-rhum-border/40 last:border-0">
-          <span class="text-rhum-cream/90">${item.name}</span>
-          <span class="font-semibold text-rhum-gold whitespace-nowrap">
-            ${formatQuantity(item.qty, state.selectedVolume)} ${item.unit}
-          </span>
-        </li>
-      `).join("");
-    }
-
-    function updateModalFavButton(id) {
-      const btn = document.getElementById("modal-fav-btn");
-      const isFav = state.favorites.includes(id);
-      btn.innerHTML = `
-        <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-current text-rhum-gold' : ''}"></i>
-        <span>${isFav ? 'Retirer des favoris' : 'Ajouter à mes favoris'}</span>
-      `;
-      btn.onclick = () => toggleFavorite(null, id);
-      lucide.createIcons();
-    }
-
-    function closeRecipeModal() {
-      const modal = document.getElementById("recipe-modal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      document.body.style.overflow = "";
-      state.activeRecipeId = null;
-    }
-
-    // ==========================================
-    // SUIVI DE MACÉRATION
-    // ==========================================
-    function renderJars() {
-      const list = document.getElementById("tracker-list");
-      const empty = document.getElementById("tracker-empty");
-
-      if (state.jars.length === 0) {
-        list.innerHTML = "";
-        empty.classList.remove("hidden");
-        return;
-      }
-
-      empty.classList.add("hidden");
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      list.innerHTML = state.jars.map(jar => {
-        const startDate = new Date(jar.startDate);
-        startDate.setHours(0, 0, 0, 0);
-        const targetDate = new Date(startDate);
-        targetDate.setDate(targetDate.getDate() + Number(jar.days));
-
-        const elapsedMs = today - startDate;
-        const elapsedDays = Math.max(0, Math.floor(elapsedMs / (1000 * 60 * 60 * 24)));
-        const remainingDays = Math.ceil((targetDate - today) / (1000 * 60 * 60 * 24));
-        const progress = Math.min(100, Math.max(0, Math.round((elapsedDays / jar.days) * 100)));
-        const isReady = remainingDays <= 0;
-
-        const targetFormatted = targetDate.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
-        const startFormatted = startDate.toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
-
-        return `
-          <div class="glass-card rounded-2xl p-5 space-y-3 animate-fade-in">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${isReady ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-rhum-amber/20 text-rhum-gold border border-rhum-amber/35'}">
-                    ${isReady ? 'Prêt à filtrer / déguster !' : `J-${remainingDays} restant(s)`}
-                  </span>
-                  <span class="text-xs text-rhum-muted">${jar.volume}</span>
-                </div>
-                <h4 class="font-serif text-lg font-bold text-rhum-cream">${jar.name}</h4>
-                ${jar.note ? `<p class="text-xs text-rhum-copper/90 mt-0.5 italic">Note : ${jar.note}</p>` : ''}
-              </div>
-              <button 
-                onclick="deleteJar('${jar.id}')"
-                aria-label="Supprimer ce bocal"
-                class="p-2 rounded-lg text-rhum-muted hover:text-red-400 hover:bg-red-500/10 transition"
-              >
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            </div>
-
-            <!-- Barre de progression -->
-            <div class="space-y-1.5">
-              <div class="flex justify-between text-xs text-rhum-muted">
-                <span>Lancé le ${startFormatted}</span>
-                <span class="text-rhum-cream/90 font-medium">Filtrage cible : ${targetFormatted}</span>
-              </div>
-              <div class="w-full h-2.5 bg-rhum-dark rounded-full overflow-hidden border border-rhum-border/60">
-                <div 
-                  class="h-full rounded-full transition-all duration-500 ${isReady ? 'bg-emerald-400' : 'bg-gradient-to-r from-rhum-copper to-rhum-gold'}" 
-                  style="width: ${progress}%"
-                ></div>
-              </div>
-              <div class="flex justify-between text-[11px] text-rhum-muted/80">
-                <span>${elapsedDays} / ${jar.days} jour(s) écoulé(s)</span>
-                <span>${progress}%</span>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      lucide.createIcons();
-    }
-
-    function deleteJar(id) {
-      state.jars = state.jars.filter(j => j.id !== id);
-      saveJars();
-      renderJars();
-      showToast("Bocal retiré du suivi", "trash-2");
-    }
-
-    // ==========================================
-    // RÉINITIALISATION DES FILTRES
-    // ==========================================
-    function resetAllFilters() {
-      state.searchQuery = "";
-      state.durationFilter = "Toutes";
-      state.profileFilter = "Tous";
-      state.showFavoritesOnly = false;
-
-      document.getElementById("search-input").value = "";
-      document.querySelectorAll(".duration-pill").forEach(b => b.classList.toggle("active", b.dataset.duration === "Toutes"));
-      document.querySelectorAll(".profile-pill").forEach(b => b.classList.toggle("active", b.dataset.profile === "Tous"));
-      document.getElementById("fav-toggle-btn").classList.remove("border-rhum-gold", "bg-rhum-copper/20");
-
-      renderRecipes();
-    }
-
-    // ==========================================
-    // INITIALISATION DES ÉVÉNEMENTS
-    // ==========================================
-    window.addEventListener("DOMContentLoaded", () => {
-      // Pré-remplir la date du jour dans le tracker
-      const todayISO = new Date().toISOString().split("T")[0];
-      document.getElementById("jar-date").value = todayISO;
-
-      // Datalist des suggestions de recettes
-      const datalist = document.getElementById("recipe-suggestions");
-      datalist.innerHTML = RECIPES.map(r => `<option value="${r.title}"></option>`).join("");
-
-      // Recherche
-      document.getElementById("search-input").addEventListener("input", (e) => {
-        state.searchQuery = e.target.value;
-        renderRecipes();
-      });
-
-      // Filtres Durée
-      document.querySelectorAll(".duration-pill").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".duration-pill").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          state.durationFilter = btn.dataset.duration;
-          renderRecipes();
-        });
-      });
-
-      // Filtres Profil
-      document.querySelectorAll(".profile-pill").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".profile-pill").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          state.profileFilter = btn.dataset.profile;
-          renderRecipes();
-        });
-      });
-
-      // Toggle Favoris
-      document.getElementById("fav-toggle-btn").addEventListener("click", (e) => {
-        state.showFavoritesOnly = !state.showFavoritesOnly;
-        e.currentTarget.classList.toggle("border-rhum-gold", state.showFavoritesOnly);
-        e.currentTarget.classList.toggle("bg-rhum-copper/20", state.showFavoritesOnly);
-        renderRecipes();
-      });
-
-      // Reset filtres
-      document.getElementById("reset-filters-btn").addEventListener("click", resetAllFilters);
-
-      // Sélecteur de volume dans la modale
-      document.querySelectorAll(".vol-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll(".vol-btn").forEach(b => {
-            b.classList.remove("active", "bg-rhum-copper", "text-rhum-dark", "font-semibold");
-            b.classList.add("text-rhum-muted");
-          });
-          btn.classList.add("active", "bg-rhum-copper", "text-rhum-dark", "font-semibold");
-          btn.classList.remove("text-rhum-muted");
-          state.selectedVolume = parseFloat(btn.dataset.vol);
-          if (state.activeRecipeId) {
-            const recipe = RECIPES.find(r => r.id === state.activeRecipeId);
-            if (recipe) renderModalIngredients(recipe);
-          }
-        });
-      });
-
-      // Fermeture modale
-      document.getElementById("modal-close-btn").addEventListener("click", closeRecipeModal);
-      document.getElementById("modal-backdrop").addEventListener("click", closeRecipeModal);
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeRecipeModal();
-      });
-
-      // Soumission formulaire de suivi de macération
-      document.getElementById("tracker-form").addEventListener("submit", (e) => {
-        e.preventDefault();
-        const newJar = {
-          id: Date.now().toString(),
-          name: document.getElementById("jar-recipe").value.trim(),
-          startDate: document.getElementById("jar-date").value,
-          days: parseInt(document.getElementById("jar-days").value, 10) || 5,
-          volume: document.getElementById("jar-volume").value,
-          note: document.getElementById("jar-note").value.trim()
-        };
-        state.jars.unshift(newJar);
-        saveJars();
-        renderJars();
-        e.target.reset();
-        document.getElementById("jar-date").value = todayISO;
-        document.getElementById("jar-days").value = 5;
-        showToast(`Bocal "${newJar.name}" ajouté au suivi !`, "flask-conical");
-      });
-
-      // Rendu initial
-      updateFavCountBadge();
-      renderRecipes();
-      renderJars();
-      lucide.createIcons();
-    });
-  </script>
+  <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

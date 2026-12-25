@@ -1,0 +1,411 @@
+// Les 14 recettes. Quantités de base pour 1 L de rhum.
+// `milestones` : étapes à faire pendant la macération (jour J+n), ajoutées
+// automatiquement au bocal quand la recette est suivie.
+export const RECIPES = [
+  {
+    id: "framboises-cacao",
+    title: "Framboises & Cacao",
+    badge: "Recette Perso",
+    durationCategory: "Rapide",
+    durationLabel: "1 semaine",
+    defaultDays: 7,
+    profile: "Gourmand",
+    sweetness: 3, // sur 5
+    sweetnessLabel: "Équilibré",
+    icon: "cherry",
+    shortDesc: "L'acidité vibrante des framboises subtilement arrondie par la profondeur torréfiée du grué de cacao.",
+    ingredients: [
+      { name: "Rhum blanc agricole (40° à 50°)", qty: 100, unit: "cl" },
+      { name: "Framboises fraîches ou surgelées", qty: 280, unit: "g" },
+      { name: "Grué de cacao (ou fèves concassées)", qty: 35, unit: "g" },
+      { name: "Sirop de sucre de canne (selon goût)", qty: 6, unit: "cl" },
+      { name: "Gousse de vanille fendue (optionnel)", qty: 0.5, unit: "gousse" }
+    ],
+    steps: [
+      "Versez les framboises légèrement écrasées dans votre bocal propre (si elles sont surgelées, mettez-les directement sans décongeler).",
+      "Ajoutez le grué de cacao et la demi-gousse de vanille fendue.",
+      "Recouvrez avec le rhum agricole et le sirop de sucre de canne.",
+      "Fermez hermétiquement, secouez délicatement et placez à l'abri de la lumière."
+    ],
+    tip: "Le grué de cacao infuse vite et peut apporter une amertume chocolatée trop intense au-delà de 8 à 10 jours. Goûtez dès le 5e jour et filtrez au filtre à café pour un rendu limpide.",
+    milestones: [
+      { day: 5, label: "Goûter : filtrer si le cacao devient amer" }
+    ]
+  },
+  {
+    id: "fraise-basilic",
+    title: "Fraise & Basilic",
+    badge: "Recette Perso",
+    durationCategory: "Express",
+    durationLabel: "3-5 jours",
+    defaultDays: 4,
+    profile: "Herbacé / Frais",
+    sweetness: 4,
+    sweetnessLabel: "Doux",
+    icon: "leaf",
+    shortDesc: "Un grand classique estival revisité : la rondeur du sirop de fraise réveillée par le basilic frais.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Fraises bien mûres coupées en quartiers", qty: 320, unit: "g" },
+      { name: "Feuilles de basilic frais", qty: 12, unit: "feuilles" },
+      { name: "Sirop de fraise maison (ou sucre de canne)", qty: 10, unit: "cl" },
+      { name: "Trait de jus de citron vert", qty: 1.5, unit: "cl" }
+    ],
+    steps: [
+      "Lavez, équeutez et coupez les fraises en petits quartiers pour accélérer l'extraction.",
+      "Placez les fraises dans le bocal avec le sirop et le trait de citron vert (qui fixe la couleur).",
+      "Déposez les feuilles de basilic entières (sans les froisser pour éviter de libérer l'amertume de la chlorophylle).",
+      "Complétez avec le rhum et mélangez doucement."
+    ],
+    tip: "Retirez impérativement les feuilles de basilic au bout de 48h ! Au-delà, elles noircissent et donnent un goût herbacé rance. Laissez les fraises 2 à 3 jours de plus si souhaité.",
+    milestones: [
+      { day: 2, label: "Retirer les feuilles de basilic" }
+    ]
+  },
+  {
+    id: "ananas-coco-framboise",
+    title: "Ananas Déshydraté, Coco & Framboise",
+    badge: "Recette Perso",
+    durationCategory: "Rapide",
+    durationLabel: "1-2 semaines",
+    defaultDays: 10,
+    profile: "Fruité",
+    sweetness: 3,
+    sweetnessLabel: "Sec & Fruité",
+    icon: "palmtree",
+    shortDesc: "Un voyage tropical sec et précis grâce aux fruits déshydratés qui concentrent les arômes sans diluer l'alcool.",
+    ingredients: [
+      { name: "Rhum blanc ou ambré léger", qty: 100, unit: "cl" },
+      { name: "Ananas déshydraté en dés", qty: 180, unit: "g" },
+      { name: "Copeaux de noix de coco séchée", qty: 60, unit: "g" },
+      { name: "Framboises lyophilisées ou surgelées", qty: 100, unit: "g" },
+      { name: "Sucre de canne liquide", qty: 4, unit: "cl" }
+    ],
+    steps: [
+      "Déposez l'ananas déshydraté et les copeaux de coco (légèrement toastés à sec 2 min à la poêle pour plus de parfum).",
+      "Ajoutez les framboises qui vont apporter une belle robe rubis et une touche acidulée.",
+      "Versez le rhum et le sucre de canne. Les fruits secs vont absorber une partie du liquide les premiers jours.",
+      "Secouez quotidiennement pendant 10 à 14 jours."
+    ],
+    tip: "Comme les fruits déshydratés ne contiennent pas d'eau, ce rhum reste très franc en degré d'alcool. Filtrez soigneusement à l'aide d'un linge fin ou d'une étamine pour retenir les petits copeaux de coco."
+  },
+  {
+    id: "citron-vert-gingembre-menthe",
+    title: "Citron vert – Gingembre – Menthe",
+    badge: "Express",
+    durationCategory: "Express",
+    durationLabel: "2-4 jours",
+    defaultDays: 3,
+    profile: "Herbacé / Frais",
+    sweetness: 2,
+    sweetnessLabel: "Plutôt sec",
+    icon: "citrus",
+    shortDesc: "Façon Mojito corsé : ultra tonique, mordant et désaltérant, prêt en seulement 48 à 96 heures.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Citrons verts bio (zestes sans le blanc + jus d'un)", qty: 3, unit: "citrons" },
+      { name: "Gingembre frais râpé ou tranché fin", qty: 45, unit: "g" },
+      { name: "Branches de menthe fraîche", qty: 3, unit: "branches" },
+      { name: "Sirop de sucre de canne", qty: 6, unit: "cl" }
+    ],
+    steps: [
+      "Prélevez finement les zestes des citrons verts avec un économe en évitant la partie blanche (ziste) très amère.",
+      "Épluchez et émincez le gingembre en lamelles très fines.",
+      "Ajoutez les branches de menthe entières, le rhum et le sirop de sucre de canne.",
+      "Mélangez et laissez infuser au frais ou à température ambiante."
+    ],
+    tip: "Retirez la menthe dès 24 à 48h pour préserver sa fraîcheur verte. Le gingembre peut rester 3 à 4 jours selon la puissance piquante recherchée.",
+    milestones: [
+      { day: 2, label: "Retirer la menthe (dernier délai)" }
+    ]
+  },
+  {
+    id: "orange-sanguine-romarin",
+    title: "Orange sanguine – Romarin",
+    badge: "Express",
+    durationCategory: "Express",
+    durationLabel: "3-5 jours",
+    defaultDays: 4,
+    profile: "Herbacé / Frais",
+    sweetness: 2,
+    sweetnessLabel: "Sec & Vif",
+    icon: "sun",
+    shortDesc: "Un profil résolument sec, méditerranéen et résineux qui casse les codes du rhum arrangé sucré.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Oranges sanguines bio (zestes + moitié du jus)", qty: 3, unit: "oranges" },
+      { name: "Brins de romarin frais", qty: 2, unit: "brins" },
+      { name: "Miel liquide doux (optionnel)", qty: 3, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Prélevez les zestes des oranges sanguines sans le blanc.",
+      "Pressez le jus d'une orange et demie pour apporter une belle couleur ambrée-rosée.",
+      "Ajoutez les brins de romarin frais, le miel (facultatif) et recouvrez avec le rhum.",
+      "Secouez une fois par jour."
+    ],
+    tip: "Le romarin est très puissant : goûtez dès le 2e jour et retirez les brins dès que la note résineuse vous convient. Zéro amertume garantie.",
+    milestones: [
+      { day: 2, label: "Goûter : retirer le romarin si la note résineuse convient" }
+    ]
+  },
+  {
+    id: "cafe-orange",
+    title: "Café – Écorce d'orange",
+    badge: "Express",
+    durationCategory: "Express",
+    durationLabel: "4-7 jours",
+    defaultDays: 5,
+    profile: "Épicé / Corsé",
+    sweetness: 1,
+    sweetnessLabel: "Très sec",
+    icon: "coffee",
+    shortDesc: "Puissant, sec et complexe : un digestif d'exception aux notes torréfiées et d'agrumes confits.",
+    ingredients: [
+      { name: "Rhum ambré ou vieux", qty: 100, unit: "cl" },
+      { name: "Grains de café arabica légèrement concassés", qty: 45, unit: "g" },
+      { name: "Écorce d'orange bio (sans le blanc)", qty: 1, unit: "orange" },
+      { name: "Sucre brun (cassonade)", qty: 4, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Concassez grossièrement les grains de café dans un mortier (sans les réduire en poudre).",
+      "Prélevez l'écorce d'une belle orange bio.",
+      "Placez le café, l'écorce et la cassonade dans le bocal puis versez le rhum ambré.",
+      "Laissez infuser en secouant chaque jour pour dissoudre le sucre."
+    ],
+    tip: "Ne dépassez pas 7 jours avec le café ! Au-delà, les tanins torréfiés apportent une amertume sèche qui masque les arômes d'orange. Filtrez au filtre à papier.",
+    milestones: [
+      { day: 4, label: "Goûter : le café ne doit pas dépasser 7 jours" }
+    ]
+  },
+  {
+    id: "pamplemousse-timut",
+    title: "Pamplemousse – Poivre de Timut",
+    badge: "Express",
+    durationCategory: "Express",
+    durationLabel: "3-5 jours",
+    defaultDays: 4,
+    profile: "Épicé / Corsé",
+    sweetness: 2,
+    sweetnessLabel: "Sec & Électrique",
+    icon: "zap",
+    shortDesc: "Le poivre népalais de Timut libère des notes naturelles d'agrumes et un léger picotement électrique en bouche.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Pamplemousse rose bio (zestes + jus)", qty: 1, unit: "pamplemousse" },
+      { name: "Baies de poivre de Timut concassées", qty: 1.5, unit: "c. à café" },
+      { name: "Sirop d'agave ou sucre de canne", qty: 5, unit: "cl" }
+    ],
+    steps: [
+      "Zestez le pamplemousse très finement et pressez la moitié de sa pulpe.",
+      "Écrasez grossièrement les baies de Timut pour libérer leurs huiles essentielles.",
+      "Réunissez tous les ingrédients dans le bocal avec le rhum.",
+      "Agitez et laissez reposer 3 à 5 jours."
+    ],
+    tip: "Goûtez dès le 3e jour : le poivre de Timut est très aromatique. Filtrez dès que la sensation légèrement vibrante en fin de bouche est parfaitement équilibrée.",
+    milestones: [
+      { day: 3, label: "Goûter : filtrer si le Timut est équilibré" }
+    ]
+  },
+  {
+    id: "poire-cardamome-vanille",
+    title: "Poire – Cardamome – Vanille",
+    badge: "Rapide",
+    durationCategory: "Rapide",
+    durationLabel: "1-2 semaines",
+    defaultDays: 10,
+    profile: "Épicé / Corsé",
+    sweetness: 3,
+    sweetnessLabel: "Rond & Épicé",
+    icon: "sparkles",
+    shortDesc: "Une douceur veloutée d'automne réhaussée par les notes citronnées et camphrées de la cardamome verte.",
+    ingredients: [
+      { name: "Rhum blanc ou ambré", qty: 100, unit: "cl" },
+      { name: "Poires bien mûres (type Conférence) en petits dés", qty: 400, unit: "g" },
+      { name: "Gousses de cardamome verte légèrement écrasées", qty: 8, unit: "gousses" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Sucre de canne liquide", qty: 5, unit: "cl" }
+    ],
+    steps: [
+      "Coupez les poires mûres en tout petits dés (conservez la peau si elles sont bio).",
+      "Ouvrez légèrement les gousses de cardamome avec le plat d'un couteau.",
+      "Fendez la gousse de vanille en deux et grattez les graines dans le bocal.",
+      "Ajoutez le rhum et le sucre, puis laissez infuser 1 à 2 semaines."
+    ],
+    tip: "La cardamome est une épice puissante : si vous préférez un résultat plus subtil, retirez les gousses au bout de 5 à 6 jours et laissez les poires terminer leur infusion.",
+    milestones: [
+      { day: 5, label: "Goûter : retirer la cardamome pour un résultat subtil" }
+    ]
+  },
+  {
+    id: "banane-flambee-tonka",
+    title: "Banane flambée – Fève Tonka",
+    badge: "Rapide",
+    durationCategory: "Rapide",
+    durationLabel: "1 semaine",
+    defaultDays: 7,
+    profile: "Gourmand",
+    sweetness: 5,
+    sweetnessLabel: "Très gourmand",
+    icon: "flame",
+    shortDesc: "La caramélisation éclair à la poêle libère les sucres de la banane, sublimée par la fève tonka râpée.",
+    ingredients: [
+      { name: "Rhum ambré", qty: 100, unit: "cl" },
+      { name: "Bananes bien mûres en rondelles", qty: 3, unit: "bananes" },
+      { name: "Fève tonka finement râpée", qty: 0.5, unit: "fève" },
+      { name: "Sucre roux (pour caraméliser)", qty: 4, unit: "c. à soupe" },
+      { name: "Beurre demi-sel (une noisette optionnelle)", qty: 10, unit: "g" }
+    ],
+    steps: [
+      "Faites revenir les rondelles de banane à la poêle avec le sucre roux pendant 3 à 4 minutes jusqu'à ce qu'elles dorent et caramélisent.",
+      "Déglacez avec un tout petit peu de rhum (flambez avec précaution si vous le souhaitez) puis laissez tiédir.",
+      "Versez dans le bocal, ajoutez la demi-fève tonka râpée et complétez avec le reste du rhum.",
+      "Laissez infuser 7 jours en secouant tous les jours."
+    ],
+    tip: "La cuisson casse les fibres de la banane et accélère l'infusion. Ne mettez jamais plus d'une demi-fève tonka par litre, son parfum d'amande et de vanille est très concentré."
+  },
+  {
+    id: "kiwi-citron-vert-coriandre",
+    title: "Kiwi – Citron vert – Coriandre fraîche",
+    badge: "Express",
+    durationCategory: "Express",
+    durationLabel: "5-7 jours",
+    defaultDays: 6,
+    profile: "Herbacé / Frais",
+    sweetness: 3,
+    sweetnessLabel: "Acidulé & Vert",
+    icon: "sprout",
+    shortDesc: "Un arrangement audacieux, acidulé et très végétal, parfait pour surprendre à l'apéritif.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Kiwis bien mûrs coupés en dés", qty: 4, unit: "kiwis" },
+      { name: "Citron vert bio (zeste)", qty: 1, unit: "citron" },
+      { name: "Brins de coriandre fraîche", qty: 6, unit: "brins" },
+      { name: "Sirop de sucre de canne", qty: 7, unit: "cl" }
+    ],
+    steps: [
+      "Épluchez les kiwis et coupez-les en dés réguliers.",
+      "Ajoutez le zeste finement prélevé du citron vert et le sirop de sucre de canne.",
+      "Déposez la coriandre fraîche lavée et séchée, puis versez le rhum.",
+      "Laissez macérer 5 à 7 jours."
+    ],
+    tip: "La coriandre fraîche diffuse très rapidement : retirez-la obligatoirement au bout de 48 heures pour conserver une note fraîche et citronnée sans amertume.",
+    milestones: [
+      { day: 2, label: "Retirer la coriandre" }
+    ]
+  },
+  {
+    id: "ananas-roti-piment",
+    title: "Ananas rôti – Piment oiseau",
+    badge: "Rapide",
+    durationCategory: "Rapide",
+    durationLabel: "10-15 jours",
+    defaultDays: 12,
+    profile: "Épicé / Corsé",
+    sweetness: 3,
+    sweetnessLabel: "Fruité & Piquant",
+    icon: "flame",
+    shortDesc: "L'ananas caramélisé au four rencontre la chaleur franche du piment oiseau (ou d'Espelette).",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Ananas frais (chair en dés)", qty: 450, unit: "g" },
+      { name: "Piment oiseau (fendu légèrement)", qty: 1, unit: "piment" },
+      { name: "Sucre roux (pour rôtir)", qty: 3, unit: "c. à soupe" },
+      { name: "Gousse de vanille (optionnel)", qty: 0.5, unit: "gousse" }
+    ],
+    steps: [
+      "Enrobez les dés d'ananas de sucre roux et passez-les 15 minutes au four à 190°C (ou à la poêle) jusqu'à légère caramélisation.",
+      "Laissez tiédir complètement puis mettez l'ananas rôti et son jus dans le bocal.",
+      "Ajoutez le piment oiseau et versez le rhum.",
+      "Laissez macérer 10 à 15 jours."
+    ],
+    tip: "Surveillez le piquant chaque jour ! Retirez le piment oiseau dès 24 à 48h si vous voulez une chaleur douce en fin de bouche, avant qu'il ne devienne trop brûlant.",
+    milestones: [
+      { day: 1, label: "Goûter le piquant" },
+      { day: 2, label: "Retirer le piment oiseau" }
+    ]
+  },
+  {
+    id: "mangue-passion-poivre-blanc",
+    title: "Mangue rôtie – Fruit de la passion – Poivre blanc",
+    badge: "Bonus Original",
+    durationCategory: "Rapide",
+    durationLabel: "1 semaine",
+    defaultDays: 7,
+    profile: "Fruité",
+    sweetness: 4,
+    sweetnessLabel: "Exotique & Doux",
+    icon: "sun",
+    shortDesc: "Une création solaire et veloutée où la mangue rôtie s'équilibre avec l'acidité de la passion et la finesse du poivre blanc.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Mangue mûre coupée en dés", qty: 350, unit: "g" },
+      { name: "Fruits de la passion (pulpe)", qty: 4, unit: "fruits" },
+      { name: "Grains de poivre blanc concassés", qty: 10, unit: "grains" },
+      { name: "Sucre de canne liquide", qty: 5, unit: "cl" }
+    ],
+    steps: [
+      "Poêlez les dés de mangue 3 minutes à feu vif pour attendrir les fibres et révéler les sucres.",
+      "Laissez tiédir, puis placez la mangue dans le bocal avec la pulpe et les graines des fruits de la passion.",
+      "Ajoutez le poivre blanc légèrement concassé, le sucre et versez le rhum.",
+      "Secouez quotidiennement pendant 7 jours."
+    ],
+    tip: "Filtrez avec un tamis fin pour retirer les pépins de passion et la pulpe de mangue. Servez très frais en apéritif ou sur un glaçon."
+  },
+  {
+    id: "the-noir-fume-peche-citron",
+    title: "Thé noir fumé – Pêche – Zeste de citron",
+    badge: "Bonus Original",
+    durationCategory: "Express",
+    durationLabel: "2-3 jours",
+    defaultDays: 3,
+    profile: "Épicé / Corsé",
+    sweetness: 2,
+    sweetnessLabel: "Subtil & Fumé",
+    icon: "coffee",
+    shortDesc: "Inspiré d'un thé glacé gastronomique : le côté boisé du Lapsang Souchong adouci par la pêche juteuse.",
+    ingredients: [
+      { name: "Rhum blanc ou ambré léger", qty: 100, unit: "cl" },
+      { name: "Thé noir fumé (Lapsang Souchong)", qty: 1.5, unit: "c. à soupe" },
+      { name: "Pêches jaunes mûres en fines tranches", qty: 2, unit: "pêches" },
+      { name: "Zeste de citron jaune bio", qty: 1, unit: "citron" },
+      { name: "Sirop de sucre de canne", qty: 4, unit: "cl" }
+    ],
+    steps: [
+      "Déposez les pêches tranchées finement et le zeste de citron dans le bocal.",
+      "Ajoutez le thé noir fumé en vrac (ou dans un grand sachet mousseline pour faciliter le retrait).",
+      "Versez le rhum et le sirop de sucre de canne.",
+      "Laissez infuser 2 à 3 jours maximum."
+    ],
+    tip: "Le thé diffuse extrêmement vite dans l'alcool ! Retirez les feuilles de thé dès 24 à 36 heures pour éviter l'astringence des tanins, puis laissez la pêche infuser un jour supplémentaire.",
+    milestones: [
+      { day: 1, label: "Retirer le thé (avant 36 h)" }
+    ]
+  },
+  {
+    id: "hibiscus-citron-vert-gingembre",
+    title: "Hibiscus (Bissap) – Citron vert – Gingembre",
+    badge: "Bonus Original",
+    durationCategory: "Express",
+    durationLabel: "3-4 jours",
+    defaultDays: 3,
+    profile: "Fruité",
+    sweetness: 3,
+    sweetnessLabel: "Floral & Acidulé",
+    icon: "flower-2",
+    shortDesc: "Une robe rubis spectaculaire et un goût floral évoquant la groseille, dynamisé par le gingembre.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Fleurs d'hibiscus séchées (Bissap)", qty: 25, unit: "g" },
+      { name: "Citron vert bio (zeste)", qty: 1, unit: "citron" },
+      { name: "Gingembre frais râpé", qty: 25, unit: "g" },
+      { name: "Sirop de sucre de canne", qty: 7, unit: "cl" }
+    ],
+    steps: [
+      "Rincez très rapidement les fleurs d'hibiscus séchées à l'eau froide puis égouttez-les.",
+      "Mettez-les dans le bocal avec le zeste de citron vert et le gingembre frais râpé.",
+      "Versez le rhum blanc et le sirop de sucre de canne.",
+      "Secouez et observez la magnifique coloration rubis apparaître dès la première heure."
+    ],
+    tip: "L'hibiscus colore et acidifie le rhum très vite. Filtrez entre le 3e et le 4e jour maximum pour garder des notes florales rondes et éviter une acidité trop marquée."
+  }
+];
