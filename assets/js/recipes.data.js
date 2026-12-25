@@ -1,4 +1,4 @@
-// Les 14 recettes. Quantités de base pour 1 L de rhum.
+// Toutes les recettes. Quantités de base pour 1 L de rhum.
 // `milestones` : étapes à faire pendant la macération (jour J+n), ajoutées
 // automatiquement au bocal quand la recette est suivie.
 export const RECIPES = [
@@ -407,5 +407,243 @@ export const RECIPES = [
       "Secouez et observez la magnifique coloration rubis apparaître dès la première heure."
     ],
     tip: "L'hibiscus colore et acidifie le rhum très vite. Filtrez entre le 3e et le 4e jour maximum pour garder des notes florales rondes et éviter une acidité trop marquée."
+  },
+  {
+    id: "pain-epices-orange-miel",
+    title: "Pain d'épices – Orange – Miel",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "5-7 jours",
+    defaultDays: 6,
+    profile: "Épicé / Corsé",
+    sweetness: 3,
+    sweetnessLabel: "Chaud & Miellé",
+    icon: "gift",
+    shortDesc: "Toutes les épices des fêtes dans un rhum ambré, arrondies par le miel et l'écorce d'orange.",
+    ingredients: [
+      { name: "Rhum ambré", qty: 100, unit: "cl" },
+      { name: "Écorce d'orange bio (sans le blanc)", qty: 1, unit: "orange" },
+      { name: "Bâtons de cannelle", qty: 2, unit: "bâtons" },
+      { name: "Étoiles de badiane (anis étoilé)", qty: 2, unit: "étoiles" },
+      { name: "Clous de girofle", qty: 3, unit: "clous" },
+      { name: "Gingembre frais en fines lamelles", qty: 15, unit: "g" },
+      { name: "Miel liquide", qty: 4, unit: "c. à soupe" }
+    ],
+    steps: [
+      "Prélevez l'écorce de l'orange à l'économe, sans la partie blanche.",
+      "Mettez les épices entières et le gingembre dans le bocal.",
+      "Diluez le miel dans un peu de rhum, versez-le, puis complétez avec le reste.",
+      "Fermez et secouez une fois par jour pour bien répartir le miel."
+    ],
+    tip: "Le clou de girofle prend vite le dessus : retirez-le au bout de 48 h, puis la badiane au 4e jour. La cannelle et l'orange peuvent rester jusqu'au filtrage.",
+    milestones: [
+      { day: 2, label: "Retirer les clous de girofle" },
+      { day: 4, label: "Retirer la badiane" }
+    ]
+  },
+  {
+    id: "pomme-cannelle-caramel",
+    title: "Pomme rôtie – Cannelle – Caramel",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1-2 semaines",
+    defaultDays: 10,
+    profile: "Gourmand",
+    sweetness: 4,
+    sweetnessLabel: "Tarte Tatin",
+    icon: "apple",
+    shortDesc: "L'esprit d'une tarte Tatin : pommes caramélisées, cannelle et une pointe de vanille.",
+    ingredients: [
+      { name: "Rhum ambré", qty: 100, unit: "cl" },
+      { name: "Pommes fermes (type Reinette) en dés", qty: 400, unit: "g" },
+      { name: "Sucre roux (pour caraméliser)", qty: 5, unit: "c. à soupe" },
+      { name: "Bâton de cannelle", qty: 1, unit: "bâton" },
+      { name: "Gousse de vanille fendue", qty: 0.5, unit: "gousse" }
+    ],
+    steps: [
+      "Faites fondre le sucre roux à la poêle jusqu'à obtenir un caramel blond.",
+      "Ajoutez les dés de pomme et laissez-les dorer 5 minutes en remuant.",
+      "Hors du feu, laissez refroidir complètement avant de mettre en bocal.",
+      "Ajoutez la cannelle et la vanille, versez le rhum et secouez chaque jour."
+    ],
+    tip: "Laissez bien refroidir les pommes avant d'ajouter le rhum. Goûtez au 5e jour et retirez la cannelle si elle masque le fruit.",
+    milestones: [
+      { day: 5, label: "Goûter : retirer la cannelle si elle domine" }
+    ]
+  },
+  {
+    id: "passion-vanille",
+    title: "Fruit de la passion – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1 semaine",
+    defaultDays: 7,
+    profile: "Fruité",
+    sweetness: 4,
+    sweetnessLabel: "Acidulé & Rond",
+    icon: "citrus",
+    shortDesc: "Le grand classique des îles : l'acidité vive de la passion enveloppée par une vanille généreuse.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Fruits de la passion (pulpe)", qty: 8, unit: "fruits" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Sirop de sucre de canne", qty: 8, unit: "cl" }
+    ],
+    steps: [
+      "Coupez les fruits de la passion et récupérez la pulpe avec les graines.",
+      "Fendez la vanille, grattez les graines et ajoutez le tout au bocal.",
+      "Versez le sirop puis le rhum.",
+      "Secouez chaque jour pendant une semaine."
+    ],
+    tip: "Filtrez au tamis fin sans écraser les graines, elles donneraient de l'amertume. Goûtez avant d'ajouter du sirop : l'acidité varie beaucoup d'un fruit à l'autre."
+  },
+  {
+    id: "litchi-rose",
+    title: "Litchi – Rose",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "4-6 jours",
+    defaultDays: 5,
+    profile: "Fruité",
+    sweetness: 4,
+    sweetnessLabel: "Floral & Doux",
+    icon: "flower",
+    shortDesc: "Un accord délicat et parfumé, où le litchi juteux répond aux boutons de rose séchés.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Litchis frais pelés et dénoyautés", qty: 350, unit: "g" },
+      { name: "Boutons de rose séchés (qualité alimentaire)", qty: 8, unit: "g" },
+      { name: "Sirop de sucre de canne", qty: 6, unit: "cl" }
+    ],
+    steps: [
+      "Pelez et dénoyautez les litchis, puis coupez-les en deux.",
+      "Glissez les boutons de rose dans un sachet à infusion pour les retirer facilement.",
+      "Réunissez le tout dans le bocal avec le sirop et le rhum.",
+      "Secouez doucement une fois par jour."
+    ],
+    tip: "Retirez la rose au bout de 48 h, sinon le rhum prend un goût de savon. Utilisez uniquement des roses vendues pour l'alimentation, jamais celles d'un fleuriste.",
+    milestones: [
+      { day: 2, label: "Retirer la rose" }
+    ]
+  },
+  {
+    id: "figue-noix-miel",
+    title: "Figue séchée – Noix – Miel",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "2 semaines",
+    defaultDays: 14,
+    profile: "Gourmand",
+    sweetness: 4,
+    sweetnessLabel: "Confit & Boisé",
+    icon: "nut",
+    shortDesc: "Un rhum de fin de repas, rond et boisé, parfait avec un fromage affiné.",
+    ingredients: [
+      { name: "Rhum ambré ou vieux", qty: 100, unit: "cl" },
+      { name: "Figues séchées coupées en quatre", qty: 250, unit: "g" },
+      { name: "Cerneaux de noix", qty: 80, unit: "g" },
+      { name: "Miel liquide", qty: 3, unit: "c. à soupe" },
+      { name: "Bâton de cannelle", qty: 0.5, unit: "bâton" }
+    ],
+    steps: [
+      "Torréfiez les cerneaux de noix 5 minutes à la poêle, à sec.",
+      "Coupez les figues en quatre pour exposer leur cœur.",
+      "Mettez tous les ingrédients dans le bocal et versez le rhum.",
+      "Secouez chaque jour : les figues gonflent et absorbent un peu de liquide."
+    ],
+    tip: "La peau des noix apporte des tanins : goûtez au 7e jour et retirez-les si l'amertume monte. Contient des fruits à coque, pensez à prévenir vos invités.",
+    milestones: [
+      { day: 7, label: "Goûter : retirer les noix si l'amertume monte" }
+    ]
+  },
+  {
+    id: "myrtille-thym-citron",
+    title: "Myrtille – Thym citron",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1 semaine",
+    defaultDays: 7,
+    profile: "Fruité",
+    sweetness: 3,
+    sweetnessLabel: "Sauvage & Frais",
+    icon: "grape",
+    shortDesc: "Une robe violette profonde et un parfum de sous-bois, relevé par la fraîcheur du thym citron.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Myrtilles surgelées", qty: 350, unit: "g" },
+      { name: "Brins de thym citron", qty: 4, unit: "brins" },
+      { name: "Zeste de citron jaune bio", qty: 0.5, unit: "citron" },
+      { name: "Sirop de sucre de canne", qty: 7, unit: "cl" }
+    ],
+    steps: [
+      "Versez les myrtilles encore surgelées dans le bocal et écrasez-en un tiers.",
+      "Ajoutez le thym citron et le zeste de citron.",
+      "Versez le sirop et le rhum.",
+      "Secouez chaque jour, la couleur se fonce rapidement."
+    ],
+    tip: "Retirez le thym au bout de 48 à 72 h pour rester sur le fruit. Filtrez deux fois, la seconde au filtre à café, pour un rhum bien limpide.",
+    milestones: [
+      { day: 3, label: "Retirer le thym (dernier délai)" }
+    ]
+  },
+  {
+    id: "citronnelle-gingembre-combava",
+    title: "Citronnelle – Gingembre – Combava",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "3-5 jours",
+    defaultDays: 4,
+    profile: "Herbacé / Frais",
+    sweetness: 2,
+    sweetnessLabel: "Sec & Tonique",
+    icon: "leaf",
+    shortDesc: "Un voyage vers la Réunion et l'Asie du Sud-Est : citronné, piquant et très parfumé.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Tiges de citronnelle", qty: 3, unit: "tiges" },
+      { name: "Gingembre frais en fines lamelles", qty: 30, unit: "g" },
+      { name: "Combava bio (zeste)", qty: 0.5, unit: "combava" },
+      { name: "Sirop de sucre de canne", qty: 5, unit: "cl" }
+    ],
+    steps: [
+      "Retirez les feuilles dures de la citronnelle, fendez les tiges et écrasez-les au rouleau.",
+      "Émincez finement le gingembre et zestez le combava sans toucher au blanc.",
+      "Réunissez le tout dans le bocal, puis versez le sirop et le rhum.",
+      "Laissez infuser 3 à 5 jours en secouant une fois par jour."
+    ],
+    tip: "Le combava est extrêmement puissant : retirez son zeste au bout de 24 h. À défaut, remplacez-le par le zeste d'un citron vert.",
+    milestones: [
+      { day: 1, label: "Retirer le zeste de combava" }
+    ]
+  },
+  {
+    id: "concombre-menthe-citron-vert",
+    title: "Concombre – Menthe – Citron vert",
+    badge: "Nouveauté",
+    durationCategory: "Express",
+    durationLabel: "2-3 jours",
+    defaultDays: 2,
+    profile: "Herbacé / Frais",
+    sweetness: 2,
+    sweetnessLabel: "Sec & Désaltérant",
+    icon: "glass-water",
+    shortDesc: "Ultra frais et léger, à préparer l'avant-veille d'un apéritif et à allonger d'eau gazeuse.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Concombre bio en fines rondelles", qty: 250, unit: "g" },
+      { name: "Branches de menthe fraîche", qty: 3, unit: "branches" },
+      { name: "Citron vert bio (zeste)", qty: 1, unit: "citron" },
+      { name: "Sirop de sucre de canne", qty: 6, unit: "cl" }
+    ],
+    steps: [
+      "Lavez le concombre, gardez la peau et retirez le cœur s'il est très aqueux.",
+      "Ajoutez la menthe entière et le zeste de citron vert.",
+      "Versez le sirop et le rhum, puis placez le bocal au réfrigérateur.",
+      "Goûtez dès le lendemain et filtrez au bout de 2 à 3 jours."
+    ],
+    tip: "Retirez la menthe après 24 h. Le concombre rend de l'eau et sa fraîcheur s'estompe vite : gardez ce rhum au réfrigérateur et buvez-le dans les deux semaines.",
+    milestones: [
+      { day: 1, label: "Retirer la menthe" }
+    ]
   }
 ];

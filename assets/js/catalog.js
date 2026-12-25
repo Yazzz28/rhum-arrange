@@ -68,6 +68,7 @@ export function renderRecipes() {
               <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] bg-rhum-dark/80 text-rhum-muted border border-rhum-border">
                 ${recipe.profile}
               </span>
+              ${recipe.badge === "Nouveauté" ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rhum-gold text-rhum-dark">Nouveau</span>` : ""}
             </div>
             <button 
               data-fav="${recipe.id}"
@@ -159,6 +160,8 @@ function initPills(selector, key, attr) {
 }
 
 export function initCatalog() {
+  document.querySelectorAll("[data-recipe-count]").forEach((el) => { el.textContent = RECIPES.length; });
+
   document.getElementById("search-input").addEventListener("input", (e) => {
     state.searchQuery = e.target.value;
     renderRecipes();

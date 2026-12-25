@@ -1,6 +1,6 @@
 # L'Atelier du Rhum Arrangé
 
-14 recettes de rhum arrangé à infusion rapide, et une cave personnelle pour suivre ses bocaux.
+Des recettes de rhum arrangé à infusion rapide, et une cave personnelle pour suivre ses bocaux.
 
 En ligne : https://yazzz28.github.io/rhum-arrange/
 
