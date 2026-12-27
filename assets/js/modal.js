@@ -2,7 +2,7 @@
 import { RECIPES } from "./recipes.data.js";
 import { state } from "./store.js";
 import { refreshIcons } from "./utils.js";
-import { toggleFavorite } from "./catalog.js";
+import { inList, toggleList } from "./lists.js";
 import { toggleShopping, updateModalShopButton } from "./shopping.js";
 import { prefillJarForm } from "./cellar.js";
 
@@ -57,7 +57,7 @@ export function openRecipeModal(id) {
   `).join("");
 
   renderModalIngredients(recipe);
-  updateModalFavButton(id);
+  updateModalListButtons();
   updateModalShopButton();
 
   modal.classList.remove("hidden");
@@ -78,14 +78,12 @@ function renderModalIngredients(recipe) {
   `).join("");
 }
 
-function updateModalFavButton(id) {
-  const btn = document.getElementById("modal-fav-btn");
-  const isFav = state.favorites.includes(id);
-  btn.innerHTML = `
-    <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-current text-rhum-gold' : ''}"></i>
-    <span>${isFav ? 'Retirer des favoris' : 'Ajouter à mes favoris'}</span>
-  `;
-  refreshIcons();
+function updateModalListButtons() {
+  document.querySelectorAll("#recipe-modal [data-toggle]").forEach((btn) => {
+    const active = inList(btn.dataset.toggle, state.activeRecipeId);
+    btn.setAttribute("aria-pressed", active);
+    btn.querySelector("svg, i").classList.toggle("fill-current", active);
+  });
 }
 
 function closeRecipeModal() {
@@ -108,11 +106,10 @@ export function initModal() {
     if (recipe) renderModalIngredients(recipe);
   }));
 
-  document.getElementById("modal-fav-btn").addEventListener("click", () => toggleFavorite(state.activeRecipeId));
+  document.querySelectorAll("#recipe-modal [data-toggle]").forEach((btn) =>
+    btn.addEventListener("click", () => toggleList(btn.dataset.toggle, state.activeRecipeId)));
   document.getElementById("modal-shop-btn").addEventListener("click", () => toggleShopping(state.activeRecipeId));
-  document.addEventListener("favorite-changed", (e) => {
-    if (state.activeRecipeId === e.detail) updateModalFavButton(e.detail);
-  });
+  document.addEventListener("lists-changed", () => { if (state.activeRecipeId) updateModalListButtons(); });
 
   document.getElementById("modal-track-btn").addEventListener("click", () => {
     const recipe = RECIPES.find((r) => r.id === state.activeRecipeId);

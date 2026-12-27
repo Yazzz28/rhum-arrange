@@ -2,7 +2,7 @@
 import { RECIPES } from "./recipes.data.js";
 import { uid, todayISO, daysBetween } from "./utils.js";
 
-const KEYS = { favorites: "rhum_atelier_favorites", jars: "rhum_atelier_jars", shopping: "rhum_atelier_shopping", owned: "rhum_atelier_owned" };
+const KEYS = { favorites: "rhum_atelier_favorites", todo: "rhum_atelier_todo", listsReady: "rhum_atelier_lists_ready", jars: "rhum_atelier_jars", shopping: "rhum_atelier_shopping", owned: "rhum_atelier_owned" };
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
 export const findRecipe = (id) => RECIPES.find((r) => r.id === id);
@@ -79,8 +79,9 @@ export const state = {
   searchQuery: "",
   durationFilter: "Toutes",
   profileFilter: "Tous",
-  showFavoritesOnly: false,
-  favorites: read(KEYS.favorites),
+  listFilter: "all", // "all", "todo" ou "favorites"
+  todo: read(KEYS.todo).filter(findRecipe),
+  favorites: read(KEYS.favorites).filter(findRecipe),
   jars: read(KEYS.jars).map(normalizeJar).filter(Boolean),
   // Liste de courses : [{ id, volume }] et articles déjà à la maison
   shopping: read(KEYS.shopping).filter((s) => findRecipe(s?.id) && s.volume > 0),
@@ -89,13 +90,17 @@ export const state = {
   selectedVolume: 0.7
 };
 
-export const saveFavorites = () => write(KEYS.favorites, state.favorites);
+export const saveLists = () => write(KEYS.favorites, state.favorites) && write(KEYS.todo, state.todo);
+
+/** Vrai tant qu'on n'a pas demandé quoi faire des favoris d'avant la liste "À faire". */
+export const favoritesNeedSorting = () => state.favorites.length > 0 && !read(KEYS.listsReady).length;
+export const setListsReady = () => write(KEYS.listsReady, [true]);
 export const saveShopping = () => write(KEYS.shopping, state.shopping) && write(KEYS.owned, state.owned);
 export const saveJars = () => write(KEYS.jars, state.jars);
 
 // ---------- Sauvegarde / restauration ----------
 export const exportData = () =>
-  JSON.stringify({ app: "rhum-arrange", version: 2, jars: state.jars, favorites: state.favorites }, null, 2);
+  JSON.stringify({ app: "rhum-arrange", version: 3, jars: state.jars, favorites: state.favorites, todo: state.todo }, null, 2);
 
 /** Fusionne une sauvegarde : un bocal de même id est remplacé. Renvoie le nombre de bocaux importés. */
 export function importData(text) {
@@ -104,9 +109,11 @@ export function importData(text) {
   const incoming = data.jars.map(normalizeJar).filter(Boolean);
   const ids = new Set(incoming.map((j) => j.id));
   state.jars = [...incoming, ...state.jars.filter((j) => !ids.has(j.id))];
-  const favs = (Array.isArray(data.favorites) ? data.favorites : []).filter((id) => findRecipe(id));
-  state.favorites = [...new Set([...state.favorites, ...favs])];
+  for (const list of ["favorites", "todo"]) {
+    const ids = (Array.isArray(data[list]) ? data[list] : []).filter(findRecipe);
+    state[list] = [...new Set([...state[list], ...ids])];
+  }
   saveJars();
-  saveFavorites();
+  saveLists();
   return incoming.length;
 }

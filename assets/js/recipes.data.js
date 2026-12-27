@@ -1571,7 +1571,7 @@ export const RECIPES = [
   {
     id: "orange-cafe-44",
     title: "Le 44 : Orange – Café",
-    badge: "Nouveauté",
+    badge: "Longue",
     durationCategory: "Longue",
     durationLabel: "44 jours",
     defaultDays: 44,
@@ -1600,7 +1600,7 @@ export const RECIPES = [
   {
     id: "ananas-vanille-cannelle-tradition",
     title: "Ananas – Vanille – Cannelle, tradition",
-    badge: "Nouveauté",
+    badge: "Longue",
     durationCategory: "Longue",
     durationLabel: "2-3 mois",
     defaultDays: 75,
@@ -1631,7 +1631,7 @@ export const RECIPES = [
   {
     id: "vanille-pure",
     title: "Vanille, tout simplement",
-    badge: "Nouveauté",
+    badge: "Longue",
     durationCategory: "Longue",
     durationLabel: "3 mois",
     defaultDays: 90,
@@ -1659,7 +1659,7 @@ export const RECIPES = [
   {
     id: "pruneau-vanille",
     title: "Pruneau – Vanille",
-    badge: "Nouveauté",
+    badge: "Longue",
     durationCategory: "Longue",
     durationLabel: "2 mois",
     defaultDays: 60,
@@ -1689,7 +1689,7 @@ export const RECIPES = [
   {
     id: "mendiant-fruits-secs",
     title: "Mendiant : Figue – Raisin – Noisette – Amande",
-    badge: "Nouveauté",
+    badge: "Longue",
     durationCategory: "Longue",
     durationLabel: "3 mois",
     defaultDays: 90,
@@ -1721,7 +1721,7 @@ export const RECIPES = [
   {
     id: "epices-hiver-longue",
     title: "Épices d'hiver – Orange – Vanille",
-    badge: "Nouveauté",
+    badge: "Longue",
     durationCategory: "Longue",
     durationLabel: "1-2 mois",
     defaultDays: 45,
@@ -1754,7 +1754,7 @@ export const RECIPES = [
   {
     id: "gingembre-miel-longue",
     title: "Gingembre – Miel",
-    badge: "Nouveauté",
+    badge: "Longue",
     durationCategory: "Longue",
     durationLabel: "1 mois",
     defaultDays: 30,
@@ -1784,7 +1784,7 @@ export const RECIPES = [
   {
     id: "banane-sechee-cacao",
     title: "Banane séchée – Cacao – Vanille",
-    badge: "Nouveauté",
+    badge: "Longue",
     durationCategory: "Longue",
     durationLabel: "1-2 mois",
     defaultDays: 45,
@@ -1813,7 +1813,7 @@ export const RECIPES = [
   {
     id: "abricot-amande-vanille",
     title: "Abricot sec – Amande – Vanille",
-    badge: "Nouveauté",
+    badge: "Longue",
     durationCategory: "Longue",
     durationLabel: "2 mois",
     defaultDays: 60,
@@ -1843,7 +1843,7 @@ export const RECIPES = [
   {
     id: "pomme-sechee-raisin-cannelle",
     title: "Pomme séchée – Raisin – Cannelle",
-    badge: "Nouveauté",
+    badge: "Longue",
     durationCategory: "Longue",
     durationLabel: "1-2 mois",
     defaultDays: 45,
@@ -1874,7 +1874,7 @@ export const RECIPES = [
   {
     id: "mangue-sechee-passion",
     title: "Mangue séchée – Fruit de la passion",
-    badge: "Nouveauté",
+    badge: "Longue",
     durationCategory: "Longue",
     durationLabel: "1-2 mois",
     defaultDays: 45,
@@ -1904,7 +1904,7 @@ export const RECIPES = [
   {
     id: "laurier-orange-miel",
     title: "Laurier – Orange – Miel",
-    badge: "Nouveauté",
+    badge: "Longue",
     durationCategory: "Longue",
     durationLabel: "1 mois",
     defaultDays: 30,
@@ -1928,6 +1928,65 @@ export const RECIPES = [
     tip: "Achetez le laurier au rayon épices : le laurier-rose et le laurier-cerise des jardins sont toxiques. Retirez feuilles et zeste au bout de 10 jours, puis laissez le miel et le rhum se fondre.",
     milestones: [
       { day: 10, label: "Retirer le laurier et le zeste" }
+    ]
+  },
+  {
+    id: "fraise-banane-vanille",
+    title: "Fraise – Banane – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1 semaine",
+    defaultDays: 7,
+    profile: "Gourmand",
+    sweetness: 4,
+    sweetnessLabel: "Smoothie & Doux",
+    icon: "banana",
+    shortDesc: "L'accord d'enfance par excellence : la fraise apporte le fruit, la banane le moelleux, la vanille fait le lien.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Fraises fraîches ou surgelées", qty: 250, unit: "g" },
+      { name: "Bananes bien mûres en rondelles", qty: 2, unit: "bananes" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Sucre de canne liquide", qty: 5, unit: "cl" }
+    ],
+    steps: [
+      "Équeutez et coupez les fraises en deux ; surgelées, mettez-les directement dans le bocal.",
+      "Pelez les bananes, coupez-les en rondelles et ajoutez-les avec la vanille fendue et grattée.",
+      "Versez aussitôt le sucre de canne et le rhum, les fruits doivent être entièrement recouverts.",
+      "Secouez doucement une fois par jour."
+    ],
+    tip: "Retirez les fraises au 5e jour si elles sont devenues blanches, elles ont tout donné. La banane trouble le rhum : filtrez sans presser, laissez reposer une nuit au frais, puis filtrez à nouveau.",
+    milestones: [
+      { day: 5, label: "Retirer les fraises si elles sont blanches" }
+    ]
+  },
+  {
+    id: "poire-vanille",
+    title: "Poire – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1-2 semaines",
+    defaultDays: 10,
+    profile: "Fruité",
+    sweetness: 4,
+    sweetnessLabel: "Fondant & Rond",
+    icon: "sparkles",
+    shortDesc: "Une poire bien mûre et une belle gousse de vanille : simple, rond, et facile à refaire toute l'année.",
+    ingredients: [
+      { name: "Rhum blanc ou ambré", qty: 100, unit: "cl" },
+      { name: "Poires bien mûres ou au sirop, en dés", qty: 450, unit: "g" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Sucre de canne liquide", qty: 5, unit: "cl" }
+    ],
+    steps: [
+      "Pelez les poires, retirez le cœur et coupez-les en petits dés.",
+      "Mettez-les dans le bocal avec la vanille fendue et grattée.",
+      "Versez aussitôt le sucre de canne et le rhum pour que la poire ne brunisse pas.",
+      "Secouez doucement une fois par jour."
+    ],
+    tip: "Choisissez des poires parfumées, type Williams ou Conférence. Avec des poires au sirop, égouttez-les et supprimez le sucre, puis ajustez après filtrage.",
+    milestones: [
+      { day: 6, label: "Goûter et ajuster le sucre" }
     ]
   }
 ];

@@ -1,9 +1,10 @@
-// Catalogue : cartes de recettes, recherche, filtres et favoris.
+// Catalogue : cartes de recettes, recherche et filtres.
 import { RECIPES } from "./recipes.data.js";
-import { state, saveFavorites } from "./store.js";
-import { refreshIcons, showToast } from "./utils.js";
+import { state, favoritesNeedSorting, setListsReady } from "./store.js";
+import { refreshIcons, showToast, plural } from "./utils.js";
 import { openRecipeModal } from "./modal.js";
 import { inShopping, toggleShopping } from "./shopping.js";
+import { inList, toggleList, moveFavoritesToTodo } from "./lists.js";
 
 const PAGE_SIZE = 18;
 let visibleCount = PAGE_SIZE;
@@ -34,8 +35,8 @@ export function renderRecipes() {
   const query = state.searchQuery.trim().toLowerCase();
 
   const filtered = RECIPES.filter(recipe => {
-    // Favoris
-    if (state.showFavoritesOnly && !state.favorites.includes(recipe.id)) return false;
+    // À faire ou favoris
+    if (state.listFilter !== "all" && !inList(state.listFilter, recipe.id)) return false;
     // Durée
     if (state.durationFilter !== "Toutes" && recipe.durationCategory !== state.durationFilter) return false;
     // Profil
@@ -52,11 +53,12 @@ export function renderRecipes() {
 
   countEl.textContent = filtered.length;
 
-  const hasFilters = query || state.durationFilter !== "Toutes" || state.profileFilter !== "Tous" || state.showFavoritesOnly;
+  const hasFilters = query || state.durationFilter !== "Toutes" || state.profileFilter !== "Tous" || state.listFilter !== "all";
   resetBtn.classList.toggle("hidden", !hasFilters);
 
   if (filtered.length === 0) {
     grid.innerHTML = "";
+    document.getElementById("empty-hint").textContent = EMPTY_HINTS[state.listFilter];
     emptyState.classList.remove("hidden");
     moreBtn.classList.add("hidden");
     return;
@@ -69,11 +71,12 @@ export function renderRecipes() {
   moreBtn.textContent = `Afficher ${Math.min(more, PAGE_SIZE)} recettes de plus`;
 
   grid.innerHTML = filtered.slice(0, visibleCount).map(recipe => {
-    const isFav = state.favorites.includes(recipe.id);
+    const isTodo = inList("todo", recipe.id);
+    const isFav = inList("favorites", recipe.id);
     const isExpress = recipe.durationCategory === "Express";
     return `
       <article class="glass-card recipe-card rounded-2xl">
-        <div class="w-10 h-10 rounded-xl bg-rhum-copper/15 border border-rhum-copper/25 flex items-center justify-center text-rhum-gold">
+        <div class="hidden sm:flex w-10 h-10 rounded-xl bg-rhum-copper/15 border border-rhum-copper/25 items-center justify-center text-rhum-gold">
           <i data-lucide="${recipe.icon}" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
@@ -90,7 +93,10 @@ export function renderRecipes() {
           <button type="button" data-shop="${recipe.id}" aria-pressed="${inShopping(recipe.id)}" aria-label="${recipe.title} : liste de courses" class="icon-btn toggle-btn">
             <i data-lucide="shopping-basket" class="w-5 h-5"></i>
           </button>
-          <button type="button" data-fav="${recipe.id}" aria-pressed="${isFav}" aria-label="${recipe.title} : favori" class="icon-btn toggle-btn">
+          <button type="button" data-toggle="todo" data-id="${recipe.id}" aria-pressed="${isTodo}" aria-label="${recipe.title} : à faire" title="À faire" class="icon-btn toggle-btn">
+            <i data-lucide="bookmark" class="w-5 h-5 ${isTodo ? "fill-current" : ""}"></i>
+          </button>
+          <button type="button" data-toggle="favorites" data-id="${recipe.id}" aria-pressed="${isFav}" aria-label="${recipe.title} : favori, toujours en cave" title="Toujours en cave" class="icon-btn toggle-btn">
             <i data-lucide="heart" class="w-5 h-5 ${isFav ? "fill-current" : ""}"></i>
           </button>
         </div>
@@ -108,35 +114,33 @@ export function renderRecipes() {
   refreshIcons();
 }
 
-export function updateFavCountBadge() {
-  document.getElementById("fav-count-badge").textContent = state.favorites.length;
+function renderLists() {
+  for (const list of ["todo", "favorites"]) {
+    document.querySelector(`[data-list-count="${list}"]`).textContent = state[list].length;
+  }
+  const sorting = favoritesNeedSorting();
+  document.getElementById("sort-favorites").classList.toggle("hidden", !sorting);
+  if (sorting) {
+    document.getElementById("sort-favorites-count").textContent = plural(state.favorites.length, "recette");
+  }
 }
 
-export function toggleFavorite(id) {
-  const idx = state.favorites.indexOf(id);
-  if (idx > -1) {
-    state.favorites.splice(idx, 1);
-    showToast("Recette retirée des favoris", "heart-off");
-  } else {
-    state.favorites.push(id);
-    showToast("Ajoutée à vos favoris !", "heart");
-  }
-  saveFavorites();
-  updateFavCountBadge();
-  renderRecipes();
-  document.dispatchEvent(new CustomEvent("favorite-changed", { detail: id }));
-}
+const EMPTY_HINTS = {
+  all: "Essayez de modifier vos filtres ou votre terme de recherche.",
+  todo: "Touchez le marque-page d'une recette que vous voulez essayer.",
+  favorites: "Mettez un cœur aux recettes que vous voulez toujours avoir en cave."
+};
 
 function resetAllFilters() {
   state.searchQuery = "";
   state.durationFilter = "Toutes";
   state.profileFilter = "Tous";
-  state.showFavoritesOnly = false;
+  state.listFilter = "all";
 
   document.getElementById("search-input").value = "";
   document.querySelectorAll(".duration-pill").forEach(b => b.classList.toggle("active", b.dataset.duration === "Toutes"));
   document.querySelectorAll(".profile-pill").forEach(b => b.classList.toggle("active", b.dataset.profile === "Tous"));
-  document.getElementById("fav-toggle-btn").classList.remove("border-rhum-gold", "bg-rhum-copper/20");
+  document.querySelectorAll(".list-pill").forEach(b => b.classList.toggle("active", b.dataset.list === "all"));
 
   refilter();
 }
@@ -161,25 +165,33 @@ export function initCatalog() {
   initPills(".duration-pill", "durationFilter", "duration");
   initPills(".profile-pill", "profileFilter", "profile");
 
-  document.getElementById("fav-toggle-btn").addEventListener("click", (e) => {
-    state.showFavoritesOnly = !state.showFavoritesOnly;
-    e.currentTarget.classList.toggle("border-rhum-gold", state.showFavoritesOnly);
-    e.currentTarget.classList.toggle("bg-rhum-copper/20", state.showFavoritesOnly);
-    refilter();
-  });
+  initPills(".list-pill", "listFilter", "list");
 
   document.querySelectorAll("[data-reset-filters]").forEach((b) => b.addEventListener("click", resetAllFilters));
 
   document.getElementById("recipes-grid").addEventListener("click", (e) => {
-    const fav = e.target.closest("[data-fav]");
-    if (fav) return toggleFavorite(fav.dataset.fav);
+    const toggle = e.target.closest("[data-toggle]");
+    if (toggle) return toggleList(toggle.dataset.toggle, toggle.dataset.id);
     const shop = e.target.closest("[data-shop]");
     if (shop) return toggleShopping(shop.dataset.shop);
     const open = e.target.closest("[data-open]");
     if (open) openRecipeModal(open.dataset.open);
   });
 
-  updateFavCountBadge();
+  // Anciens favoris : on demande une seule fois s'il faut les passer dans "À faire"
+  if (!state.favorites.length) setListsReady();
+  document.getElementById("sort-favorites").addEventListener("click", (e) => {
+    const choice = e.target.closest("[data-sort]")?.dataset.sort;
+    if (!choice) return;
+    setListsReady();
+    if (choice === "move") {
+      moveFavoritesToTodo();
+      showToast("Vos recettes sont dans « À faire »", "bookmark");
+    } else renderLists();
+  });
+  document.addEventListener("lists-changed", () => { renderLists(); renderRecipes(); });
+
+  renderLists();
   document.getElementById("more-btn").addEventListener("click", () => {
     const next = visibleCount;
     visibleCount += PAGE_SIZE;

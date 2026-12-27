@@ -67,7 +67,9 @@ export function showToast(message, icon = "check-circle", action = null) {
     toast.append(btn);
   }
 
-  $("toast-container").append(toast);
+  const container = $("toast-container");
+  while (container.children.length >= 2) container.firstChild.remove();
+  container.append(toast);
   refreshIcons();
   setTimeout(() => toast.remove(), action ? 7000 : 3000);
 }

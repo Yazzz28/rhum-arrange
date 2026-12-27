@@ -303,6 +303,10 @@ details[open] > summary .chevron { transform: rotate(180deg); }
 .toggle-btn[aria-pressed="true"] { color: #e5a93c; background: rgba(200, 117, 51, 0.2); }
 .card-details { display: none; }
 
+@media (max-width: 639px) {
+  .recipe-card { grid-template-columns: 1fr auto; padding-left: 1rem; }
+  .card-actions .icon-btn { width: 2.25rem; }
+}
 @media (min-width: 640px) {
   .recipe-card { align-items: start; align-content: start; padding: 1.25rem; }
   .card-details { display: block; grid-column: 1 / -1; }
@@ -322,4 +326,10 @@ details[open] > summary .chevron { transform: rotate(180deg); }
 }
 @media (max-width: 1023px) {
   #jar-form-panel:not(.is-open) { display: none; }
+}
+
+/* Une icône ne doit jamais être écrasée par le texte du bouton */
+:is(.btn-primary, .btn-ghost) svg { flex-shrink: 0; }
+@media (max-width: 639px) {
+  #recipe-modal .btn-ghost { padding-inline: 0.5rem; }
 }

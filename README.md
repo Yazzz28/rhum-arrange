@@ -15,7 +15,8 @@ assets/js/
   nav.js                    Onglets et pastilles
   recipes.data.js           Données des recettes et étapes de macération
   store.js                  État, localStorage, import / export
-  catalog.js                Cartes, recherche, filtres, favoris
+  catalog.js                Cartes, recherche, filtres
+  lists.js                  Listes « À faire » et favoris
   modal.js                  Fiche recette
   groceries.js              Fusion des ingrédients en articles à acheter
   shopping.js               Liste de courses : copie et partage

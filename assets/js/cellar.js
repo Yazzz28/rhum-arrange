@@ -4,7 +4,7 @@ import { state, saveJars, buildSteps, normalizeJar, findRecipe, findRecipeByTitl
 import { $, esc, uid, todayISO, addDays, daysBetween, formatDate, plural, downloadFile, showToast, refreshIcons } from "./utils.js";
 import { setBadge, showView } from "./nav.js";
 import { downloadCalendar } from "./calendar.js";
-import { renderRecipes, updateFavCountBadge } from "./catalog.js";
+import { inList, markStarted } from "./lists.js";
 
 const TABS = [
   { id: "macerating", label: "En macération", empty: "Aucun bocal en cours", hint: "Ajoutez une macération ou cliquez sur « Suivre ce bocal » dans une recette." },
@@ -97,6 +97,44 @@ function renderToday(tasks) {
           </li>`).join("")}
       </ul>
     </div>`;
+}
+
+/** Les favoris sont les recettes à avoir toujours en cave : où en est le stock ? */
+function renderStaples() {
+  const staples = state.favorites.map((id) => {
+    const jars = state.jars.filter((j) => j.recipeId === id);
+    const bottled = jars.filter((j) => phaseOf(j) === "bottled").length;
+    const next = jars.filter((j) => phaseOf(j) === "macerating").map(targetDate).sort()[0];
+    return { recipe: findRecipe(id), bottled, next, rank: bottled ? 2 : next ? 1 : 0 };
+  }).sort((a, b) => a.rank - b.rank);
+
+  $("cellar-staples").innerHTML = !staples.length ? "" : `
+    <div class="glass-panel rounded-2xl p-5">
+      <h3 class="font-serif text-xl text-rhum-cream mb-3">Toujours en cave</h3>
+      <ul class="divide-y divide-rhum-border/50">
+        ${staples.map(({ recipe, bottled, next }) => {
+          const status = [
+            bottled && `${plural(bottled, "bouteille")} en cave`,
+            next && (next <= todayISO() ? "un bocal prêt à filtrer" : `un bocal prêt le ${formatDate(next, "long")}`)
+          ].filter(Boolean).join(", ");
+          return `
+          <li class="flex items-center gap-3 py-2.5">
+            <div class="flex-1 min-w-0">
+              <p class="text-sm text-rhum-cream">${esc(recipe.title)}</p>
+              <p class="text-xs ${bottled ? "text-emerald-300" : next ? "text-rhum-muted" : "text-red-300"}">${status || "Il n'y en a plus"}</p>
+            </div>
+            ${next ? "" : `<button type="button" class="${bottled ? "btn-ghost" : "btn-primary"} shrink-0" data-restock="${recipe.id}" aria-label="Relancer ${esc(recipe.title)}"><i data-lucide="rotate-ccw" class="w-4 h-4"></i>Relancer</button>`}
+          </li>`;
+        }).join("")}
+      </ul>
+    </div>`;
+}
+
+function restock(id) {
+  const recipe = findRecipe(id);
+  // On reprend le volume de la dernière cuvée
+  const last = state.jars.filter((j) => j.recipeId === id).sort((a, b) => b.startDate.localeCompare(a.startDate))[0];
+  prefillJarForm({ name: recipe.title, days: recipe.defaultDays, volume: last?.volume ?? "70 cl" });
 }
 
 function renderTabs() {
@@ -232,6 +270,7 @@ export function renderCellar() {
   setBadge("tracker", tasks.length);
   renderStats(tasks);
   renderToday(tasks);
+  renderStaples();
   renderTabs();
 
   const sortKey = { macerating: targetDate, bottled: (j) => j.filteredAt, finished: (j) => j.finishedAt }[activeTab];
@@ -281,7 +320,14 @@ const actions = {
     // Repart d'aujourd'hui si la date de filtrage est déjà dépassée
     jar.days = Math.min(365, Math.max(jar.days, elapsedDays(jar)) + 1);
   },
-  finish(jar) { jar.finishedAt = todayISO(); },
+  finish(jar) {
+    jar.finishedAt = todayISO();
+    const { recipeId } = jar;
+    const stillSome = state.jars.some((j) => j.recipeId === recipeId && phaseOf(j) !== "finished");
+    if (recipeId && inList("favorites", recipeId) && !stillSome) {
+      showToast("C'était la dernière de ce favori", "heart", { label: "Relancer", onClick: () => restock(recipeId) });
+    }
+  },
   reopen(jar) { jar.finishedAt = null; },
   rate(jar, el) {
     const n = Number(el.dataset.value);
@@ -407,7 +453,8 @@ function submitForm(event) {
     showToast("Bocal mis à jour");
   } else {
     state.jars.unshift(normalizeJar({ ...values, id: uid(), steps: buildSteps(recipe) }));
-    showToast(`« ${values.name} » rejoint la cave`, "flask-conical");
+    const wasTodo = recipe && markStarted(recipe.id);
+    showToast(`« ${values.name} » rejoint la cave${wasTodo ? " et quitte « À faire »" : ""}`, "flask-conical");
   }
   activeTab = "macerating";
   resetForm();
@@ -452,6 +499,8 @@ export function initCellar() {
       activeTab = tab.dataset.tab;
       return renderCellar();
     }
+    const staple = e.target.closest("[data-restock]");
+    if (staple) return restock(staple.dataset.restock);
     const el = e.target.closest("[data-action]");
     const jar = el && jarOf(el);
     if (!jar) return;
@@ -482,15 +531,15 @@ export function initCellar() {
     try {
       const count = importData(await file.text());
       resetForm();
-      renderCellar();
-      renderRecipes();
-      updateFavCountBadge();
+      document.dispatchEvent(new CustomEvent("lists-changed"));
       showToast(count ? `${plural(count, "bocal").replace("bocals", "bocaux")} importé${count > 1 ? "s" : ""}` : "Aucun bocal dans ce fichier");
     } catch {
       showToast("Ce fichier n'est pas une sauvegarde valide", "alert-triangle");
     }
     e.target.value = "";
   });
+
+  document.addEventListener("lists-changed", renderCellar);
 
   // Au retour sur l'onglet, si la date a changé, on recalcule les échéances
   let renderedOn = todayISO();

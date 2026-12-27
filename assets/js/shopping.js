@@ -70,9 +70,7 @@ function syncButtons() {
 }
 
 export function updateModalShopButton() {
-  const active = inShopping(state.activeRecipeId);
-  $("modal-shop-btn").setAttribute("aria-pressed", active);
-  $("modal-shop-btn").querySelector("span").textContent = active ? "Retirer des courses" : "Ajouter aux courses";
+  $("modal-shop-btn").setAttribute("aria-pressed", inShopping(state.activeRecipeId));
 }
 
 export function renderShopping() {
