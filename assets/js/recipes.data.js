@@ -1988,5 +1988,35 @@ export const RECIPES = [
     milestones: [
       { day: 6, label: "Goûter et ajuster le sucre" }
     ]
+  },
+  {
+    id: "banane-kiwi-vanille",
+    title: "Banane – Kiwi – Vanille",
+    badge: "Nouveauté",
+    durationCategory: "Rapide",
+    durationLabel: "1 semaine",
+    defaultDays: 7,
+    profile: "Fruité",
+    sweetness: 4,
+    sweetnessLabel: "Doux & Acidulé",
+    icon: "banana",
+    shortDesc: "Le moelleux de la banane réveillé par l'acidité du kiwi, avec la vanille pour arrondir l'ensemble.",
+    ingredients: [
+      { name: "Rhum blanc agricole", qty: 100, unit: "cl" },
+      { name: "Bananes bien mûres en rondelles", qty: 2, unit: "bananes" },
+      { name: "Kiwis bien mûrs en rondelles", qty: 3, unit: "kiwis" },
+      { name: "Gousse de vanille fendue", qty: 1, unit: "gousse" },
+      { name: "Sucre de canne liquide", qty: 6, unit: "cl" }
+    ],
+    steps: [
+      "Pelez les bananes et les kiwis, puis coupez-les en rondelles épaisses pour qu'elles se tiennent.",
+      "Mettez les fruits dans le bocal avec la vanille fendue et grattée.",
+      "Versez aussitôt le sucre de canne et le rhum, les fruits doivent être entièrement recouverts.",
+      "Secouez doucement une fois par jour, sans écraser les fruits."
+    ],
+    tip: "Goûtez au 4e jour et retirez le kiwi s'il devient trop acide ou amer, la banane et la vanille peuvent continuer. Filtrez sans presser, laissez reposer une nuit au frais, puis filtrez à nouveau : la banane trouble le rhum.",
+    milestones: [
+      { day: 4, label: "Goûter : retirer le kiwi s'il devient acide ou amer" }
+    ]
   }
 ];
